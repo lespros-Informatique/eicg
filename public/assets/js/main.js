@@ -1,0 +1,628 @@
+/* ================================================================
+     EICG – École d'Excellence | JavaScript (jQuery)
+     Auteur  : Template Scolaire
+     Version : 2.0.0
+     ================================================================ */
+
+$(document).ready(function() {
+    "use strict";
+
+    // -------------------------------------------------------------------------
+    // FONCTION RÉUTILISABLE DE VALIDATION DE FORMULAIRE
+    // -------------------------------------------------------------------------
+    window.EICGFormValidation = {
+        validate: function(formSelector, options) {
+            var defaults = {
+                alertSuccess: '#formAlert',
+                alertError: '#formError',
+                submitBtn: '#submitBtn',
+                loadingDelay: 1500
+            };
+            var settings = $.extend({}, defaults, options);
+
+            $(formSelector).on('submit', function(e) {
+                var form = $(this);
+                var alertSuccess = $(settings.alertSuccess, form.closest('section'));
+                var alertError = $(settings.alertError, form.closest('section'));
+                
+                // Si les alertes ne sont pas trouvées dans la section, chercher globalement
+                if (alertSuccess.length === 0) alertSuccess = $(settings.alertSuccess);
+                if (alertError.length === 0) alertError = $(settings.alertError);
+                
+                var submitBtn = form.find(settings.submitBtn).length ? 
+                    form.find(settings.submitBtn) : $(settings.submitBtn);
+
+                // Cacher les alertes précédentes
+                alertSuccess.addClass('d-none');
+                alertError.addClass('d-none');
+
+                // Vérification HTML5 Bootstrap
+                if (form[0].checkValidity() === false) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    form.addClass('was-validated');
+                    if (alertError.length) {
+                        alertError.removeClass('d-none');
+                        $('html, body').animate({
+                            scrollTop: alertError.offset().top - 120
+                        }, 300);
+                    }
+                } else {
+                    // Formulaire valide – simulation d'envoi AJAX
+                    e.preventDefault();
+                    form.removeClass('was-validated');
+                    
+                    // État de chargement du bouton
+                    submitBtn.prop('disabled', true);
+                    submitBtn.find('.btn-text').addClass('d-none');
+                    submitBtn.find('.btn-loading').removeClass('d-none');
+
+                    // Simulation d'un délai réseau
+                    setTimeout(function() {
+                        // Rétablir le bouton
+                        submitBtn.prop('disabled', false);
+                        submitBtn.find('.btn-text').removeClass('d-none');
+                        submitBtn.find('.btn-loading').addClass('d-none');
+
+                        // Afficher le message de succès
+                        alertSuccess.removeClass('d-none');
+                        
+                        // Réinitialiser le formulaire
+                        form[0].reset();
+
+                        // Scroll vers l'alerte de succès
+                        if (alertSuccess.length) {
+                            $('html, body').animate({
+                                scrollTop: alertSuccess.offset().top - 120
+                            }, 300);
+                        }
+                    }, settings.loadingDelay);
+                }
+            });
+        }
+    };
+
+    // 1. Mise à jour de l'année en cours dans le footer
+    $('#currentYear').text(new Date().getFullYear());
+
+    // 2. Gestion du Header au défilement (Scroll)
+    var header = $('#mainNav');
+    $(window).on('scroll', function() {
+        if ($(window).scrollTop() > 50) {
+            header.addClass('scrolled');
+        } else {
+            header.removeClass('scrolled');
+        }
+    });
+
+    // 3. Gestion du bouton "Retour en haut" (Back to Top)
+    var backToTopBtn = $('#backToTop');
+    $(window).on('scroll', function() {
+        if ($(window).scrollTop() > 300) {
+            backToTopBtn.addClass('visible');
+        } else {
+            backToTopBtn.removeClass('visible');
+        }
+    });
+
+    backToTopBtn.on('click', function(e) {
+        e.preventDefault();
+        $('html, body').animate({ scrollTop: 0 }, 'slow');
+    });
+
+    // 4. Fermeture automatique du menu mobile après clic sur un lien
+    $('.navbar-nav .nav-link:not(.dropdown-toggle)').on('click', function() {
+        if ($('.navbar-collapse').hasClass('show')) {
+            $('.navbar-toggler').click();
+        }
+    });
+
+    // Mise à jour du lien actif selon l'URL courante
+    function setActiveNavLink() {
+        var path = window.location.pathname.replace(/\/+$/, '');
+        var homePath = '/eicg';
+        
+        console.log('setActiveNavLink - path:', path, 'homePath:', homePath);
+        
+        $('.navbar-nav .nav-link, .navbar-nav .dropdown-item').removeClass('active');
+        
+        var routeMap = {
+            '/eicg/about': { text: 'Qui sommes-nous ?', dropdownText: 'Présentation' },
+            '/eicg/galerie': { text: 'Nos Galeries', dropdownText: 'Présentation' },
+            '/eicg/cabinet': { text: 'Cabinet', dropdownText: null },
+            '/eicg/espace': { text: 'Espace Etudiant', dropdownText: null },
+            '/eicg/contact': { text: 'Contact', dropdownText: null }
+        };
+        
+        var route = routeMap[path];
+        if (!route && (path === homePath || path === '')) {
+            route = { text: 'Accueil', dropdownText: null };
+        }
+        
+        if (route) {
+            console.log('Matching route:', route.text);
+            var allNavLinks = $('.navbar-nav').find('.nav-link, .dropdown-item');
+            console.log('Nav links count:', allNavLinks.length);
+            allNavLinks.each(function() {
+                console.log('Link text:', JSON.stringify($(this).text().trim()), 'href:', $(this).attr('href'));
+            });
+            
+            var $link = allNavLinks.filter(function() {
+                return $(this).text().trim() === route.text;
+            });
+            console.log('Matched links count:', $link.length);
+            $link.addClass('active');
+            
+            if (route.dropdownText) {
+                $('.navbar-nav').find('.dropdown-toggle').filter(function() {
+                    return $(this).text().trim() === route.dropdownText;
+                }).addClass('active');
+            }
+        }
+    }
+
+    setActiveNavLink();
+
+    // 5. Animation simple des compteurs (Statistiques Hero)
+    function animateCounters() {
+        $('.stat-number').each(function() {
+            var $this = $(this);
+            var target = parseInt($this.attr('data-target'));
+            if (!isNaN(target)) {
+                $({ countNum: 0 }).animate({
+                    countNum: target
+                }, {
+                    duration: 2000,
+                    easing: 'swing',
+                    step: function() {
+                        $this.text(Math.floor(this.countNum));
+                    },
+                    complete: function() {
+                        $this.text(this.countNum);
+                    }
+                });
+            }
+        });
+    }
+
+    // Lancement de l'animation des stats
+    if ($('#hero').length > 0 && $('.stat-number[data-target]').length > 0) {
+        animateCounters();
+    }
+
+    // 6. Validation du formulaire d'inscription (home page)
+    EICGFormValidation.validate('#inscriptionForm', {
+        submitBtn: '#submitBtnNouvelle'
+    });
+
+    // 7. Validation du formulaire de réinscription
+    EICGFormValidation.validate('#reinscriptionForm', {
+        submitBtn: '#submitBtnReinscription'
+    });
+
+    // 8. Validation du formulaire de contact
+    EICGFormValidation.validate('#contactFormPure', {
+        alertSuccess: '#contactFormAlert',
+        alertError: '#contactFormError',
+        submitBtn: '#submitBtnContact'
+    });
+
+    // 9. Simulation de recherche de matricule (Front-End uniquement)
+    $('#btnRechercher').on('click', function() {
+        var matricule = $('#matricule').val();
+        if (matricule) {
+            // Simulation - affiche les résultats factices
+            $('#resultatsRecherche').removeClass('d-none');
+            $('#resultatsRecherche').addClass('animate-on-scroll visible');
+            
+            // Ici, en Front-End uniquement, on montre des données factices
+            $('#studentName').text('Étudiant EICG');
+            $('#studentMatricule').text('Matricule: ' + matricule);
+            $('#studentFormation').text('BTS Commerce');
+            $('#studentAnnee').text('Année 2');
+            
+            $('html, body').animate({
+                scrollTop: $('#resultatsRecherche').offset().top - 100
+            }, 500);
+        }
+    });
+
+    // Phone formatting (0X XX XX XX XX - 10 chiffres)
+    $('#telephone').on('input', function() {
+        var val = $(this).val().replace(/\D/g, '');
+        if (val.length > 10) {
+            val = val.substring(0, 10);
+        }
+        if (val.length >= 2) {
+            val = val.substring(0, 2) + ' ' + val.substring(2, 4) + ' ' + val.substring(4, 6) + ' ' + val.substring(6, 8) + ' ' + val.substring(8, 10);
+        }
+        $(this).val(val);
+    });
+    var currentStep = 1;
+    var totalSteps = 3;
+
+    function updateStepper() {
+        $('.stepper-item').removeClass('active completed');
+        $('.stepper-item[data-step="' + currentStep + '"]').addClass('active');
+        for (var i = 1; i < currentStep; i++) {
+            $('.stepper-item[data-step="' + i + '"]').addClass('completed');
+        }
+        var progressPercent = ((currentStep - 1) / (totalSteps - 1)) * 100;
+        $('.stepper-progress-bar').css('width', progressPercent + '%');
+        $('.step-content').removeClass('active');
+        $('#step-' + currentStep).addClass('active');
+    }
+
+    function validateStep(step) {
+        var form = $('#inscriptionFormStepper');
+        var inputs = $('#step-' + step + ' :input[required]');
+        var isValid = true;
+        inputs.each(function() {
+            if (!$(this).val() || (this.type === 'checkbox' && !$(this).is(':checked'))) {
+                isValid = false;
+                return false;
+            }
+        });
+        return isValid;
+    }
+
+    function updatePreview() {
+        var nom = $('#nom').val() || '';
+        var prenom = $('#prenom').val() || '';
+        $('#preview-nom').text((nom + ' ' + prenom).trim() || '-');
+        $('#preview-email').text($('#email').val() || '-');
+        $('#preview-telephone').text($('#telephone').val() || '-');
+        $('#preview-date_naissance').text($('#date_naissance').val() || '-');
+        $('#preview-lieu_naissance').text($('#lieu_naissance').val() || '-');
+        $('#preview-sexe').text($('#sexe').val() || '-');
+        $('#preview-nationalite').text($('#nationalite').val() || '-');
+        $('#preview-lieu_residence').text($('#lieu_residence').val() || '-');
+        $('#preview-cycle').text($('#cycle option:selected').text() || '-');
+        $('#preview-filiere').text($('#filiere option:selected').text() || '-');
+        $('#preview-niveau').text($('#niveau option:selected').text() || '-');
+        $('#preview-classe').text($('#classe option:selected').text() || '-');
+        $('#preview-piece_identite').text($('#piece_identite').val() || '-');
+        $('#preview-numero_cni').text($('#numero_cni').val() || '-');
+    }
+
+    window.updatePreviewFromForm = updatePreview;
+
+    // Les select sont gérés par module_inscription.js
+
+    // Gestion des filières dynamiques - déléguée à module_inscription.js
+    // Les selects cycle/filiere/niveau/classe sont chargés via AJAX
+
+    $('#btnStep1Next').on('click', function() {
+        var step1Valid = true;
+        var today = new Date().toISOString().split('T')[0];
+        
+        $('#step-1 :input[required]').each(function() {
+            if (!$(this).val()) {
+                step1Valid = false;
+            }
+        });
+        
+        var phone = $('#telephone').val();
+        var phoneDigits = phone.replace(/\s/g, '');
+        var validPrefix = ['01', '05', '07'];
+        var hasValidPrefix = validPrefix.some(prefix => phoneDigits.startsWith(prefix));
+        
+        if (phoneDigits.length !== 10 || !hasValidPrefix) {
+            step1Valid = false;
+            $('#telephone').addClass('is-invalid');
+        } else {
+            $('#telephone').removeClass('is-invalid');
+        }
+        
+        var birthDate = $('#date_naissance').val();
+        if (birthDate && birthDate > today) {
+            step1Valid = false;
+            $('#date_naissance').addClass('is-invalid');
+        } else {
+            $('#date_naissance').removeClass('is-invalid');
+        }
+        
+        if (step1Valid) {
+            currentStep = 2;
+            updateStepper();
+        } else {
+            $('#step-1').addClass('was-validated');
+        }
+    });
+
+    $('#btnStep2Prev').on('click', function() {
+        currentStep = 1;
+        updateStepper();
+    });
+
+    $('#btnStep2Next').on('click', function() {
+        var step2Valid = true;
+        $('#step-2 :input[required]').each(function() {
+            if (!$(this).val() && !$(this).prop('disabled')) {
+                step2Valid = false;
+            }
+        });
+        if (step2Valid && $('#cycle').val() && $('#filiere').val() && $('#niveau').val() && $('#classe').val() && $('#piece_identite').val() && $('#numero_cni').val()) {
+            updatePreview();
+            currentStep = 3;
+            updateStepper();
+        } else {
+            $('#step-2').addClass('was-validated');
+        }
+    });
+
+    $('#btnStep3Prev').on('click', function() {
+        currentStep = 2;
+        updateStepper();
+    });
+
+    // 11. Validation du formulaire stepper final
+    $('#inscriptionFormStepper').on('submit', function(e) {
+        var form = $(this);
+        var submitBtn = $('#btnSubmitFinal');
+        var alertSuccess = $('#formAlertSuccess', form.closest('section'));
+        var alertError = $('#formAlertError', form.closest('section'));
+        
+        alertSuccess.addClass('d-none');
+        alertError.addClass('d-none');
+        
+        if (form[0].checkValidity() === false) {
+            e.preventDefault();
+            e.stopPropagation();
+            form.addClass('was-validated');
+            alertError.removeClass('d-none');
+            $('html, body').animate({
+                scrollTop: alertError.offset().top - 120
+            }, 300);
+        } else {
+            e.preventDefault();
+            form.removeClass('was-validated');
+            
+            if (typeof submitInscription === 'function') {
+                submitInscription(form.serialize(), submitBtn);
+            }
+        }
+    });
+
+    // HERO IMAGE SLIDER - Infinite fade transition
+    (function() {
+        var heroImages = $('.hero-img');
+        var slideCount = heroImages.length;
+        var currentIndex = 0;
+
+        if (slideCount > 0) {
+            heroImages.eq(0).addClass('active');
+
+            setInterval(function() {
+                heroImages.eq(currentIndex).removeClass('active');
+                currentIndex = (currentIndex + 1) % slideCount;
+                heroImages.eq(currentIndex).addClass('active');
+            }, 4000);
+        }
+    })();
+
+    // Fonction pour formater l'heure
+    function formatHeure(heure) {
+        if (!heure) return '--';
+        return heure.substring(0, 5);
+    }
+
+    // Fonction pour rendre l'emploi du temps (définie globalement)
+    window.renderEmploisTemps = function(emploisTemps) {
+        if (!emploisTemps || emploisTemps.length === 0) {
+            return '<p class="text-muted mb-0">Aucun emploi du temps disponible pour votre classe.</p>';
+        }
+        
+        var jours = {};
+        $.each(emploisTemps, function(i, seance) {
+            if (!jours[seance.jour]) jours[seance.jour] = [];
+            jours[seance.jour].push(seance);
+        });
+        
+        var html = '<div class="table-responsive"><table class="table table-sm table-bordered"><thead class="table-light"><tr>';
+        var joursList = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+        $.each(joursList, function(i, jour) {
+            if (jours[jour] || Object.keys(jours).length > 0) {
+                html += '<th class="text-center small">' + jour.charAt(0).toUpperCase() + jour.slice(1) + '</th>';
+            }
+        });
+        html += '</tr></thead><tbody><tr>';
+        
+        $.each(joursList, function(i, jour) {
+            if (jours[jour] && jours[jour].length > 0) {
+                html += '<td class="p-2 align-top"><small>';
+                $.each(jours[jour], function(j, seance) {
+                    html += '<div class="mb-2"><strong>' + formatHeure(seance.heure_debut) + '-' + formatHeure(seance.heure_fin) + '</strong><br>';
+                    html += '<span class="text-primary">' + (seance.libelle_matiere || '--') + '</span><br>';
+                    html += '<span class="text-muted">' + (seance.libelle_salle || '--') + '</span></div>';
+                });
+                html += '</small></td>';
+            } else {
+                html += '<td class="text-muted small">-</td>';
+            }
+        });
+        html += '</tr></tbody></table></div>';
+        
+        return html;
+    };
+
+    // ESPACE ÉTUDIANT - Recherche par matricule
+    $('#btnSearchEspace').on('click', function() {
+        var matricule = $('#matriculeSearch').val();
+        var alertBox = $('#espaceAlert');
+
+        console.log('Recherche matricule:', matricule);
+        console.log('URL AJAX:', URL_AJAX_INSCRIPTION);
+
+        if (!matricule) {
+            alertBox.removeClass('d-none').html('<div class="alert alert-warning"><i class="bi bi-exclamation-triangle me-2"></i>Veuillez saisir un matricule</div>');
+            return;
+        }
+
+        var btn = $(this);
+        btn.prop('disabled', true).find('.btn-text').text('Recherche...');
+
+        $.ajax({
+            url: URL_AJAX_INSCRIPTION,
+            method: 'POST',
+            data: { action: 'search_espace', matricule: matricule },
+            dataType: 'json',
+            success: function(response) {
+                console.log('Réponse reçue:', response);
+                console.log('Code reçu:', response.code, 'Type:', typeof response.code);
+                
+                btn.prop('disabled', false).find('.btn-text').text('Rechercher');
+
+                if (String(response.code) === '404' || String(response.code) === '400') {
+                    console.log('Erreur:', response.message);
+                    alertBox.removeClass('d-none').html('<div class="alert alert-danger"><i class="bi bi-exclamation-triangle me-2"></i>' + response.message + '</div>');
+                    $('#student-results').hide();
+                    return;
+                }
+
+                console.log('Vérification code - valeur:', response.code, '- type:', typeof response.code);
+                
+                if (String(response.code) === '200') {
+                    console.log('Code 200 détecté, redirection vers le dashboard...');
+                    
+                    localStorage.setItem('espace_student_data', JSON.stringify(response.data));
+                    window.location.href = HOME_URL + 'espace/dashboard?matricule=' + encodeURIComponent(matricule);
+                }
+            },
+error: function(xhr, status, error) {
+            console.log('Erreur AJAX:', status, error, xhr.responseText);
+            btn.prop('disabled', false).find('.btn-text').text('Rechercher');
+            alertBox.removeClass('d-none').html('<div class="alert alert-danger"><i class="bi bi-exclamation-triangle me-2"></i>Erreur serveur</div>');
+        }
+    });
+});
+ 
+    // Restauration des données après rafraîchissement ou redirection
+    var savedData = localStorage.getItem('espace_student_data');
+    if (savedData && window.location.pathname.includes('espace/dashboard')) {
+        try {
+            var data = JSON.parse(savedData);
+            displayStudentResults(data);
+        } catch (e) {
+            console.log('Erreur parsing localStorage:', e);
+        }
+    }
+    
+function displayStudentResults(data) {
+        console.log('Affichage données restaurées:', data);
+        var student = data.student;
+        var inscription = data.inscription;
+        var paiements = data.paiements;
+        
+        if ($('#matriculeSearch').length) {
+            $('#matriculeSearch').val(student.matricule_etudiant || '');
+        }
+        $('#student-matricule').text(student.matricule_etudiant || '--');
+        $('#student-nom').text(((student.nom_etudiant || '') + ' ' + (student.prenom_etudiant || '')).trim() || '--');
+        $('#student-email').text(student.email_etudiant || '--');
+        $('#student-telephone').text(student.telephone_etudiant || '--');
+        $('#student-naissance').text(student.date_naissance_etudiant || '--');
+        $('#student-nationalite').text(student.nationalite_etudiant || '--');
+
+        if (inscription) {
+            $('#formation-cycle').text(inscription.libelle_cycle || '--');
+            $('#formation-filiere').text(inscription.libelle_filiere || '--');
+            $('#formation-niveau').text(inscription.libelle_niveau || '--');
+            $('#formation-classe').text(inscription.libelle_classe || '--');
+        }
+
+        var paiementsHtml = '';
+        if (paiements && paiements.length > 0) {
+            $.each(paiements, function(i, p) {
+                var statutClass = p.statut_paiement === 'confirme' ? 'confirme' : 'en_attente';
+                var typePaiement = p.type_paiement || 'Scolarité';
+                var modePaiement = p.mode_paiement || '--';
+                var montant = new Intl.NumberFormat('fr-FR').format(p.montant_paiement) + ' FCFA';
+                var date = p.date_paiement ? new Date(p.date_paiement).toLocaleDateString('fr-FR') : '--';
+                
+                paiementsHtml += '<tr>';
+                paiementsHtml += '<td>' + date + '</td>';
+                paiementsHtml += '<td>' + (p.reference_paiement || '--') + '</td>';
+                paiementsHtml += '<td>' + typePaiement + '</td>';
+                paiementsHtml += '<td>' + modePaiement + '</td>';
+                paiementsHtml += '<td class="fw-bold">' + montant + '</td>';
+                paiementsHtml += '<td><span class="badge-status ' + statutClass + '">' + p.statut_paiement + '</span></td>';
+                paiementsHtml += '</tr>';
+            });
+        } else {
+            paiementsHtml = '<tr><td colspan="6" class="text-center py-4 text-muted">Aucun paiement enregistré</td></tr>';
+        }
+        $('#paiements-list').html(paiementsHtml);
+
+        if (data.emplois_temps) {
+            var edtHtml = renderEmploisTemps(data.emplois_temps);
+            $('#edt-content').html(edtHtml);
+            $('#edt-section').show();
+        }
+
+        $('#student-results').show();
+    }
+   
+    // Impression emploi du temps
+    $('#btnPrintEmploiDuTemps, #btnDownloadEmploiDuTemps').on('click', function() {
+        var savedData = localStorage.getItem('espace_student_data');
+        if (!savedData) return;
+        
+        var data = JSON.parse(savedData);
+        var isPdf = $(this).attr('id') === 'btnDownloadEmploiDuTemps';
+        
+        if (isPdf) {
+            var form = $('<form method="POST" action="' + URL_AJAX_INSCRIPTION + '"><input type="hidden" name="action" value="download_edt">');
+            form.append('<input type="hidden" name="emplois" value="' + encodeURIComponent(JSON.stringify(data.emplois_temps)) + '">');
+            form.append('<input type="hidden" name="student" value="' + encodeURIComponent(JSON.stringify(data.student)) + '">');
+            form.append('<input type="hidden" name="inscription" value="' + encodeURIComponent(JSON.stringify(data.inscription)) + '">');
+            $('body').append(form);
+            form.trigger('submit');
+            form.remove();
+        } else {
+            var printWindow = window.open('', '_blank');
+            var html = '<!DOCTYPE html><html><head><title>Emploi du Temps</title>';
+            html += '<style>body{font-family:Arial,sans-serif;margin:20px;}h1{color:#004080;text-align:center;}';
+            html += 'h2{margin-top:20px;border-bottom:1px solid #ddd;padding-bottom:5px;}';
+            html += 'table{width:100%;border-collapse:collapse;margin-top:10px;}';
+            html += 'th,td{border:1px solid #ccc;padding:6px;text-align:center;font-size:11px;}';
+            html += 'th{background-color:#f0f8ff;}.info{margin-bottom:15px;}</style></head><body>';
+            html += '<h1>Emploi du Temps</h1>';
+            html += '<div class="info"><p><strong>Étudiant :</strong> ' + (data.student.prenom_etudiant || '') + ' ' + (data.student.nom_etudiant || '') + '</p>';
+            html += '<p><strong>Classe :</strong> ' + (data.inscription?.libelle_classe || '-') + ' | <strong>Filière :</strong> ' + (data.inscription?.libelle_filiere || '-') + '</p></div>';
+            
+            var joursList = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+            $.each(joursList, function(i, jour) {
+                var seances = data.emplois_temps?.filter(function(s) { return s.jour === jour; });
+                if (seances && seances.length > 0) {
+                    html += '<h2>' + jour.charAt(0).toUpperCase() + jour.slice(1) + '</h2><table><thead><tr>';
+                    html += '<th>Heure</th><th>Matière</th><th>Enseignant</th><th>Salle</th></tr></thead><tbody>';
+                    $.each(seances, function(j, s) {
+                        html += '<tr><td>' + (s.heure_debut || '--').substring(0,5) + ' - ' + (s.heure_fin || '--').substring(0,5) + '</td>';
+                        html += '<td>' + (s.libelle_matiere || '-') + '</td>';
+                        html += '<td>' + (s.nom_enseignant || '-') + '</td>';
+                        html += '<td>' + (s.libelle_salle || '-') + '</td></tr>';
+                    });
+                    html += '</tbody></table>';
+                }
+            });
+            
+            html += '</body></html>';
+            printWindow.document.write(html);
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+        }
+    });
+  
+    $('#matriculeSearch').on('keypress', function(e) {
+        if (e.which === 13) {
+            $('#btnSearchEspace').click();
+        }
+    });
+});
+
+
+
+// demarrage video
+
