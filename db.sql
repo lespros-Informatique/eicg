@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3306
--- Généré le : dim. 05 juil. 2026 à 22:02
+-- Généré le : lun. 06 juil. 2026 à 23:21
 -- Version du serveur : 9.1.0
 -- Version de PHP : 8.3.14
 
@@ -572,6 +572,7 @@ CREATE TABLE IF NOT EXISTS `inscriptions` (
   `created_at_inscription` datetime DEFAULT NULL,
   `updated_at_inscription` datetime DEFAULT NULL,
   `montant_scolarite_inscription` decimal(10,2) DEFAULT '0.00',
+  `affectation_etat` enum('oui','non') DEFAULT NULL,
   `statut_inscription` enum('valide','solde','annule') DEFAULT 'valide',
   PRIMARY KEY (`id_inscription`),
   UNIQUE KEY `uq_inscription` (`etudiant_code`,`annee_code`)
@@ -581,15 +582,15 @@ CREATE TABLE IF NOT EXISTS `inscriptions` (
 -- Déchargement des données de la table `inscriptions`
 --
 
-INSERT INTO `inscriptions` (`id_inscription`, `code_inscription`, `etudiant_code`, `classe_code`, `etablissement_code`, `annee_code`, `user_code`, `created_at_inscription`, `updated_at_inscription`, `montant_scolarite_inscription`, `statut_inscription`) VALUES
-(1, 'INSC-0MS993GP', 'ETUD-X5V8FVE8', 'CLS005', 'EICG001', '2026-2027', 'USR001', '2026-06-30 23:08:52', NULL, 0.00, 'valide'),
-(2, 'INSC-8B8D8DRI', 'ETUD-LLH6UMFC', 'CLS002', 'EICG001', '2026-2027', 'USR001', '2026-07-01 11:39:55', NULL, 0.00, 'valide'),
-(3, 'INSC-JF339D0C', 'ETUD-VSKVYA1Y', 'CLS003', 'EICG001', '2026-2027', 'USR001', '2026-07-01 12:02:03', NULL, 0.00, 'valide'),
-(4, 'INSC-GE9W1BGC', 'ETUD-LLH6UMFC', 'CLS004', 'EICG001', '2027-2028', 'USR001', '2026-07-01 15:56:30', NULL, 0.00, 'valide'),
-(5, 'INSC-2NTUNVRZ', 'ETUD-YW1HPJI9', 'CLS003', 'EICG001', '2026-2027', 'USR001', '2026-07-01 15:58:13', NULL, 0.00, 'valide'),
-(7, 'INSC-D0OLSQM9', 'ETUD-CHCFUWU0', 'CLS001', 'EICG001', '2026-2027', 'USR001', '2026-07-03 16:46:38', NULL, 0.00, 'valide'),
-(8, 'INSC-JKIUT30J', 'ETUD-JPJNZMLC', 'CLS003', 'EICG001', '2026-2027', 'USR001', '2026-07-03 17:08:39', NULL, 0.00, 'valide'),
-(9, 'INSC-F2DJIFKO', 'ETUD-F9H2G43H', 'CLS001', 'EICG001', '2026-2027', 'USR001', '2026-07-03 19:02:31', NULL, 0.00, 'valide');
+INSERT INTO `inscriptions` (`id_inscription`, `code_inscription`, `etudiant_code`, `classe_code`, `etablissement_code`, `annee_code`, `user_code`, `created_at_inscription`, `updated_at_inscription`, `montant_scolarite_inscription`, `affectation_etat`, `statut_inscription`) VALUES
+(1, 'INSC-0MS993GP', 'ETUD-X5V8FVE8', 'CLS005', 'EICG001', '2026-2027', 'USR001', '2026-06-30 23:08:52', NULL, 0.00, NULL, 'valide'),
+(2, 'INSC-8B8D8DRI', 'ETUD-LLH6UMFC', 'CLS002', 'EICG001', '2026-2027', 'USR001', '2026-07-01 11:39:55', NULL, 0.00, NULL, 'valide'),
+(3, 'INSC-JF339D0C', 'ETUD-VSKVYA1Y', 'CLS003', 'EICG001', '2026-2027', 'USR001', '2026-07-01 12:02:03', NULL, 0.00, NULL, 'valide'),
+(4, 'INSC-GE9W1BGC', 'ETUD-LLH6UMFC', 'CLS004', 'EICG001', '2027-2028', 'USR001', '2026-07-01 15:56:30', NULL, 0.00, NULL, 'valide'),
+(5, 'INSC-2NTUNVRZ', 'ETUD-YW1HPJI9', 'CLS003', 'EICG001', '2026-2027', 'USR001', '2026-07-01 15:58:13', NULL, 0.00, NULL, 'valide'),
+(7, 'INSC-D0OLSQM9', 'ETUD-CHCFUWU0', 'CLS001', 'EICG001', '2026-2027', 'USR001', '2026-07-03 16:46:38', NULL, 0.00, NULL, 'valide'),
+(8, 'INSC-JKIUT30J', 'ETUD-JPJNZMLC', 'CLS003', 'EICG001', '2026-2027', 'USR001', '2026-07-03 17:08:39', NULL, 0.00, NULL, 'valide'),
+(9, 'INSC-F2DJIFKO', 'ETUD-F9H2G43H', 'CLS001', 'EICG001', '2026-2027', 'USR001', '2026-07-03 19:02:31', NULL, 0.00, NULL, 'valide');
 
 -- --------------------------------------------------------
 

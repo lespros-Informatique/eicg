@@ -30,6 +30,8 @@ const OLD_URL = "old_url";
 CONST DAYS = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
 
 
+CONST AFFECTATION_ETAT = ['oui', 'non'];
+
 CONST MONTHS = [
     'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
     'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'

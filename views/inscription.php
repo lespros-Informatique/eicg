@@ -153,7 +153,7 @@
                         <label for="telephone" class="form-label">Téléphone <span class="text-danger" aria-hidden="true">*</span></label>
                         <input type="tel" class="form-control custom-input" id="telephone" name="telephone"
                             placeholder="07 XX XX XX XX" required aria-required="true" maxlength="14">
-                        <div class="invalid-feedback">Le téléphone est requis (format: 07 XX XX XX XX).</div>
+                        <div class="invalid-feedback">Le téléphone est requis (format: 07 ou 05 ou 01 XX XX XX XX).</div>
                     </div>
 
                     <!-- Date de naissance -->
