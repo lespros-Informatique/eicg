@@ -15,12 +15,12 @@
 <!-- ================================================================
       SECTION HERO – Inscription
 ==================================================================================== -->
-<section id="hero" class="hero-section" aria-label="Inscription">
+<!-- <section id="hero" class="hero-section" aria-label="Inscription">
     <div class="container">
-        <div class="row align-items-center min-vh-hero">
+        <div class="row align-items-center min-vh-hero"> -->
 
             <!-- CONTENU TEXTE -->
-            <div class="col-lg-7 col-xl-6">
+            <!-- <div class="col-lg-7 col-xl-6">
                 <div class="hero-content">
                     <span class="hero-badge">Inscription 2025-2026</span>
                     <h1 class="hero-title">
@@ -35,20 +35,20 @@
                         Processus intelligent en 3 étapes pour une expérience optimale.
                     </p>
                 </div>
-            </div>
+            </div> -->
 
             <!-- IMAGE / VISUEL HERO -->
-            <div class="col-lg-5 col-xl-6 d-none d-lg-flex justify-content-end">
+            <!-- <div class="col-lg-5 col-xl-6 d-none d-lg-flex justify-content-end">
                 <div class="hero-visual" aria-hidden="true">
                     <div class="hero-img-wrapper">
-                        <img src="<?= ASSETS ?>images/sigin.jpg" alt="Contact EICG">
-                    </div>
+                        <img src="<?php // ASSETS ?>images/sigin.jpg" alt="Contact EICG">
+                    </div> -->
                     <!-- BADGE FLOTTANT -->
-                    <div class="floating-badge">
+                    <!-- <div class="floating-badge">
                         <i class="bi bi-pencil-square"></i>
                         <div>
                             <strong>Inscription</strong>
-                            <small><?= ANNEE_ACADEMIQUE ?></small>
+                            <small><?php // ANNEE_ACADEMIQUE ?></small>
                         </div>
                     </div>
                 </div>
@@ -56,7 +56,7 @@
 
         </div>
     </div>
-</section>
+</section> -->
 
 <!-- ================================================================
       SECTION FORMULAIRE D'INSCRIPTION STEPPER
@@ -101,7 +101,8 @@
                     <div class="stepper-icon">
                         <i class="bi bi-3-circle"></i>
                     </div>
-                    <div class="stepper-label">Confirmation<br><span class="step-small">Finale</span></div>
+                    <div class="stepper-label">RESUMÉ DES 
+<br><span class="step-small">Informations</span></div>
                 </div>
             </div>
             <div class="stepper-progress">
@@ -152,7 +153,7 @@
                     <div class="col-sm-6">
                         <label for="telephone" class="form-label">Téléphone <span class="text-danger" aria-hidden="true">*</span></label>
                         <input type="tel" class="form-control custom-input" id="telephone" name="telephone"
-                            placeholder="07 XX XX XX XX" required aria-required="true" maxlength="14">
+                            placeholder="XX XX XX XX XX" required aria-required="true" maxlength="14">
                         <div class="invalid-feedback">Le téléphone est requis (format: 07 ou 05 ou 01 XX XX XX XX).</div>
                     </div>
 
@@ -173,11 +174,11 @@
 
                     <!-- Sexe -->
                     <div class="col-sm-6">
-                        <label for="sexe" class="form-label">Sexe <span class="text-danger" aria-hidden="true">*</span></label>
+                        <label for="sexe" class="form-label">Genre / Sexe <span class="text-danger" aria-hidden="true">*</span></label>
                         <select class="form-select custom-input" id="sexe" name="sexe" required aria-required="true">
-                            <option value="" disabled selected>Choisir le sexe</option>
-                            <option value="Homme">Homme</option>
-                            <option value="Femme">Femme</option>
+                            <option value="" disabled selected>Choisir votre genre</option>
+                            <option value="MASCULIN">MASCULIN</option>
+                            <option value="FEMININ">FEMININ</option>
                         </select>
                         <div class="invalid-feedback">Le sexe est obligatoire.</div>
                     </div>
@@ -185,8 +186,13 @@
                     <!-- Nationalité -->
                     <div class="col-sm-6">
                         <label for="nationalite" class="form-label">Nationalité <span class="text-danger" aria-hidden="true">*</span></label>
-                        <input type="text" class="form-control custom-input" id="nationalite" name="nationalite"
-                            placeholder="Votre nationalité" required aria-required="true" value="Ivoirienne">
+                         <select class="form-select custom-input" id="nationalite" name="nationalite" required aria-required="true">
+                            <option value="" disabled selected>Choisir votre Nationalité</option>
+                            <option value="CÔTE D'IVOIRE">CÔTE D'IVOIRE</option>
+                            <option value="MALI">MALI</option>
+                            <option value="BURKINA">BURKINA</option>
+                        </select>
+                
                         <div class="invalid-feedback">La nationalité est obligatoire.</div>
                     </div>
 
@@ -211,9 +217,9 @@
                 <div class="row g-3">
                     <div class="col-12 mb-3">
                         <h4 class="mb-0" style="color: var(--color-primary);">
-                            <i class="bi bi-mortarboard me-2"></i>Étape 2 : Choix de la formation et de la classe
+                            <i class="bi bi-mortarboard me-2"></i>Étape 2 : Choix de la formation
                         </h4>
-                        <p class="text-muted small mb-0">Sélectionnez votre formation et votre classe</p>
+                        <p class="text-muted small mb-0">Sélectionnez votre formation</p>
                     </div>
 
 <!-- Cycle -->
@@ -222,17 +228,33 @@
                          <select class="form-select custom-input" id="cycle" name="cycle" required aria-required="true">
                              <option value="" disabled selected>Chargement...</option>
                          </select>
-                         <div class="invalid-feedback">Le cycle est obligatoire.</div>
-                     </div>
+                          <div class="invalid-feedback">Le cycle est obligatoire.</div>
+                      </div>
 
-                     <!-- Filière -->
-                     <div class="col-12">
-                         <label for="filiere" class="form-label">Filière <span class="text-danger" aria-hidden="true">*</span></label>
-                         <select class="form-select custom-input" id="filiere" name="filiere" required aria-required="true" disabled>
-                             <option value="" disabled selected>Sélectionnez d'abord un cycle</option>
-                         </select>
-                         <div class="invalid-feedback">La filière est obligatoire.</div>
-                     </div>
+                      <!-- Affectation -->
+                      <div class="col-12 d-none" id="affectation_etat_block">
+                          <label class="form-label">Affecté par l'État ? <span class="text-danger" aria-hidden="true">*</span></label>
+                          <div class="d-flex gap-3">
+                              <div class="form-check">
+                                  <input class="form-check-input" type="radio" name="affectation_etat" id="affectation_etat_oui" value="oui" required>
+                                  <label class="form-check-label" for="affectation_etat_oui">Oui</label>
+                              </div>
+                              <div class="form-check">
+                                  <input class="form-check-input" type="radio" name="affectation_etat" id="affectation_etat_non" value="non" required>
+                                  <label class="form-check-label" for="affectation_etat_non">Non</label>
+                              </div>
+                          </div>
+                          <div class="invalid-feedback">L'affectation est obligatoire.</div>
+                      </div>
+
+                      <!-- Filière -->
+                      <div class="col-12">
+                          <label for="filiere" class="form-label">Filière <span class="text-danger" aria-hidden="true">*</span></label>
+                          <select class="form-select custom-input" id="filiere" name="filiere" required aria-required="true" disabled>
+                              <option value="" disabled selected>Sélectionnez d'abord un cycle</option>
+                          </select>
+                          <div class="invalid-feedback">La filière est obligatoire.</div>
+                      </div>
 
                      <!-- Niveau -->
                      <div class="col-12">
@@ -363,13 +385,17 @@
                                     <span class="preview-value" id="preview-cycle">-</span>
                                 </div>
                                 <div class="preview-item">
-                                    <span class="preview-label">Filière</span>
-                                    <span class="preview-value" id="preview-filiere">-</span>
-                                </div>
-<div class="preview-item">
-                                     <span class="preview-label">Niveau</span>
-                                     <span class="preview-value" id="preview-niveau">-</span>
+                                     <span class="preview-label">Filière</span>
+                                     <span class="preview-value" id="preview-filiere">-</span>
                                  </div>
+                                 <div class="preview-item">
+                                     <span class="preview-label">Affectation</span>
+                                     <span class="preview-value" id="preview-affectation_etat">-</span>
+                                 </div>
+<div class="preview-item">
+                                      <span class="preview-label">Niveau</span>
+                                      <span class="preview-value" id="preview-niveau">-</span>
+                                  </div>
                                  <div class="preview-item">
                                      <span class="preview-label">Classe</span>
                                      <span class="preview-value" id="preview-classe">-</span>
@@ -422,7 +448,7 @@
         <div class="inscription-mode-panel" id="mode-panel-reinscription" role="tabpanel" aria-labelledby="mode-tab-reinscription">
             <div class="reinscription-panel-content">
                 <div class="row justify-content-center">
-                    <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+                    <div class="col-12 col-md-10 col-lg-10 col-xl-12">
                         <div class="reinscription-search-card">
                             <div class="text-center mb-4">
                                 <div class="reinscription-icon-circle mb-3">
@@ -664,38 +690,65 @@
         <!-- EN-TÊTE DE SECTION -->
         <div class="section-header text-center mb-5">
             <span class="section-label">Pièces requises</span>
-            <h2 id="conditions-title" class="section-title">Conditions d'Admission</h2>
+            <h2 id="conditions-title" class="section-title">Liste des documents à fournir</h2>
             <div class="section-divider"></div>
         </div>
 
         <div class="row g-4">
 
-            <div class="col-md-6">
+            <div class="col-md-4">
                 <article class="prog-card h-100" aria-label="Conditions générales">
                     <div class="prog-card-icon">
                         <i class="bi bi-1-circle"></i>
                     </div>
-                    <h3 class="prog-card-title">Conditions Générales</h3>
-                    <ul class="prog-features list-unstyled mb-4">
-                        <li><i class="bi bi-check-circle-fill me-2"></i>Être titulaire d'un BAC ou équivalent</li>
-                        <li><i class="bi bi-check-circle-fill me-2"></i>Avoir un niveau en informatique requis</li>
-                        <li><i class="bi bi-check-circle-fill me-2"></i>Maîtrise du français écrit et oral</li>
-                        <li><i class="bi bi-check-circle-fill me-2"></i>Disponibilité pour les cours et stages</li>
+                    <h3 class="prog-card-title"> BTS</h3>
+                  <ul class="prog-features list-unstyled mb-4">
+                         <li><i class="bi bi-check-circle-fill me-2"></i>Une photocopie de l'acte de naissance (ou extrait d'acte de naissance).</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Une photocopie de la Carte Nationale d'Identité (CNI) ou du passeport (ou une copie du récépissé).</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Une photocopie du relevé de notes du Baccalauréat.</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Le reçu de paiement des frais d'inscription.</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>La fiche d'inscription dûment remplie et signée.</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Une chemise à rabat ou un dossier suspendu</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Quatre (04) photos d'identité récentes.</li>
+                    </ul>
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="prog-card h-100" aria-label="Conditions générales">
+                    <div class="prog-card-icon">
+                        <i class="bi bi-2-circle"></i>
+                    </div>
+                    <h3 class="prog-card-title">LICENCE & MASTER</h3>
+                    
+                      <ul class="prog-features list-unstyled mb-4">
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Une photocopie de l'acte de naissance (ou extrait d'acte de naissance).</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Une photocopie de la Carte Nationale d'Identité (CNI) ou du passeport (ou une copie du récépissé).</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Une photocopie du relevé de notes du Baccalauréat.</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Une photocopie des relevés de notes des études supérieures déjà effectuées</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Le reçu de paiement des frais d'inscription.</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Une photocopie du diplôme obtenu (BTS, DUT, Licence 3 ou équivalent ou tout autre diplôme).</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>La fiche d'inscription dûment remplie et signée.</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Une photocopie de l'attestation de réussite de la Licence 3 (si le diplôme définitif n'est pas encore disponible pour les Masters).</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Une chemise à rabat ou un dossier suspendu</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Quatre (04) photos d'identité récentes.</li>
                     </ul>
                 </article>
             </div>
 
-            <div class="col-md-6">
+            <div class="col-md-4">
                 <article class="prog-card h-100" aria-label="Pièces à fournir">
                     <div class="prog-card-icon">
-                        <i class="bi bi-2-circle"></i>
+                        <i class="bi bi-3-circle"></i>
                     </div>
-                    <h3 class="prog-card-title">Pièces à Fournir</h3>
-                    <ul class="prog-features list-unstyled mb-4">
-                        <li><i class="bi bi-check-circle-fill me-2"></i>Copies certifiées conformes du BAC</li>
-                        <li><i class="bi bi-check-circle-fill me-2"></i>Acte de naissance</li>
-                        <li><i class="bi bi-check-circle-fill me-2"></i>Certificat de résidence</li>
-                        <li><i class="bi bi-check-circle-fill me-2"></i>Photos d'identité (4 pièces)</li>
+                    <h3 class="prog-card-title">AUTRES</h3>
+                     <ul class="prog-features list-unstyled mb-4">
+                         <li><i class="bi bi-check-circle-fill me-2"></i>Une photocopie de l'acte de naissance (ou extrait d'acte de naissance).</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Une photocopie de la Carte Nationale d'Identité (CNI) ou du passeport (ou une copie du récépissé).</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Une photocopie du dernier diplôme obtenu ou du dernier bulletin de notes</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Le reçu de paiement des frais d'inscription.</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>La fiche d'inscription dûment remplie et signée.</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Une chemise à rabat ou un dossier suspendu</li>
+                        <li><i class="bi bi-check-circle-fill me-2"></i>Quatre (04) photos d'identité récentes.</li>
                     </ul>
                 </article>
             </div>

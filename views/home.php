@@ -229,7 +229,7 @@
                         réussir dans un marché du travail en constante mutation.
                     </p>
                     <div class="mt-4">
-                        <a href="<?= HOME ?>contact" class="btn btn-secondary-custom btn-lg">
+                        <a href="<?= HOME ?>inscription" class="btn btn-secondary-custom btn-lg">
                             <i class="bi bi-pencil-square me-2"></i>S'inscrire
                         </a>
                     </div>

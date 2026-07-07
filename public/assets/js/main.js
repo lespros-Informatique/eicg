@@ -279,6 +279,13 @@ $(document).ready(function() {
         $('#preview-lieu_residence').text($('#lieu_residence').val() || '-');
         $('#preview-cycle').text($('#cycle option:selected').text() || '-');
         $('#preview-filiere').text($('#filiere option:selected').text() || '-');
+        var affectation = '-';
+        if ($('#affectation_etat_oui').is(':checked')) {
+            affectation = 'Oui';
+        } else if ($('#affectation_etat_non').is(':checked')) {
+            affectation = 'Non';
+        }
+        $('#preview-affectation_etat').text(affectation);
         $('#preview-niveau').text($('#niveau option:selected').text() || '-');
         $('#preview-classe').text($('#classe option:selected').text() || '-');
         $('#preview-piece_identite').text($('#piece_identite').val() || '-');
@@ -342,12 +349,19 @@ $(document).ready(function() {
                 step2Valid = false;
             }
         });
-        if (step2Valid && $('#cycle').val() && $('#filiere').val() && $('#niveau').val() && $('#classe').val() && $('#piece_identite').val() && $('#numero_cni').val()) {
+        var affectationOk = true;
+        if (!$('#affectation_etat_block').hasClass('d-none')) {
+            affectationOk = $('input[name="affectation_etat"]:checked').val() ? true : false;
+        }
+        if (step2Valid && affectationOk && $('#cycle').val() && $('#filiere').val() && $('#niveau').val() && $('#classe').val() && $('#piece_identite').val() && $('#numero_cni').val()) {
             updatePreview();
             currentStep = 3;
             updateStepper();
         } else {
             $('#step-2').addClass('was-validated');
+            if (!affectationOk) {
+                $.notify('Veuillez sélectionner une affectation (Oui ou Non)', 'error');
+            }
         }
     });
 

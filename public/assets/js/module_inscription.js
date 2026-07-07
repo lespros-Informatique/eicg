@@ -29,7 +29,12 @@ function loadFilieres(cycle_code) {
             $.each(response.data, function(i, filiere) {
                 options += '<option value="' + filiere.code_filiere + '">' + filiere.libelle_filiere + '</option>';
             });
-            $('#filiere').prop('disabled', false).html(options);
+            var $filiere = $('#filiere');
+            if ($('#affectation_etat_block').is(':visible') && !$('input[name="affectation_etat"]:checked').val()) {
+                $filiere.prop('disabled', true).html(options);
+            } else {
+                $filiere.prop('disabled', false).html(options);
+            }
         } else {
             console.error('Erreur chargement filières:', response.message);
         }
@@ -169,6 +174,8 @@ function submitInscription(formData, submitBtn) {
                 }, { once: true });
                 $('#inscriptionFormStepper')[0].reset();
                 $('#cycle, #filiere, #niveau, #classe').prop('disabled', true);
+                $('#affectation_etat_block').addClass('d-none');
+                $('input[name="affectation_etat"]').prop('checked', false).prop('required', false);
                 var currentStep = 1;
                 window.updateStepper && window.updateStepper();
                 $('html, body').animate({
@@ -199,6 +206,21 @@ $(document).ready(function() {
         $('#filiere, #niveau, #classe').prop('disabled', true).html('<option value="" disabled selected>-</option>');
         if (cycle_code) {
             loadFilieres(cycle_code);
+        }
+        var cycleLibelle = $('#cycle option:selected').text().trim();
+        if (cycleLibelle === 'BTS') {
+            $('#affectation_etat_block').removeClass('d-none');
+            $('input[name="affectation_etat"]').prop('required', true);
+            $('#filiere').prop('disabled', true);
+        } else {
+            $('#affectation_etat_block').addClass('d-none');
+            $('input[name="affectation_etat"]').prop('checked', false).prop('required', false);
+        }
+    });
+
+    $('input[name="affectation_etat"]').on('change', function() {
+        if ($('#affectation_etat_block').is(':visible')) {
+            $('#filiere').prop('disabled', false);
         }
     });
     

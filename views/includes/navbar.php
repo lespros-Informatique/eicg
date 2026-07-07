@@ -100,7 +100,9 @@
                             <li>
                                 <hr class="dropdown-divider">
                             </li>
-                            <li><a class="dropdown-item" href="#formations">Certification Administration</a></li>
+                            <li><a class="dropdown-item" href="#formations">Certification</a></li>
+                            
+                            <li><a class="dropdown-item" href="#formations">Anglais</a></li>
                         </ul>
                     </li>
 

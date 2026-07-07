@@ -188,6 +188,17 @@ public function test()
             $matricule_etudiant = "BTS".date('Y').date('Ymdhms');
             $code_inscription = $fc->generateCode(TABLES::INSCRIPTIONS, "code_inscription", "INSC-", 8);
 
+            $cycle_code = $_POST['cycle'] ?? null;
+            $affectation_etat = null;
+            $cycle = $fc->find('cycles', 'code_cycle', $cycle_code);
+            if ($cycle && isset($cycle['libelle_cycle']) && strcasecmp($cycle['libelle_cycle'], 'BTS') === 0) {
+                if (empty($_POST['affectation_etat']) || !in_array($_POST['affectation_etat'], ['oui', 'non'])) {
+                    echo json_encode(["code" => 400, "message" => "L'affectation est obligatoire pour ce cycle."]);
+                    return;
+                }
+                $affectation_etat = $_POST['affectation_etat'];
+            }
+
             $data_etudiant = [
                 'code_etudiant'      => $code_etudiant,
                 'matricule_etudiant' => $matricule_etudiant,
@@ -215,7 +226,8 @@ public function test()
                 'user_code'          => 'USR001',
                 'annee_code'         => $_POST['annee'] ?? '2026-2027',
                 'created_at_inscription' => Model::dateActuelle(),
-                'statut_inscription' => 'valide'
+                'statut_inscription' => 'valide',
+                'affectation_etat'   => $affectation_etat
             ];
 
             if ($fc->create(TABLES::ETUDIANTS, $data_etudiant) && $fc->create(TABLES::INSCRIPTIONS, $data_inscription)) {
