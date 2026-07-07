@@ -238,20 +238,22 @@ $(document).ready(function() {
         }
         $(this).val(val);
     });
-    var currentStep = 1;
+    window.currentStep = 1;
     var totalSteps = 3;
 
     function updateStepper() {
         $('.stepper-item').removeClass('active completed');
-        $('.stepper-item[data-step="' + currentStep + '"]').addClass('active');
-        for (var i = 1; i < currentStep; i++) {
+        $('.stepper-item[data-step="' + window.currentStep + '"]').addClass('active');
+        for (var i = 1; i < window.currentStep; i++) {
             $('.stepper-item[data-step="' + i + '"]').addClass('completed');
         }
-        var progressPercent = ((currentStep - 1) / (totalSteps - 1)) * 100;
+        var progressPercent = ((window.currentStep - 1) / (totalSteps - 1)) * 100;
         $('.stepper-progress-bar').css('width', progressPercent + '%');
         $('.step-content').removeClass('active');
-        $('#step-' + currentStep).addClass('active');
+        $('#step-' + window.currentStep).addClass('active');
     }
+
+    window.updateStepper = updateStepper;
 
     function validateStep(step) {
         var form = $('#inscriptionFormStepper');
@@ -277,6 +279,16 @@ $(document).ready(function() {
         $('#preview-sexe').text($('#sexe').val() || '-');
         $('#preview-nationalite').text($('#nationalite').val() || '-');
         $('#preview-lieu_residence').text($('#lieu_residence').val() || '-');
+        var photoName = $('#photo_etudiant').data('uploaded-name') || ($('#photo_etudiant')[0].files[0] ? $('#photo_etudiant')[0].files[0].name : '-');
+        $('#preview-photo_etudiant').text(photoName);
+        var photoPreview = $('#photo_etudiant').data('uploaded-preview');
+        if (photoPreview) {
+            $('#preview-photo-thumb').attr('src', photoPreview).show();
+        } else {
+            $('#preview-photo-thumb').hide().attr('src', '');
+        }
+        $('#preview-piece_identite').text($('#piece_identite').val() || '-');
+        $('#preview-numero_cni').text($('#numero_cni').val() || '-');
         $('#preview-cycle').text($('#cycle option:selected').text() || '-');
         $('#preview-filiere').text($('#filiere option:selected').text() || '-');
         var affectation = '-';
@@ -288,8 +300,6 @@ $(document).ready(function() {
         $('#preview-affectation_etat').text(affectation);
         $('#preview-niveau').text($('#niveau option:selected').text() || '-');
         $('#preview-classe').text($('#classe option:selected').text() || '-');
-        $('#preview-piece_identite').text($('#piece_identite').val() || '-');
-        $('#preview-numero_cni').text($('#numero_cni').val() || '-');
     }
 
     window.updatePreviewFromForm = updatePreview;
@@ -308,6 +318,11 @@ $(document).ready(function() {
                 step1Valid = false;
             }
         });
+
+        var photoFile = $('#photo_etudiant')[0].files[0];
+        if (!photoFile) {
+            step1Valid = false;
+        }
         
         var phone = $('#telephone').val();
         var phoneDigits = phone.replace(/\s/g, '');
@@ -330,16 +345,26 @@ $(document).ready(function() {
         }
         
         if (step1Valid) {
-            currentStep = 2;
+            window.currentStep = 2;
             updateStepper();
+            saveFormState && saveFormState();
         } else {
             $('#step-1').addClass('was-validated');
         }
     });
 
     $('#btnStep2Prev').on('click', function() {
-        currentStep = 1;
+        window.currentStep = 1;
         updateStepper();
+        saveFormState && saveFormState();
+    });
+
+    $('#step-1 input, #step-1 select, #step-1 textarea').on('change input', function() {
+        saveFormState && saveFormState();
+    });
+
+    $('#step-2 input, #step-2 select, #step-2 textarea').on('change input', function() {
+        saveFormState && saveFormState();
     });
 
     $('#btnStep2Next').on('click', function() {
@@ -353,10 +378,11 @@ $(document).ready(function() {
         if (!$('#affectation_etat_block').hasClass('d-none')) {
             affectationOk = $('input[name="affectation_etat"]:checked').val() ? true : false;
         }
-        if (step2Valid && affectationOk && $('#cycle').val() && $('#filiere').val() && $('#niveau').val() && $('#classe').val() && $('#piece_identite').val() && $('#numero_cni').val()) {
+        if (step2Valid && affectationOk && $('#cycle').val() && $('#filiere').val() && $('#niveau').val() && $('#classe').val()) {
             updatePreview();
-            currentStep = 3;
+            window.currentStep = 3;
             updateStepper();
+            saveFormState && saveFormState();
         } else {
             $('#step-2').addClass('was-validated');
             if (!affectationOk) {
@@ -366,8 +392,9 @@ $(document).ready(function() {
     });
 
     $('#btnStep3Prev').on('click', function() {
-        currentStep = 2;
+        window.currentStep = 2;
         updateStepper();
+        saveFormState && saveFormState();
     });
 
     // 11. Validation du formulaire stepper final
@@ -393,7 +420,8 @@ $(document).ready(function() {
             form.removeClass('was-validated');
             
             if (typeof submitInscription === 'function') {
-                submitInscription(form.serialize(), submitBtn);
+                var formData = new FormData(form[0]);
+                submitInscription(formData, submitBtn);
             }
         }
     });

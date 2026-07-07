@@ -196,19 +196,58 @@
                         <div class="invalid-feedback">La nationalité est obligatoire.</div>
                     </div>
 
-                    <!-- Lieu de résidence -->
-                    <div class="col-12">
-                        <label for="lieu_residence" class="form-label">Lieu de résidence <span class="text-danger" aria-hidden="true">*</span></label>
-                        <textarea class="form-control custom-input" id="lieu_residence" name="lieu_residence" rows="2"
-                            placeholder="Adresse complète" required aria-required="true"></textarea>
-                        <div class="invalid-feedback">Le lieu de résidence est obligatoire.</div>
-                    </div>
+                     <!-- Lieu de résidence -->
+                     <div class="col-sm-6">
+                         <label for="lieu_residence" class="form-label">Lieu de résidence <span class="text-danger" aria-hidden="true">*</span></label>
+                         <input type="text" class="form-control custom-input" id="lieu_residence" name="lieu_residence"
+                             placeholder="Votre lieu de résidence" required aria-required="true">
+                         <div class="invalid-feedback">Le lieu de résidence est obligatoire.</div>
+                     </div>
 
-                    <div class="col-12 mt-4">
-                        <button type="button" class="btn btn-secondary-custom btn-lg w-100" id="btnStep1Next">
-                            <span>Continuer <i class="bi bi-arrow-right ms-2"></i></span>
-                        </button>
-                    </div>
+                      <!-- Photo d'identité -->
+                      <div class="col-sm-6">
+                          <label class="form-label">Photo d'identité <span class="text-danger" aria-hidden="true">*</span></label>
+                          <input type="file" class="form-control custom-input" id="photo_etudiant" name="photo_etudiant" accept="image/*" required aria-required="true">
+                          <div class="invalid-feedback">La photo est obligatoire.</div>
+                          <div id="photoPreviewContainer" class="photo-preview-wrapper d-none">
+                              <div class="photo-preview-square" id="photoPreviewSquare">
+                                  <img id="photoPreviewImg" src="" alt="Aperçu photo">
+                              </div>
+                              <div class="photo-preview-info">
+                                  <span class="photo-preview-name" id="photoPreviewName">-</span>
+                                  <span class="photo-preview-hint">JPG, PNG ou WEBP (max 5 Mo)</span>
+                              </div>
+                          </div>
+                      </div>
+
+                     <!-- Type de pièce d'identité -->
+                     <div class="col-sm-6">
+                         <label for="piece_identite" class="form-label">Type de pièce d'identité <span class="text-danger" aria-hidden="true">*</span></label>
+                         <select class="form-select custom-input" id="piece_identite" name="piece_identite" required aria-required="true">
+                             <option value="" disabled selected>Choisir le type de pièce</option>
+                             <option value="CNI">Carte Nationale d'Identité</option>
+                             <option value="PASSEPORT">Passeport</option>
+                             <option value="CMU">Carte CMU</option>
+                             <option value="PERMIS">Permis de conduire</option>
+                             <option value="CARTE CONSLAIRE">Carte Consulaire</option>
+                             <option value="AUTRES">Autres</option>
+                         </select>
+                         <div class="invalid-feedback">Le type de pièce est obligatoire.</div>
+                     </div>
+
+                     <!-- Numéro de la pièce -->
+                     <div class="col-sm-6">
+                         <label for="numero_cni" class="form-label">Numéro de la pièce <span class="text-danger" aria-hidden="true">*</span></label>
+                         <input type="text" class="form-control custom-input" id="numero_cni" name="numero_cni"
+                             placeholder="Numéro de votre pièce d'identité" required aria-required="true">
+                         <div class="invalid-feedback">Le numéro de pièce est obligatoire.</div>
+                     </div>
+
+                     <div class="col-12 mt-4">
+                         <button type="button" class="btn btn-secondary-custom btn-lg w-100" id="btnStep1Next">
+                             <span>Continuer <i class="bi bi-arrow-right ms-2"></i></span>
+                         </button>
+                     </div>
                 </div>
             </div>
 
@@ -265,39 +304,16 @@
                          <div class="invalid-feedback">Le niveau est obligatoire.</div>
                      </div>
 
-                     <!-- Classe -->
-                     <div class="col-12">
-                         <label for="classe" class="form-label">Classe <span class="text-danger" aria-hidden="true">*</span></label>
-                         <select class="form-select custom-input" id="classe" name="classe" required aria-required="true" disabled>
-                             <option value="" disabled selected>Sélectionnez d'abord un niveau</option>
-                         </select>
-                         <div class="invalid-feedback">La classe est obligatoire.</div>
-                     </div>
+                      <!-- Classe -->
+                      <div class="col-12">
+                          <label for="classe" class="form-label">Classe <span class="text-danger" aria-hidden="true">*</span></label>
+                          <select class="form-select custom-input" id="classe" name="classe" required aria-required="true" disabled>
+                              <option value="" disabled selected>Sélectionnez d'abord un niveau</option>
+                          </select>
+                          <div class="invalid-feedback">La classe est obligatoire.</div>
+                      </div>
 
-<!-- Pièce d'identité -->
-                     <div class="col-12">
-                         <label for="piece_identite" class="form-label">Type de pièce d'identité <span class="text-danger" aria-hidden="true">*</span></label>
-                         <select class="form-select custom-input" id="piece_identite" name="piece_identite" required aria-required="true">
-                             <option value="" disabled selected>Choisir le type de pièce</option>
-                             <option value="CNI">Carte Nationale d'Identité</option>
-                             <option value="PASSEPORT">Passeport</option>
-                             <option value="CMU">Carte CMU</option>
-                             <option value="PERMIS">Permis de conduire</option>
-                             <option value="CARTE CONSLAIRE">Carte Consulaire</option>
-                             <option value="AUTRES">Autres</option>
-                         </select>
-                         <div class="invalid-feedback">Le type de pièce est obligatoire.</div>
-                     </div>
-
-                     <!-- Numéro de la pièce -->
-                     <div class="col-12">
-                         <label for="numero_cni" class="form-label">Numéro de la pièce <span class="text-danger" aria-hidden="true">*</span></label>
-                         <input type="text" class="form-control custom-input" id="numero_cni" name="numero_cni"
-                             placeholder="Numéro de votre pièce d'identité" required aria-required="true">
-                         <div class="invalid-feedback">Le numéro de pièce est obligatoire.</div>
-                     </div>
-
-                     <input type="hidden" name="annee" value="2026-2027">
+                      <input type="hidden" name="annee" value="2026-2027">
 
                     <div class="col-12 mt-4 d-flex gap-2">
                         <button type="button" class="btn btn-outline-primary-custom" id="btnStep2Prev">
@@ -369,6 +385,24 @@
                                     <span class="preview-label">Lieu de résidence</span>
                                     <span class="preview-value" id="preview-lieu_residence">-</span>
                                 </div>
+                                <div class="preview-item">
+                                    <span class="preview-label">Photo d'identité</span>
+                                    <span class="preview-value" id="preview-photo_etudiant">-</span>
+                                </div>
+                                <div class="preview-item">
+                                    <span class="preview-label">Aperçu photo</span>
+                                    <span class="preview-value">
+                                        <img id="preview-photo-thumb" src="" alt="Aperçu" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid var(--color-border); display: none;">
+                                    </span>
+                                </div>
+                                <div class="preview-item">
+                                    <span class="preview-label">Type de pièce</span>
+                                    <span class="preview-value" id="preview-piece_identite">-</span>
+                                </div>
+                                <div class="preview-item">
+                                    <span class="preview-label">Numéro de pièce</span>
+                                    <span class="preview-value" id="preview-numero_cni">-</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -393,24 +427,16 @@
                                      <span class="preview-value" id="preview-affectation_etat">-</span>
                                  </div>
 <div class="preview-item">
-                                      <span class="preview-label">Niveau</span>
-                                      <span class="preview-value" id="preview-niveau">-</span>
-                                  </div>
-                                 <div class="preview-item">
+                                       <span class="preview-label">Niveau</span>
+                                       <span class="preview-value" id="preview-niveau">-</span>
+                                   </div>
+                                  <div class="preview-item">
                                      <span class="preview-label">Classe</span>
                                      <span class="preview-value" id="preview-classe">-</span>
                                  </div>
-                                 <div class="preview-item">
-                                     <span class="preview-label">Pièce d'identité</span>
-                                    <span class="preview-value" id="preview-piece_identite">-</span>
-                                </div>
-                                <div class="preview-item">
-                                    <span class="preview-label">Numéro de la pièce</span>
-                                    <span class="preview-value" id="preview-numero_cni">-</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                             </div>
+                         </div>
+                     </div>
 
                     <!-- Consentement -->
                     <div class="col-12">

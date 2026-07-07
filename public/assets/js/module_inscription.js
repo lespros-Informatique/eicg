@@ -146,12 +146,21 @@ function updatePreview() {
 }
 
 function submitInscription(formData, submitBtn) {
-    var data = formData + '&action=submit_inscription';
+    if (!(formData instanceof FormData)) {
+        formData = new FormData();
+        var params = new URLSearchParams(formData);
+        params.forEach(function(value, key) {
+            formData.append(key, value);
+        });
+    }
+    formData.append('action', 'submit_inscription');
     $.ajax({
         method: "POST",
         url: URL_AJAX_INSCRIPTION,
-        data: data,
+        data: formData,
         dataType: "json",
+        processData: false,
+        contentType: false,
         beforeSend: function () {
             submitBtn.prop('disabled', true);
             submitBtn.find('.btn-text').addClass('d-none');
@@ -176,6 +185,12 @@ function submitInscription(formData, submitBtn) {
                 $('#cycle, #filiere, #niveau, #classe').prop('disabled', true);
                 $('#affectation_etat_block').addClass('d-none');
                 $('input[name="affectation_etat"]').prop('checked', false).prop('required', false);
+                $('#photoPreviewContainer').addClass('d-none');
+                $('#photoPreviewSquare').removeClass('has-photo');
+                $('#photoPreviewImg').attr('src', '');
+                $('#photoPreviewName').text('-');
+                $('#photo_etudiant').data('uploaded-name', '');
+                clearFormState();
                 var currentStep = 1;
                 window.updateStepper && window.updateStepper();
                 $('html, body').animate({
@@ -197,9 +212,105 @@ function submitInscription(formData, submitBtn) {
     });
 }
 
+var STORAGE_KEY_FORM = 'eicg_inscription_form';
+var STORAGE_KEY_STEP = 'eicg_inscription_step';
+
+function saveFormState() {
+    var state = {
+        nom: $('#nom').val() || '',
+        prenom: $('#prenom').val() || '',
+        email: $('#email').val() || '',
+        telephone: $('#telephone').val() || '',
+        date_naissance: $('#date_naissance').val() || '',
+        lieu_naissance: $('#lieu_naissance').val() || '',
+        sexe: $('#sexe').val() || '',
+        nationalite: $('#nationalite').val() || '',
+        lieu_residence: $('#lieu_residence').val() || '',
+        photo_etudiant_name: $('#photo_etudiant')[0].files[0] ? $('#photo_etudiant')[0].files[0].name : ($('#photo_etudiant').data('uploaded-name') || ''),
+        piece_identite: $('#piece_identite').val() || '',
+        numero_cni: $('#numero_cni').val() || '',
+        cycle: $('#cycle').val() || '',
+        affectation_etat: $('input[name="affectation_etat"]:checked').val() || '',
+        filiere: $('#filiere').val() || '',
+        niveau: $('#niveau').val() || '',
+        classe: $('#classe').val() || ''
+    };
+    try {
+        localStorage.setItem(STORAGE_KEY_FORM, JSON.stringify(state));
+        localStorage.setItem(STORAGE_KEY_STEP, window.currentStep || 1);
+    } catch (e) {}
+}
+
+function restoreFormState() {
+    try {
+        var state = JSON.parse(localStorage.getItem(STORAGE_KEY_FORM));
+        var savedStep = localStorage.getItem(STORAGE_KEY_STEP);
+        if (!state) return;
+
+        $('#nom').val(state.nom || '');
+        $('#prenom').val(state.prenom || '');
+        $('#email').val(state.email || '');
+        $('#telephone').val(state.telephone || '');
+        $('#date_naissance').val(state.date_naissance || '');
+        $('#lieu_naissance').val(state.lieu_naissance || '');
+        $('#sexe').val(state.sexe || '').trigger('change');
+        $('#nationalite').val(state.nationalite || '').trigger('change');
+        $('#lieu_residence').val(state.lieu_residence || '');
+        $('#piece_identite').val(state.piece_identite || '').trigger('change');
+        $('#numero_cni').val(state.numero_cni || '');
+
+        if (state.photo_etudiant_name) {
+            $('#photo_etudiant').data('uploaded-name', state.photo_etudiant_name);
+            $('#photoPreviewName').text(state.photo_etudiant_name);
+            $('#photoPreviewSquare').addClass('has-photo');
+            $('#photoPreviewContainer').removeClass('d-none');
+        }
+
+        if (state.affectation_etat) {
+            $('#affectation_etat_' + state.affectation_etat).prop('checked', true).trigger('change');
+        }
+
+        if (state.cycle) {
+            setTimeout(function() {
+                $('#cycle').val(state.cycle).trigger('change');
+                setTimeout(function() {
+                    if (state.filiere) {
+                        $('#filiere').val(state.filiere).trigger('change');
+                        setTimeout(function() {
+                            if (state.niveau) {
+                                $('#niveau').val(state.niveau).trigger('change');
+                                setTimeout(function() {
+                                    if (state.classe) {
+                                        $('#classe').val(state.classe).trigger('change');
+                                    }
+                                }, 400);
+                            }
+                        }, 400);
+                    }
+                }, 400);
+            }, 300);
+        }
+
+        if (savedStep && parseInt(savedStep) > 1) {
+            setTimeout(function() {
+                window.currentStep = parseInt(savedStep);
+                window.updateStepper && window.updateStepper();
+            }, 1000);
+        }
+    } catch (e) {}
+}
+
+function clearFormState() {
+    try {
+        localStorage.removeItem(STORAGE_KEY_FORM);
+        localStorage.removeItem(STORAGE_KEY_STEP);
+    } catch (e) {}
+}
+
 $(document).ready(function() {
     loadCycles();
     loadReinscriptionCycles();
+    restoreFormState();
     
     $('#cycle').on('change', function() {
         var cycle_code = $(this).val();
@@ -216,12 +327,36 @@ $(document).ready(function() {
             $('#affectation_etat_block').addClass('d-none');
             $('input[name="affectation_etat"]').prop('checked', false).prop('required', false);
         }
+        saveFormState();
     });
 
     $('input[name="affectation_etat"]').on('change', function() {
         if ($('#affectation_etat_block').is(':visible')) {
             $('#filiere').prop('disabled', false);
         }
+        saveFormState();
+    });
+
+    $('#photo_etudiant').on('change', function() {
+        var file = this.files[0];
+        if (file) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                $('#photoPreviewImg').attr('src', e.target.result);
+                $('#photoPreviewSquare').addClass('has-photo');
+                $('#photoPreviewName').text(file.name);
+                $('#photoPreviewContainer').removeClass('d-none');
+                $('#photo_etudiant').data('uploaded-preview', e.target.result);
+            };
+            reader.readAsDataURL(file);
+        } else {
+            $('#photoPreviewContainer').addClass('d-none');
+            $('#photoPreviewSquare').removeClass('has-photo');
+            $('#photoPreviewImg').attr('src', '');
+            $('#photoPreviewName').text('-');
+            $('#photo_etudiant').removeData('uploaded-preview');
+        }
+        saveFormState();
     });
     
     $('#filiere').on('change', function() {
@@ -230,6 +365,7 @@ $(document).ready(function() {
         if (filiere_code) {
             loadNiveaux(filiere_code);
         }
+        saveFormState();
     });
     
     $('#niveau').on('change', function() {
@@ -239,6 +375,7 @@ $(document).ready(function() {
         if (niveau_code && filiere_code) {
             loadClasses(niveau_code, filiere_code);
         }
+        saveFormState();
     });
 
     $('.payment-btn').on('click', function() {

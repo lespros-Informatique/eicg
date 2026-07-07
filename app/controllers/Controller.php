@@ -143,16 +143,64 @@ public function test()
         }
     }
 
+    private function handlePhotoUpload(array $file): array
+    {
+        $uploadDir = __DIR__ . '/../../public/assets/uploads/etudiants/';
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0755, true);
+        }
+
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            return ['success' => false, 'message' => 'Erreur lors du téléchargement de la photo.'];
+        }
+
+        $maxSize = 5 * 1024 * 1024;
+        if ($file['size'] > $maxSize) {
+            return ['success' => false, 'message' => 'La photo ne doit pas dépasser 5 Mo.'];
+        }
+
+        $allowed = ['image/jpeg', 'image/png', 'image/webp'];
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $mime = $finfo->file($file['tmp_name']);
+        if (!in_array($mime, $allowed)) {
+            return ['success' => false, 'message' => 'Format de photo non autorisé. Utilisez JPG, PNG ou WEBP.'];
+        }
+
+        if ($mime === 'image/jpeg') {
+            $ext = 'jpg';
+        } elseif ($mime === 'image/png') {
+            $ext = 'png';
+        } elseif ($mime === 'image/webp') {
+            $ext = 'webp';
+        } else {
+            $ext = 'jpg';
+        }
+
+        $filename = uniqid('photo_', true) . '.' . $ext;
+        $target = $uploadDir . $filename;
+
+        if (!move_uploaded_file($file['tmp_name'], $target)) {
+            return ['success' => false, 'message' => 'Impossible d\'enregistrer la photo.'];
+        }
+
+        return ['success' => true, 'filename' => $filename];
+    }
+
     public function submitInscription()
     {
         $_POST = sanitizePostData($_POST);
         try {
-            $required = ['nom', 'prenom', 'email', 'telephone', 'date_naissance', 'lieu_naissance', 'sexe', 'nationalite', 'lieu_residence', 'classe', 'numero_cni'];
+            $required = ['nom', 'prenom', 'email', 'telephone', 'date_naissance', 'lieu_naissance', 'sexe', 'nationalite', 'lieu_residence', 'piece_identite', 'numero_cni', 'classe'];
             foreach ($required as $field) {
                 if (empty($_POST[$field])) {
                     echo json_encode(["code" => 400, "message" => "Le champ $field est obligatoire"]);
                     return;
                 }
+            }
+
+            if (empty($_FILES['photo_etudiant']['name'])) {
+                echo json_encode(["code" => 400, "message" => "La photo d'identité est obligatoire"]);
+                return;
             }
 
             $fc = new Factory();
@@ -184,6 +232,13 @@ public function test()
                 return;
             }
 
+            $photoResult = $this->handlePhotoUpload($_FILES['photo_etudiant']);
+            if (!$photoResult['success']) {
+                echo json_encode(["code" => 400, "message" => $photoResult['message']]);
+                return;
+            }
+            $photo_etudiant = $photoResult['filename'];
+
             $code_etudiant = $fc->generateCode(TABLES::ETUDIANTS, "code_etudiant", "ETUD-", 8);
             $matricule_etudiant = "BTS".date('Y').date('Ymdhms');
             $code_inscription = $fc->generateCode(TABLES::INSCRIPTIONS, "code_inscription", "INSC-", 8);
@@ -211,6 +266,7 @@ public function test()
                 'sexe_etudiant'      => $_POST['sexe'],
                 'nationalite_etudiant' => $_POST['nationalite'],
                 'lieu_residence_etudiant' => $_POST['lieu_residence'],
+                'photo_etudiant'     => $photo_etudiant,
                 'numero_cni'         => $_POST['numero_cni'],
                 'etablissement_code' => 'EICG001',
                 'user_code'          => 'USR001',
