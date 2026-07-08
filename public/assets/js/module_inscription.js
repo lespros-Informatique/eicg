@@ -153,7 +153,7 @@ function submitInscription(formData, submitBtn) {
             formData.append(key, value);
         });
     }
-    formData.append('action', 'submit_inscription');
+    formData.set('action', 'submit_inscription');
     $.ajax({
         method: "POST",
         url: URL_AJAX_INSCRIPTION,

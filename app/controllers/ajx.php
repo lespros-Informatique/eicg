@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     echo json_encode(['status' => 'error', 'message' => 'Méthode non autorisée']);
     exit;
 }
-// var_dump($_POST);
+// var_dump($_REQUEST);return;
 
 $action = $_POST['action'] ?? null;
 

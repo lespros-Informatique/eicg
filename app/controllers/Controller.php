@@ -160,7 +160,7 @@ public function test()
         }
 
         $allowed = ['image/jpeg', 'image/png', 'image/webp'];
-        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $finfo = new \finfo(\FILEINFO_MIME_TYPE);
         $mime = $finfo->file($file['tmp_name']);
         if (!in_array($mime, $allowed)) {
             return ['success' => false, 'message' => 'Format de photo non autorisé. Utilisez JPG, PNG ou WEBP.'];
@@ -190,7 +190,7 @@ public function test()
     {
         $_POST = sanitizePostData($_POST);
         try {
-            $required = ['nom', 'prenom', 'email', 'telephone', 'date_naissance', 'lieu_naissance', 'sexe', 'nationalite', 'lieu_residence', 'piece_identite', 'numero_cni', 'classe'];
+            $required = ['nom', 'prenom', 'telephone', 'date_naissance', 'lieu_naissance', 'sexe', 'nationalite', 'lieu_residence', 'piece_identite', 'numero_cni', 'classe'];
             foreach ($required as $field) {
                 if (empty($_POST[$field])) {
                     echo json_encode(["code" => 400, "message" => "Le champ $field est obligatoire"]);
@@ -205,8 +205,13 @@ public function test()
 
             $fc = new Factory();
 
-            if (!Model::isValidEmail($_POST['email'])) {
+            if (!empty($_POST['email']) && !Model::isValidEmail($_POST['email'])) {
                 echo json_encode(["code" => 400, "message" => "Adresse email invalide"]);
+                return;
+            }
+
+            if (!empty($_POST['email']) && $fc->verif(TABLES::ETUDIANTS, "email_etudiant", $_POST['email'])) {
+                echo json_encode(["code" => 400, "message" => "Cet email est déjà utilisé"]);
                 return;
             }
 
@@ -222,7 +227,7 @@ public function test()
                 return;
             }
 
-            if ($fc->verif(TABLES::ETUDIANTS, "email_etudiant", $_POST['email'])) {
+            if (!empty($_POST['email']) && $fc->verif(TABLES::ETUDIANTS, "email_etudiant", $_POST['email'])) {
                 echo json_encode(["code" => 400, "message" => "Cet email est déjà utilisé"]);
                 return;
             }
@@ -259,7 +264,7 @@ public function test()
                 'matricule_etudiant' => $matricule_etudiant,
                 'nom_etudiant'       => strtoupper($_POST['nom']),
                 'prenom_etudiant'    => ucfirst($_POST['prenom']),
-                'email_etudiant'     => strtolower($_POST['email']),
+                'email_etudiant'     => !empty($_POST['email']) ? strtolower($_POST['email']) : '',
                 'telephone_etudiant' => $phone,
                 'date_naissance_etudiant' => $_POST['date_naissance'],
                 'lieu_naissance_etudiant' => $_POST['lieu_naissance'],
@@ -287,14 +292,16 @@ public function test()
             ];
 
             if ($fc->create(TABLES::ETUDIANTS, $data_etudiant) && $fc->create(TABLES::INSCRIPTIONS, $data_inscription)) {
-                  $this->SendMail(
-                    strtolower($_POST['email']), 'Inscription','welcome', 
-                     [
-                        'logo' => 'https://moncarnet.dndcorporations.com/assets/img/eicg/logo-eicg.jpg', 
-                        'nom' => $_POST['nom'].' '. $_POST['prenom'], 
-                        'email' => strtolower($_POST['email']),
-                        'matricule' => $matricule_etudiant
-                        ]);
+                if (!empty($_POST['email'])) {
+                    $this->SendMail(
+                        strtolower($_POST['email']), 'Inscription','welcome', 
+                         [
+                            'logo' => 'https://moncarnet.dndcorporations.com/assets/img/eicg/logo-eicg.jpg', 
+                            'nom' => $_POST['nom'].' '. $_POST['prenom'], 
+                            'email' => strtolower($_POST['email']),
+                            'matricule' => $matricule_etudiant
+                            ]);
+                }
                 echo json_encode(["code" => 200, "message" => "Inscription enregistrée avec succès"]);
             } else {
                 echo json_encode(["code" => 500, "message" => "Échec d'enregistrement"]);

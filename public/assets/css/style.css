@@ -2457,6 +2457,7 @@ a .prog-link:hover {
     background: var(--color-white);
     color: var(--color-primary);
     box-shadow: var(--shadow-sm);
+    border: 2px solid var(--color-primary);
 }
 
 .inscription-mode-tab:hover:not(.active) {
@@ -2555,6 +2556,7 @@ a .prog-link:hover {
     background: var(--color-white);
     color: var(--color-primary);
     box-shadow: var(--shadow-sm);
+    border: 2px solid var(--color-primary);
 }
 
 .inscription-mode-tab:hover:not(.active) {

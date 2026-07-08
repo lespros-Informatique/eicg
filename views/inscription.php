@@ -110,12 +110,12 @@
             </div>
         </div>
 
-<!-- FORMULAIRE PRINCIPAL -->
+ <!-- FORMULAIRE PRINCIPAL -->
          <form id="inscriptionFormStepper" novalidate aria-label="Formulaire d'inscription EICG">
              <input type="hidden" name="annee" value="2026-2027">
              <input type="hidden" name="action" value="submit_inscription">
             
-            <!-- ÉTAPE 1 : INFORMATIONS PERSONNELLES -->
+             <!-- ÉTAPE 1 : INFORMATIONS PERSONNELLES -->
             <div class="step-content active" id="step-1">
                 <div class="row g-3">
                     <div class="col-12 mb-3">
@@ -141,13 +141,13 @@
                         <div class="invalid-feedback">Le prénom est obligatoire.</div>
                     </div>
 
-                    <!-- Email -->
-                    <div class="col-sm-6">
-                        <label for="email" class="form-label">Email <span class="text-danger" aria-hidden="true">*</span></label>
-                        <input type="email" class="form-control custom-input" id="email" name="email"
-                            placeholder="votre@email.com" required aria-required="true">
-                        <div class="invalid-feedback">Un email valide est requis.</div>
-                    </div>
+                     <!-- Email -->
+                     <div class="col-sm-6">
+                         <label for="email" class="form-label">Email</label>
+                         <input type="email" class="form-control custom-input" id="email" name="email"
+                             placeholder="votre@email.com">
+                         <div class="invalid-feedback">Format d'email invalide.</div>
+                     </div>
 
                     <!-- Téléphone -->
                     <div class="col-sm-6">
@@ -270,48 +270,48 @@
                           <div class="invalid-feedback">Le cycle est obligatoire.</div>
                       </div>
 
-                      <!-- Affectation -->
-                      <div class="col-12 d-none" id="affectation_etat_block">
-                          <label class="form-label">Affecté par l'État ? <span class="text-danger" aria-hidden="true">*</span></label>
-                          <div class="d-flex gap-3">
-                              <div class="form-check">
-                                  <input class="form-check-input" type="radio" name="affectation_etat" id="affectation_etat_oui" value="oui" required>
-                                  <label class="form-check-label" for="affectation_etat_oui">Oui</label>
-                              </div>
-                              <div class="form-check">
-                                  <input class="form-check-input" type="radio" name="affectation_etat" id="affectation_etat_non" value="non" required>
-                                  <label class="form-check-label" for="affectation_etat_non">Non</label>
-                              </div>
-                          </div>
-                          <div class="invalid-feedback">L'affectation est obligatoire.</div>
-                      </div>
+                       <!-- Affectation -->
+                       <div class="col-sm-6 d-none" id="affectation_etat_block">
+                           <label class="form-label">Affecté par l'État ? <span class="text-danger" aria-hidden="true">*</span></label>
+                           <div class="d-flex gap-3">
+                               <div class="form-check">
+                                   <input class="form-check-input" type="radio" name="affectation_etat" id="affectation_etat_oui" value="oui" required>
+                                   <label class="form-check-label" for="affectation_etat_oui">Oui</label>
+                               </div>
+                               <div class="form-check">
+                                   <input class="form-check-input" type="radio" name="affectation_etat" id="affectation_etat_non" value="non" required>
+                                   <label class="form-check-label" for="affectation_etat_non">Non</label>
+                               </div>
+                           </div>
+                           <div class="invalid-feedback">L'affectation est obligatoire.</div>
+                       </div>
 
-                      <!-- Filière -->
-                      <div class="col-12">
-                          <label for="filiere" class="form-label">Filière <span class="text-danger" aria-hidden="true">*</span></label>
-                          <select class="form-select custom-input" id="filiere" name="filiere" required aria-required="true" disabled>
-                              <option value="" disabled selected>Sélectionnez d'abord un cycle</option>
+                       <!-- Filière -->
+                       <div class="col-sm-6">
+                           <label for="filiere" class="form-label">Filière <span class="text-danger" aria-hidden="true">*</span></label>
+                           <select class="form-select custom-input" id="filiere" name="filiere" required aria-required="true" disabled>
+                               <option value="" disabled selected>Sélectionnez d'abord un cycle</option>
+                           </select>
+                           <div class="invalid-feedback">La filière est obligatoire.</div>
+                       </div>
+
+                      <!-- Niveau -->
+                      <div class="col-sm-6">
+                          <label for="niveau" class="form-label">Niveau d'étude <span class="text-danger" aria-hidden="true">*</span></label>
+                          <select class="form-select custom-input" id="niveau" name="niveau" required aria-required="true" disabled>
+                              <option value="" disabled selected>Sélectionnez d'abord une filière</option>
                           </select>
-                          <div class="invalid-feedback">La filière est obligatoire.</div>
+                          <div class="invalid-feedback">Le niveau est obligatoire.</div>
                       </div>
 
-                     <!-- Niveau -->
-                     <div class="col-12">
-                         <label for="niveau" class="form-label">Niveau d'étude <span class="text-danger" aria-hidden="true">*</span></label>
-                         <select class="form-select custom-input" id="niveau" name="niveau" required aria-required="true" disabled>
-                             <option value="" disabled selected>Sélectionnez d'abord une filière</option>
-                         </select>
-                         <div class="invalid-feedback">Le niveau est obligatoire.</div>
-                     </div>
-
-                      <!-- Classe -->
-                      <div class="col-12">
-                          <label for="classe" class="form-label">Classe <span class="text-danger" aria-hidden="true">*</span></label>
-                          <select class="form-select custom-input" id="classe" name="classe" required aria-required="true" disabled>
-                              <option value="" disabled selected>Sélectionnez d'abord un niveau</option>
-                          </select>
-                          <div class="invalid-feedback">La classe est obligatoire.</div>
-                      </div>
+                       <!-- Classe -->
+                       <div class="col-sm-6">
+                           <label for="classe" class="form-label">Classe <span class="text-danger" aria-hidden="true">*</span></label>
+                           <select class="form-select custom-input" id="classe" name="classe" required aria-required="true" disabled>
+                               <option value="" disabled selected>Sélectionnez d'abord un niveau</option>
+                           </select>
+                           <div class="invalid-feedback">La classe est obligatoire.</div>
+                       </div>
 
                       <input type="hidden" name="annee" value="2026-2027">
 
