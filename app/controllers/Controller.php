@@ -418,7 +418,11 @@ public function submitReinscription()
         // Récupérer l'emploi du temps si inscription trouvée
         $emploisTemps = [];
         if ($inscription && isset($inscription['classe_code'])) {
-            $emploisTemps = \App\Services\InscriptionService::getStudentEmploisDuTemps($inscription['classe_code']);
+            try {
+                $emploisTemps = \App\Services\InscriptionService::getStudentEmploisDuTemps($inscription['classe_code']);
+            } catch (\Throwable $e) {
+                $emploisTemps = [];
+            }
         }
 
         echo json_encode([

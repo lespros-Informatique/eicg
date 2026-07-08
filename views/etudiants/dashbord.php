@@ -125,7 +125,7 @@
                  <button class="btn btn-outline-custom btn-sm" id="btnPrintEmploiDuTemps">
                      <i class="bi bi-printer me-1"></i>Imprimer
                  </button>
-                
+                 
              </div>
          </div>
          <div id="edt-content">
