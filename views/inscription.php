@@ -111,7 +111,7 @@
         </div>
 
  <!-- FORMULAIRE PRINCIPAL -->
-         <form id="inscriptionFormStepper" novalidate aria-label="Formulaire d'inscription EICG">
+         <form id="inscriptionFormStepper" enctype="multipart/form-data" novalidate aria-label="Formulaire d'inscription EICG">
              <input type="hidden" name="annee" value="2026-2027">
              <input type="hidden" name="action" value="submit_inscription">
             
@@ -310,12 +310,10 @@
                            <select class="form-select custom-input" id="classe" name="classe" required aria-required="true" disabled>
                                <option value="" disabled selected>Sélectionnez d'abord un niveau</option>
                            </select>
-                           <div class="invalid-feedback">La classe est obligatoire.</div>
-                       </div>
+                            <div class="invalid-feedback">La classe est obligatoire.</div>
+                        </div>
 
-                      <input type="hidden" name="annee" value="2026-2027">
-
-                    <div class="col-12 mt-4 d-flex gap-2">
+                     <div class="col-12 mt-4 d-flex gap-2">
                         <button type="button" class="btn btn-outline-primary-custom" id="btnStep2Prev">
                             <i class="bi bi-arrow-left me-2"></i>Retour
                         </button>

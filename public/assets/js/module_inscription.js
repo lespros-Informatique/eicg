@@ -146,21 +146,37 @@ function updatePreview() {
 }
 
 function submitInscription(formData, submitBtn) {
-    if (!(formData instanceof FormData)) {
-        formData = new FormData();
+    var postData = new FormData();
+    if (formData instanceof FormData) {
+        formData.forEach(function(value, key) {
+            if (value instanceof File) {
+                postData.append(key, value);
+            } else {
+                postData.append(key, value);
+            }
+        });
+    } else {
         var params = new URLSearchParams(formData);
         params.forEach(function(value, key) {
-            formData.append(key, value);
+            postData.append(key, value);
         });
     }
-    formData.set('action', 'submit_inscription');
+    postData.set('action', 'submit_inscription');
     $.ajax({
         method: "POST",
-        url: URL_AJAX_INSCRIPTION,
-        data: formData,
+        url: URL_AJAX_INSCRIPTION + '?action=submit_inscription',
+        data: postData,
         dataType: "json",
         processData: false,
         contentType: false,
+        xhr: function() {
+            var xhr = $.ajaxSettings.xhr();
+            xhr.upload.onprogress = function(e) {
+                if (e.lengthComputable) {
+                }
+            };
+            return xhr;
+        },
         beforeSend: function () {
             submitBtn.prop('disabled', true);
             submitBtn.find('.btn-text').addClass('d-none');
@@ -208,6 +224,9 @@ function submitInscription(formData, submitBtn) {
             submitBtn.find('.btn-loading').addClass('d-none');
             $('#formAlertError').removeClass('d-none');
             $.notify("Erreur serveur lors de l'inscription", "error");
+        },
+        complete: function(xhr, status) {
+            console.log('AJAX complete status:', status);
         }
     });
 }
@@ -340,6 +359,15 @@ $(document).ready(function() {
     $('#photo_etudiant').on('change', function() {
         var file = this.files[0];
         if (file) {
+            if (file.size > 5 * 1024 * 1024) {
+                $.notify('La photo ne doit pas dépasser 5 Mo.', 'error');
+                $(this).val('');
+                $('#photoPreviewContainer').addClass('d-none');
+                $('#photoPreviewSquare').removeClass('has-photo');
+                $('#photoPreviewImg').attr('src', '');
+                $('#photoPreviewName').text('-');
+                return;
+            }
             var reader = new FileReader();
             reader.onload = function(e) {
                 $('#photoPreviewImg').attr('src', e.target.result);

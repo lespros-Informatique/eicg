@@ -125,9 +125,7 @@
                  <button class="btn btn-outline-custom btn-sm" id="btnPrintEmploiDuTemps">
                      <i class="bi bi-printer me-1"></i>Imprimer
                  </button>
-                 <button class="btn btn-secondary-custom btn-sm" id="btnDownloadEmploiDuTemps_no_execute">
-                     <i class="bi bi-download me-1"></i>PDF
-                 </button>
+                
              </div>
          </div>
          <div id="edt-content">

@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 // var_dump($_REQUEST);return;
 
-$action = $_POST['action'] ?? null;
+$action = $_POST['action'] ?? $_GET['action'] ?? null;
 
 switch ($action) {
     /**

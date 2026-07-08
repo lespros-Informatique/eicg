@@ -227,11 +227,6 @@ public function test()
                 return;
             }
 
-            if (!empty($_POST['email']) && $fc->verif(TABLES::ETUDIANTS, "email_etudiant", $_POST['email'])) {
-                echo json_encode(["code" => 400, "message" => "Cet email est déjà utilisé"]);
-                return;
-            }
-
             if ($fc->verif(TABLES::ETUDIANTS, "telephone_etudiant", $phone)) {
                 echo json_encode(["code" => 400, "message" => "Ce numéro de téléphone est déjà utilisé"]);
                 return;

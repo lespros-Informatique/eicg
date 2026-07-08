@@ -420,7 +420,25 @@ $(document).ready(function() {
             form.removeClass('was-validated');
             
             if (typeof submitInscription === 'function') {
-                var formData = new FormData(form[0]);
+                var formData = new FormData();
+                form.find('input, select, textarea').each(function() {
+                    var field = this;
+                    if (!field.name || field.disabled) {
+                        return;
+                    }
+                    if (field.type === 'file') {
+                        if (field.files && field.files.length > 0) {
+                            formData.append(field.name, field.files[0]);
+                        }
+                    } else if (field.type !== 'submit' && field.type !== 'button' && field.type !== 'reset') {
+                        if (field.type === 'radio') {
+                            if (!field.checked) {
+                                return;
+                            }
+                        }
+                        formData.append(field.name, $(field).val());
+                    }
+                });
                 submitInscription(formData, submitBtn);
             }
         }
