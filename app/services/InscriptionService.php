@@ -77,4 +77,20 @@ public static function getLastInscription($etudiant_code)
                 ORDER BY FIELD(e.jour, 'lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'), e.heure_debut";
         return $fc->raw($sql, [$classe_code]);
     }
+
+    public static function getStudentParent($etudiant_code)
+    {
+        $fc = new Factory();
+        return $fc->find('parents', 'etudiant_code', $etudiant_code);
+    }
+
+    public static function getStudentDocuments($etudiant_code)
+    {
+        $fc = new Factory();
+        $sql = "SELECT d.*
+                FROM dossier_etudiant d
+                WHERE d.etudiant_code = ?
+                ORDER BY d.created_at_dossier_etudiant DESC";
+        return $fc->raw($sql, [$etudiant_code]);
+    }
 }

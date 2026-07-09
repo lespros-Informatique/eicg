@@ -412,7 +412,7 @@ public function submitReinscription()
         // Récupérer la dernière inscription avec détails de la classe
         $inscription = \App\Services\InscriptionService::getLastInscription($student['code_etudiant']);
         
-// Récupérer les paiements
+        // Récupérer les paiements
         $paiements = \App\Services\InscriptionService::getStudentPayments($student['code_etudiant']);
 
         // Récupérer l'emploi du temps si inscription trouvée
@@ -425,14 +425,145 @@ public function submitReinscription()
             }
         }
 
+        // Récupérer les informations parents/tuteur
+        $parent = $fc->find('parents', 'etudiant_code', $student['code_etudiant']);
+
+        // Récupérer les documents de l'étudiant
+        $documents = [];
+        try {
+            $documents = \App\Services\InscriptionService::getStudentDocuments($student['code_etudiant']);
+        } catch (\Throwable $e) {
+            $documents = [];
+        }
+
         echo json_encode([
             "code" => 200,
             "data" => [
                 "student" => $student,
                 "inscription" => $inscription,
                 "paiements" => $paiements,
-                "emplois_temps" => $emploisTemps
+                "emplois_temps" => $emploisTemps,
+                "parent" => $parent,
+                "documents" => $documents
             ]
         ]);
+    }
+
+    public function saveParentInfo()
+    {
+        header('Content-Type: application/json');
+        $_POST = sanitizePostData($_POST);
+        
+        $etudiant_code = $_POST['etudiant_code'] ?? null;
+        if (empty($etudiant_code)) {
+            echo json_encode(["code" => 400, "message" => "Code étudiant requis"]);
+            return;
+        }
+
+        $fc = new Factory();
+        $existing = $fc->find('parents', 'etudiant_code', $etudiant_code);
+        
+        $data = [
+            'etudiant_code' => $etudiant_code,
+            'nom_pere' => $_POST['nom_pere'] ?? null,
+            'telephone_pere' => $_POST['telephone_pere'] ?? null,
+            'profession_pere' => $_POST['profession_pere'] ?? null,
+            'nom_mere' => $_POST['nom_mere'] ?? null,
+            'telephone_mere' => $_POST['telephone_mere'] ?? null,
+            'profession_mere' => $_POST['profession_mere'] ?? null,
+            'nom_tuteur' => $_POST['nom_tuteur'] ?? null,
+            'telephone_tuteur' => $_POST['telephone_tuteur'] ?? null,
+            'user_code' => 'USR001',
+            'etablissement_code' => 'EICG001',
+            'created_at_parent' => Model::dateActuelle(),
+            'updated_at_parent' => Model::dateActuelle()
+        ];
+
+        if ($existing) {
+            $data['updated_at_parent'] = Model::dateActuelle();
+            $result = $fc->update('parents', $data, 'etudiant_code', $etudiant_code);
+        } else {
+            $data['code_parent'] = $fc->generateCode('parents', 'code_parent', 'PAR-', 8);
+            $result = $fc->create('parents', $data);
+        }
+
+        if ($result) {
+            echo json_encode(["code" => 200, "message" => "Informations parents enregistrées avec succès"]);
+        } else {
+            echo json_encode(["code" => 500, "message" => "Erreur lors de l'enregistrement"]);
+        }
+    }
+
+    public function uploadDocument()
+    {
+        header('Content-Type: application/json');
+        
+        $etudiant_code = $_POST['etudiant_code'] ?? null;
+        $libelle = $_POST['libelle_document'] ?? null;
+        
+        if (empty($etudiant_code) || empty($_FILES['document']['name'])) {
+            echo json_encode(["code" => 400, "message" => "Étudiant et document requis"]);
+            return;
+        }
+
+        $file = $_FILES['document'];
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            echo json_encode(["code" => 400, "message" => "Erreur lors du téléchargement"]);
+            return;
+        }
+
+        $uploadDir = __DIR__ . '/../../public/assets/uploads/documents/';
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0755, true);
+        }
+
+        $ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+        $filename = uniqid('doc_', true) . '.' . $ext;
+        $target = $uploadDir . $filename;
+
+        if (!move_uploaded_file($file['tmp_name'], $target)) {
+            echo json_encode(["code" => 500, "message" => "Impossible d'enregistrer le document"]);
+            return;
+        }
+
+        $fc = new Factory();
+        $data = [
+            'code_dossier_etudiant' => $fc->generateCode('dossier_etudiant', 'code_dossier_etudiant', 'DOS-', 8),
+            'etudiant_code' => $etudiant_code,
+            'libelle_dossier' => $libelle ?: $file['name'],
+            'lien_document' => $filename,
+            'annee_code' => $_POST['annee_code'] ?? date('Y'),
+            'created_at_dossier_etudiant' => Model::dateActuelle(),
+            'updated_at_dossier_etudiant' => Model::dateActuelle(),
+            'user_code' => 'USR001',
+            'etablissement_code' => 'EICG001'
+        ];
+
+        if ($fc->create('dossier_etudiant', $data)) {
+            echo json_encode(["code" => 200, "message" => "Document uploadé avec succès", "filename" => $filename]);
+        } else {
+            echo json_encode(["code" => 500, "message" => "Erreur lors de l'enregistrement en base"]);
+        }
+    }
+
+    public function downloadDocument()
+    {
+        $filename = $_POST['filename'] ?? null;
+        if (!$filename) {
+            echo json_encode(["code" => 400, "message" => "Fichier requis"]);
+            return;
+        }
+
+        $filepath = __DIR__ . '/../../public/assets/uploads/documents/' . basename($filename);
+        if (!file_exists($filepath)) {
+            echo json_encode(["code" => 404, "message" => "Fichier introuvable"]);
+            return;
+        }
+
+        header('Content-Type: application/octet-stream');
+        header('Content-Disposition: attachment; filename="' . basename($filename) . '"');
+        header('Content-Length: ' . filesize($filepath));
+        readfile($filepath);
+        exit;
     }
 }

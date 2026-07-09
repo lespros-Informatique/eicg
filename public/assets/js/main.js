@@ -573,16 +573,32 @@ function displayStudentResults(data) {
         var student = data.student;
         var inscription = data.inscription;
         var paiements = data.paiements;
+        var parent = data.parent;
+        var documents = data.documents;
         
         if ($('#matriculeSearch').length) {
             $('#matriculeSearch').val(student.matricule_etudiant || '');
         }
         $('#student-matricule').text(student.matricule_etudiant || '--');
+        $('#student-matricule-meta').text('Matricule: ' + (student.matricule_etudiant || '--'));
         $('#student-nom').text(((student.nom_etudiant || '') + ' ' + (student.prenom_etudiant || '')).trim() || '--');
+        $('#student-nom-full').text(((student.nom_etudiant || '') + ' ' + (student.prenom_etudiant || '')).trim() || '--');
         $('#student-email').text(student.email_etudiant || '--');
+        $('#student-email-meta').text(student.email_etudiant || '--');
         $('#student-telephone').text(student.telephone_etudiant || '--');
         $('#student-naissance').text(student.date_naissance_etudiant || '--');
         $('#student-nationalite').text(student.nationalite_etudiant || '--');
+        $('#student-lieu_residence').text(student.lieu_residence_etudiant || '--');
+        $('#student-sexe').text(student.sexe_etudiant || '--');
+
+        var photoSrc = student.photo_etudiant ? '<?= ASSETS ?>uploads/etudiants/' + student.photo_etudiant : '';
+        if (photoSrc) {
+            $('#student-photo').attr('src', photoSrc).show();
+            $('#student-photo-placeholder').hide();
+        } else {
+            $('#student-photo').hide();
+            $('#student-photo-placeholder').show();
+        }
 
         if (inscription) {
             $('#formation-cycle').text(inscription.libelle_cycle || '--');
@@ -590,6 +606,50 @@ function displayStudentResults(data) {
             $('#formation-niveau').text(inscription.libelle_niveau || '--');
             $('#formation-classe').text(inscription.libelle_classe || '--');
         }
+
+        if (parent) {
+            $('#parent-nom_pere').text(parent.nom_pere || '--');
+            $('#parent-telephone_pere').text(parent.telephone_pere || '--');
+            $('#parent-profession_pere').text(parent.profession_pere || '--');
+            $('#parent-nom_mere').text(parent.nom_mere || '--');
+            $('#parent-telephone_mere').text(parent.telephone_mere || '--');
+            $('#parent-profession_mere').text(parent.profession_mere || '--');
+            $('#parent-nom_tuteur').text(parent.nom_tuteur || '--');
+            $('#parent-telephone_tuteur').text(parent.telephone_tuteur || '--');
+        } else {
+            $('#parent-nom_pere').text('--');
+            $('#parent-telephone_pere').text('--');
+            $('#parent-profession_pere').text('--');
+            $('#parent-nom_mere').text('--');
+            $('#parent-telephone_mere').text('--');
+            $('#parent-profession_mere').text('--');
+            $('#parent-nom_tuteur').text('--');
+            $('#parent-telephone_tuteur').text('--');
+        }
+        $('#parent-section').show();
+
+        var documentsHtml = '';
+        if (documents && documents.length > 0) {
+            $.each(documents, function(i, doc) {
+                var date = doc.created_at_document ? new Date(doc.created_at_document).toLocaleDateString('fr-FR') : '--';
+                documentsHtml += '<tr>';
+                documentsHtml += '<td class="doc-name">' + (doc.libelle_document || 'Document ' + (i + 1)) + '</td>';
+                documentsHtml += '<td class="doc-date">' + date + '</td>';
+                documentsHtml += '<td class="text-end">';
+                if (doc.lien_document) {
+                    documentsHtml += '<a href="<?= ASSETS ?>uploads/documents/' + doc.lien_document + '" target="_blank" class="btn-download-doc" download>';
+                    documentsHtml += '<i class="bi bi-download"></i> Télécharger';
+                    documentsHtml += '</a>';
+                } else {
+                    documentsHtml += '<span class="text-muted small">Non disponible</span>';
+                }
+                documentsHtml += '</td>';
+                documentsHtml += '</tr>';
+            });
+        } else {
+            documentsHtml = '<tr><td colspan="3" class="text-center py-4 text-muted">Aucun document disponible</td></tr>';
+        }
+        $('#documents-list').html(documentsHtml);
 
         var paiementsHtml = '';
         if (paiements && paiements.length > 0) {
@@ -622,67 +682,118 @@ function displayStudentResults(data) {
 
         $('#student-results').show();
     }
-   
-    // Impression emploi du temps
-    $('#btnPrintEmploiDuTemps, #btnDownloadEmploiDuTemps').on('click', function() {
-        var savedData = localStorage.getItem('espace_student_data');
-        if (!savedData) return;
-        
-        var data = JSON.parse(savedData);
-        var isPdf = $(this).attr('id') === 'btnDownloadEmploiDuTemps';
-        
-        if (isPdf) {
-            var form = $('<form method="POST" action="' + URL_AJAX_INSCRIPTION + '"><input type="hidden" name="action" value="download_edt">');
-            form.append('<input type="hidden" name="emplois" value="' + encodeURIComponent(JSON.stringify(data.emplois_temps)) + '">');
-            form.append('<input type="hidden" name="student" value="' + encodeURIComponent(JSON.stringify(data.student)) + '">');
-            form.append('<input type="hidden" name="inscription" value="' + encodeURIComponent(JSON.stringify(data.inscription)) + '">');
-            $('body').append(form);
-            form.trigger('submit');
-            form.remove();
-        } else {
-            var printWindow = window.open('', '_blank');
-            var html = '<!DOCTYPE html><html><head><title>Emploi du Temps</title>';
-            html += '<style>body{font-family:Arial,sans-serif;margin:20px;}h1{color:#004080;text-align:center;}';
-            html += 'h2{margin-top:20px;border-bottom:1px solid #ddd;padding-bottom:5px;}';
-            html += 'table{width:100%;border-collapse:collapse;margin-top:10px;}';
-            html += 'th,td{border:1px solid #ccc;padding:6px;text-align:center;font-size:11px;}';
-            html += 'th{background-color:#f0f8ff;}.info{margin-bottom:15px;}</style></head><body>';
-            html += '<h1>Emploi du Temps</h1>';
-            html += '<div class="info"><p><strong>Étudiant :</strong> ' + (data.student.prenom_etudiant || '') + ' ' + (data.student.nom_etudiant || '') + '</p>';
-            html += '<p><strong>Classe :</strong> ' + (data.inscription?.libelle_classe || '-') + ' | <strong>Filière :</strong> ' + (data.inscription?.libelle_filiere || '-') + '</p></div>';
-            
-            var joursList = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
-            $.each(joursList, function(i, jour) {
-                var seances = data.emplois_temps?.filter(function(s) { return s.jour === jour; });
-                if (seances && seances.length > 0) {
-                    html += '<h2>' + jour.charAt(0).toUpperCase() + jour.slice(1) + '</h2><table><thead><tr>';
-                    html += '<th>Heure</th><th>Matière</th><th>Enseignant</th><th>Salle</th></tr></thead><tbody>';
-                    $.each(seances, function(j, s) {
-                        html += '<tr><td>' + (s.heure_debut || '--').substring(0,5) + ' - ' + (s.heure_fin || '--').substring(0,5) + '</td>';
-                        html += '<td>' + (s.libelle_matiere || '-') + '</td>';
-                        html += '<td>' + (s.nom_enseignant || '-') + '</td>';
-                        html += '<td>' + (s.libelle_salle || '-') + '</td></tr>';
-                    });
-                    html += '</tbody></table>';
-                }
-            });
-            
-            html += '</body></html>';
-            printWindow.document.write(html);
-            printWindow.document.close();
-            printWindow.focus();
-            printWindow.print();
-        }
-    });
-  
+
     $('#matriculeSearch').on('keypress', function(e) {
         if (e.which === 13) {
             $('#btnSearchEspace').click();
         }
     });
+
+    $('#btnEditParent').on('click', function() {
+        var savedData = localStorage.getItem('espace_student_data');
+        if (!savedData) return;
+        var data = JSON.parse(savedData);
+        var student = data.student;
+        var parent = data.parent || {};
+        
+        $('#parent_etudiant_code').val(student.code_etudiant || '');
+        $('#parent_nom_pere').val(parent.nom_pere || '');
+        $('#parent_telephone_pere').val(parent.telephone_pere || '');
+        $('#parent_profession_pere').val(parent.profession_pere || '');
+        $('#parent_nom_mere').val(parent.nom_mere || '');
+        $('#parent_telephone_mere').val(parent.telephone_mere || '');
+        $('#parent_profession_mere').val(parent.profession_mere || '');
+        $('#parent_nom_tuteur').val(parent.nom_tuteur || '');
+        $('#parent_telephone_tuteur').val(parent.telephone_tuteur || '');
+        
+        var parentModal = new bootstrap.Modal(document.getElementById('parentModal'));
+        parentModal.show();
+    });
+
+    $('#btnSaveParent').on('click', function() {
+        var btn = $(this);
+        var formData = new FormData($('#parentForm')[0]);
+        formData.append('action', 'save_parent_info');
+        
+        $.ajax({
+            url: URL_AJAX_INSCRIPTION,
+            method: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            dataType: 'json',
+            success: function(response) {
+                if (response.code === 200) {
+                    $.notify(response.message, 'success');
+                    var parentModalEl = document.getElementById('parentModal');
+                    var modal = bootstrap.Modal.getInstance(parentModalEl);
+                    modal.hide();
+                    
+                    var savedData = localStorage.getItem('espace_student_data');
+                    if (savedData) {
+                        var data = JSON.parse(savedData);
+                        data.parent = {
+                            nom_pere: $('#parent_nom_pere').val(),
+                            telephone_pere: $('#parent_telephone_pere').val(),
+                            profession_pere: $('#parent_profession_pere').val(),
+                            nom_mere: $('#parent_nom_mere').val(),
+                            telephone_mere: $('#parent_telephone_mere').val(),
+                            profession_mere: $('#parent_profession_mere').val(),
+                            nom_tuteur: $('#parent_nom_tuteur').val(),
+                            telephone_tuteur: $('#parent_telephone_tuteur').val()
+                        };
+                        localStorage.setItem('espace_student_data', JSON.stringify(data));
+                        displayStudentResults(data);
+                    }
+                } else {
+                    $.notify(response.message || 'Erreur lors de l\'enregistrement', 'error');
+                }
+            },
+            error: function() {
+                $.notify('Erreur serveur', 'error');
+            }
+        });
+    });
+
+    $('#btnUploadDocument').on('click', function() {
+        var savedData = localStorage.getItem('espace_student_data');
+        if (!savedData) return;
+        var data = JSON.parse(savedData);
+        $('#document_etudiant_code').val(data.student.code_etudiant || '');
+        $('#document_libelle').val('');
+        $('#document_file').val('');
+        
+        var documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
+        documentModal.show();
+    });
+
+    $('#btnSaveDocument').on('click', function() {
+        var btn = $(this);
+        var formData = new FormData($('#documentForm')[0]);
+        formData.append('action', 'upload_document');
+        
+        $.ajax({
+            url: URL_AJAX_INSCRIPTION,
+            method: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            dataType: 'json',
+            success: function(response) {
+                if (response.code === 200) {
+                    $.notify(response.message, 'success');
+                    var documentModalEl = document.getElementById('documentModal');
+                    var modal = bootstrap.Modal.getInstance(documentModalEl);
+                    modal.hide();
+                    $('#btnSearchEspace').click();
+                } else {
+                    $.notify(response.message || 'Erreur lors de l\'upload', 'error');
+                }
+            },
+            error: function() {
+                $.notify('Erreur serveur', 'error');
+            }
+        });
+    });
 });
-
-
-
-// demarrage video
 

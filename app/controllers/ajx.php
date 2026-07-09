@@ -59,6 +59,21 @@ case 'pdf_version_save':
         $controller->searchEspace();
     break;
 
+    case 'save_parent_info':
+        $controller = new Controller();
+        $controller->saveParentInfo();
+    break;
+
+    case 'upload_document':
+        $controller = new Controller();
+        $controller->uploadDocument();
+    break;
+
+    case 'download_document':
+        $controller = new Controller();
+        $controller->downloadDocument();
+    break;
+
     case 'download_edt':
         $printer = new ControllerPrinter();
         $printer->downloadEmploiTemps();
