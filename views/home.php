@@ -1,5 +1,5 @@
 <!-- ================================================================
-     SECTION HERO – Message d'accueil & Call-to-Action
+     SECTION HERO – Message d'accueil & Call-to-Action 
 ================================================================ -->
 <section id="hero" class="hero-section" aria-label="Bienvenue">
     <div class="container">
