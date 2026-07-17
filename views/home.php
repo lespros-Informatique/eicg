@@ -140,21 +140,16 @@
             <div class="col-md-6 col-lg-4">
                 <article class="prog-card h-100" aria-label="Programme BTS">
                       <div class="prog-card-badge">Inscription</div>
-                    
+                     
                     <div class="prog-card-icon">
                         <i class="bi bi-journal-bookmark-fill"></i>
                     </div>
                     <h3 class="prog-card-title">BTS</h3>
-                    <p class="prog-card-text">
-                        Brevet de Technicien Supérieur. Une formation académique et technique solide en 2 ans pour
-                        intégrer rapidement le marché du travail ou poursuivre en Licence.
-                    </p>
 
-                    <ul class="prog-features list-unstyled mb-4">
-                        <li><i class="bi bi-check-circle-fill me-2"></i>Commerce & Vente</li>
-                        <li><i class="bi bi-check-circle-fill me-2"></i>Gestion d'Entreprise</li>
-                        <li><i class="bi bi-check-circle-fill me-2"></i>Mises en situations réelles</li>
-                    </ul>
+                    <div class="prog-card-media">
+                        <img src="<?= ASSETS ?>images/programme.png" alt="Brevet de Technicien Supérieur" class="img-fluid">
+                    </div>
+
                     <a href="#contact" class="prog-link">
                         Voir plus <i class="bi bi-arrow-right ms-1"></i>
                     </a>
@@ -169,15 +164,11 @@
                         <i class="bi bi-mortarboard-fill"></i>
                     </div>
                     <h3 class="prog-card-title">Licence Professionnelle</h3>
-                    <p class="prog-card-text">
-                        La licence professionnelle est conçue pour compléter et enrichir le parcours des étudiants
-                        titulaires d'un Bac +2 en leur offrant une spécialisation adaptée aux besoins du marché...
-                    </p>
-                    <ul class="prog-features list-unstyled mb-4">
-                        <li><i class="bi bi-check-circle-fill me-2"></i>Management et Gestion</li>
-                        <li><i class="bi bi-check-circle-fill me-2"></i>Marketing & Communication</li>
-                        <li><i class="bi bi-check-circle-fill me-2"></i>Projets collectifs & Stages</li>
-                    </ul>
+
+                    <div class="prog-card-media">
+                        <img src="<?= ASSETS ?>images/filiere.jpg" alt="Licence Professionnelle" class="img-fluid">
+                    </div>
+
                     <a href="#contact" class="prog-link ">
                         Voir plus <i class="bi bi-arrow-right ms-1"></i>
                     </a>
@@ -193,16 +184,11 @@
                         <i class="bi bi-briefcase-fill"></i>
                     </div>
                     <h3 class="prog-card-title">Master Pro</h3>
-                    <p class="prog-card-text">
-                        Une formation professionnelle avec beaucoup de mises en situations et de projets collectifs,
-                        des interventions d'entreprise au cœur des cours, le master « pro » joue tout son rôle et
-                        offre de bonnes perspectives d'insertion et d'évolution professionnelle.
-                    </p>
-                    <ul class="prog-features list-unstyled mb-4">
-                        <li><i class="bi bi-check-circle-fill me-2"></i>Interventions d'experts</li>
-                        <li><i class="bi bi-check-circle-fill me-2"></i>Mises en situation réelles</li>
-                        <li><i class="bi bi-check-circle-fill me-2"></i>Projets collectifs</li>
-                    </ul>
+
+                    <div class="prog-card-media">
+                        <img src="<?= ASSETS ?>images/management.png" alt="Master Pro" class="img-fluid">
+                    </div>
+
                     <a href="#contact" class="prog-link">
                         Voir plus <i class="bi bi-arrow-right ms-1"></i>
                     </a>
