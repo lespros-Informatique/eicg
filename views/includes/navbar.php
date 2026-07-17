@@ -4,7 +4,7 @@
 <!-- ================================================================
      BARRE D'INFORMATION SUPÉRIEURE (Top Bar)
 ================================================================ -->
-<div class="topbar d-none d-lg-block">
+<!-- <div class="topbar d-none d-lg-block">
     <div class="container">
         <div class="row align-items-center py-2">
             <div class="col-md-10">
@@ -41,7 +41,7 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
 <!-- ================================================================
      HEADER & NAVIGATION PRINCIPALE

@@ -9,15 +9,15 @@
    1. VARIABLES CSS – Palette de couleurs & tokens
 ---------------------------------------------------------------- */
 :root {
-    --color-primary:       #18385f;   /* Bleu foncé – header, nav, boutons */
-    --color-secondary:     #c00000;   /* Rouge – accents, CTA */
+    --color-primary:       #c00000;   /* Rouge – header, nav, boutons (ex-secondary) */
+    --color-secondary:     #18385f;   /* Bleu foncé – accents, CTA (ex-primary) */
     --color-white:         #ffffff;   /* Blanc – fond principal */
     --color-text:          #333333;   /* Gris foncé – texte */
     --color-text-muted:    #666666;   /* Gris moyen – texte secondaire */
     --color-border:        #e0e0e0;   /* Gris clair – bordures */
     --color-light-bg:      #f5f7fa;   /* Fond sections alternées */
-    --color-primary-dark:  #122c4a;   /* Bleu encore plus foncé */
-    --color-secondary-dark:#9a0000;   /* Rouge foncé */
+    --color-primary-dark:  #9a0000;   /* Rouge foncé (ex-secondary-dark) */
+    --color-secondary-dark:#122c4a;   /* Bleu encore plus foncé (ex-primary-dark) */
 
     /* Espacements */
     --section-padding:     80px;
@@ -397,14 +397,14 @@ a:hover {
 
 #mainNav {
     background-color: var(--color-primary);
-    padding:          14px 0;
+    padding:          24px 0;
     transition:       padding var(--transition-base),
                       box-shadow var(--transition-base);
 }
 
 /* État scrollé – header rétréci */
 #mainNav.scrolled {
-    padding:    8px 0;
+    padding:    16px 0;
     box-shadow: var(--shadow-md);
 }
 
