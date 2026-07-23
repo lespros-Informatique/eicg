@@ -78,6 +78,7 @@ a {
     transition:      color var(--transition-fast);
 }
 
+
 a:hover {
     color: var(--color-secondary);
 }
@@ -644,13 +645,7 @@ a:hover {
     50%       { opacity: 0.6; transform: scale(1.2); }
 }
 
-.hero-title {
-    font-size:   clamp(1.9rem, 4vw, 2.9rem);
-    font-weight: 800;
-    color:       var(--color-primary);
-    line-height: 1.2;
-    margin-bottom: 20px;
-}
+
 
 .t-lt {
     /* font-size:   clamp(1.9rem, 4vw, 2.9rem);
@@ -2142,10 +2137,6 @@ a .prog-link:hover {
 @media (max-width: 575.98px) {
     :root {
         --section-padding: 44px;
-    }
-
-    .hero-title {
-        font-size: 1.75rem;
     }
 
     .hero-actions .btn {
