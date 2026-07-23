@@ -69,12 +69,12 @@
 <!-- ================================================================
      SECTION DES TROIS VALEURS CARDINALES
 ================================================================ -->
-<section class="py-5 bg-white border-bottom">
+<section class="py-5 bg-white border-bottom reveal reveal-up">
     <div class="container">
         <div class="row g-4">
 
             <!-- Rigueur -->
-            <div class="col-md-4">
+            <div class="col-md-4 reveal reveal-flip-left">
                 <div class="value-item h-100">
                     <div class="value-icon"><i class="bi bi-stopwatch"></i></div>
                     <div>
@@ -88,7 +88,7 @@
             </div>
 
             <!-- Travail -->
-            <div class="col-md-4">
+            <div class="col-md-4 reveal reveal-flip-up">
                 <div class="value-item h-100">
                     <div class="value-icon"><i class="bi bi-person-workspace"></i></div>
                     <div>
@@ -102,7 +102,7 @@
             </div>
 
             <!-- Excellence -->
-            <div class="col-md-4">
+            <div class="col-md-4 reveal reveal-flip-right">
                 <div class="value-item h-100">
                     <div class="value-icon"><i class="bi bi-award-fill"></i></div>
                     <div>
@@ -120,7 +120,7 @@
 <!-- ================================================================
      SECTION FORMATIONS / PROGRAMMES
 ================================================================ -->
-<section id="formations" class="section-padding bg-white" aria-labelledby="prog-title">
+<section id="formations" class="section-padding bg-white reveal reveal-zoom" aria-labelledby="prog-title">
     <div class="container">
 
         <!-- EN-TÊTE DE SECTION -->
@@ -129,7 +129,7 @@
             <h2 id="prog-title" class="section-title">Programmes & Cursus Professionnels</h2>
             <div class="section-divider" aria-hidden="true"></div>
             <p class="section-subtitle">
-                Des parcours diplômants et des certifications d'excellence pour propulser votre carrière.
+                BTS, Licence et Master professionnels pour propulser votre carrière.
             </p>
         </div>
 
@@ -205,20 +205,16 @@
                         Cabinet EICG – Excellence en Formation Professionnelle Continue
                     </h3>
                     <p class="about-text fw-bold text-accent mb-3">
-                        Nos programmes de certification sont reconnus et délivrés par notre cabinet de formation,
-                        accrédité.
+                        Nos certifications sont reconnues et délivrées par notre cabinet accrédité.
                     </p>
                     <p class="about-text">
-                        Le Cabinet EICG propose des formations professionnelles continues de qualité, adaptées aux
-                        besoins des entreprises et des particuliers. Nos programmes certifiants et sur mesure visent
-                        à développer les compétences et à accompagner les professionnels dans leur évolution, pour
-                        réussir dans un marché du travail en constante mutation.
+                        Formations professionnelles continues sur mesure. Développez vos compétences avec nos programmes certifiants.
                     </p>
-                    <div class="mt-4">
+                    <!-- <div class="mt-4">
                         <a href="<?= HOME ?>inscription" class="btn btn-secondary-custom btn-lg">
                             <i class="bi bi-pencil-square me-2"></i>S'inscrire
                         </a>
-                    </div>
+                    </div> -->
                 </div>
                 <div class="col-lg-6">
                     <div class="contact-info-item h-100 bg-light-custom border-2">
@@ -263,10 +259,18 @@
 <!-- ================================================================
      SECTION EVENEMENT MARQUANT (HERO FOCUS)
 ================================================================ -->
-<section class="section-padding bg-light-custom border-top border-bottom" aria-label="Evènement marquant">
+<section class="section-padding bg-light-custom border-top border-bottom reveal reveal-left" aria-label="Evènement marquant">
     <div class="container">
         <div class="row align-items-center g-5">
-
+  <!-- HEADER -->
+        <div class="section-header text-center mb-5">
+            <span class="section-label">Restez informés</span>
+            <h2 class="section-title">Actualités & Événements</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">
+                Retrouvez les temps forts et rendez-vous du Groupe EICG.
+            </p>
+        </div>
             <div class="col-lg-6">
                 <div class="news-img-wrapper rounded-lg shadow-md" style="max-height: 380px;">
                     <img src="<?= ASSETS ?>images/even1.jpg" alt="Journée Internationale des droits de la femme"
@@ -297,19 +301,9 @@
 <!-- ================================================================
      SECTION ACTUALITÉS / ÉVÉNEMENTS
 ================================================================ -->
-<section id="actualites" class="section-padding bg-white">
+<section id="actualites" class="section-padding bg-white reveal reveal-up">
 
     <div class="container">
-
-        <!-- HEADER -->
-        <div class="section-header text-center mb-5">
-            <span class="section-label">Restez informés</span>
-            <h2 class="section-title">Actualités & Événements</h2>
-            <div class="section-divider"></div>
-            <p class="section-subtitle">
-                Retrouvez les temps forts et rendez-vous du Groupe EICG.
-            </p>
-        </div>
 
         <!-- SLIDER -->
         <div class="swiper newsSwiper">
@@ -336,9 +330,8 @@
                                 Lancement des Rendez-vous de l'Excellence
                             </h3>
 
-                            <p class="news-text">
-                                Cérémonie officielle marquant le début du programme
-                                d'excellence académique.
+                            <p class="news-text mb-0">
+                                Cérémonie officielle marquant le début du programme d'excellence.
                             </p>
 
                             <a href="#" class="news-link">
@@ -370,9 +363,8 @@
                                 Lancement des Rendez-vous de l'Excellence
                             </h3>
 
-                            <p class="news-text">
-                                Cérémonie officielle marquant le début du programme
-                                d'excellence académique.
+                            <p class="news-text mb-0">
+                                Cérémonie officielle marquant le début du programme d'excellence.
                             </p>
 
                             <a href="#" class="news-link">
@@ -404,9 +396,8 @@
                                 Lancement des Rendez-vous de l'Excellence
                             </h3>
 
-                            <p class="news-text">
-                                Cérémonie officielle marquant le début du programme
-                                d'excellence académique.
+                            <p class="news-text mb-0">
+                                Cérémonie officielle marquant le début du programme d'excellence.
                             </p>
 
                             <a href="#" class="news-link">
@@ -438,9 +429,8 @@
                                 Journée Internationale des Droits de la Femme
                             </h3>
 
-                            <p class="news-text">
-                                Le GROUPE EICG célèbre les femmes dans un esprit
-                                d'excellence et de leadership.
+                            <p class="news-text mb-0">
+                                Le GROUPE EICG célèbre les femmes dans un esprit d'excellence et de leadership.
                             </p>
 
                             <a href="#" class="news-link">

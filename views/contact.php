@@ -17,8 +17,7 @@
                         </span>
                     </h1>
                     <p class="hero-description">
-                        N'hésitez pas à nous contacter pour toute information complémentaire 
-                        sur nos formations, admissions ou partenariats.
+                        Informations, admissions ou partenariats : écrivez-nous.
                     </p>
                     <div class="hero-actions d-flex flex-wrap gap-3 mt-4">
                         <a href="#contact-info" class="btn btn-secondary-custom btn-lg">
@@ -55,7 +54,7 @@
 <!-- ================================================================
       SECTION INFORMATIONS DE CONTACT
 ==================================================================================== -->
-<section id="contact-info" class="section-padding bg-white" aria-labelledby="contact-info-title">
+<section id="contact-info" class="section-padding bg-white reveal reveal-up" aria-labelledby="contact-info-title">
     <div class="container">
 
         <!-- EN-TÊTE DE SECTION -->
@@ -122,7 +121,7 @@
 <!-- ================================================================
       SECTION FORMULAIRE DE CONTACT
 ==================================================================================== -->
-<section id="contact-form-section" class="section-padding bg-light-custom" aria-labelledby="contact-form-title">
+<section id="contact-form-section" class="section-padding bg-light-custom reveal reveal-left" aria-labelledby="contact-form-title">
     <div class="container">
 
         <!-- EN-TÊTE DE SECTION -->
@@ -131,7 +130,7 @@
             <h2 id="contact-form-title" class="section-title">Formulaire de Contact</h2>
             <div class="section-divider" aria-hidden="true"></div>
             <p class="section-subtitle">
-                Une question sur nos formations, les admissions ou les partenariats ? Écrivez-nous.
+                Formations, admissions ou partenariats : une question ?
             </p>
         </div>
 
@@ -230,7 +229,7 @@
 <!-- ================================================================
       SECTION CARTE GOOGLE MAPS
 ==================================================================================== -->
-<section id="map-section" class="py-5 bg-white" aria-label="Localisation">
+<section id="map-section" class="py-5 bg-white reveal reveal-right" aria-label="Localisation">
     <div class="container">
 
         <div class="section-header text-center mb-4">

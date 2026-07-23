@@ -61,7 +61,7 @@
 <!-- ================================================================
       SECTION FORMULAIRE D'INSCRIPTION STEPPER
 ==================================================================================== -->
-<section id="inscription-stepper" class="section-padding bg-white" aria-labelledby="inscription-stepper-title">
+<section id="inscription-stepper" class="section-padding bg-white reveal reveal-up" aria-labelledby="inscription-stepper-title">
     <div class="container">
 
         <!-- EN-TÊTE DE SECTION -->
@@ -119,10 +119,10 @@
             <div class="step-content active" id="step-1">
                 <div class="row g-3">
                     <div class="col-12 mb-3">
-                        <h4 class="mb-0" style="color: var(--color-primary);">
-                            <i class="bi bi-person-circle me-2"></i>Étape 1 : Informations personnelles
-                        </h4>
-                        <p class="text-muted small mb-0">Renseignez vos coordonnées personnelles</p>
+                    <h4 class="mb-0" style="color: var(--color-primary);">
+                        <i class="bi bi-person-circle me-2"></i>Étape 1 : Informations personnelles
+                    </h4>
+                    <p class="text-muted small mb-0">Renseignez vos coordonnées</p>
                     </div>
 
                     <!-- Nom -->
@@ -328,10 +328,10 @@
             <div class="step-content" id="step-3">
                 <div class="row g-3">
                     <div class="col-12 mb-3">
-                        <h4 class="mb-0" style="color: var(--color-primary);">
-                            <i class="bi bi-check-circle me-2"></i>Étape 3 : Confirmation finale
-                        </h4>
-                        <p class="text-muted small mb-0">Vérifiez vos informations avant validation</p>
+                    <h4 class="mb-0" style="color: var(--color-primary);">
+                        <i class="bi bi-check-circle me-2"></i>Étape 3 : Confirmation finale
+                    </h4>
+                    <p class="text-muted small mb-0">Vérifiez et validez</p>
                     </div>
 
                     <!-- Alertes -->

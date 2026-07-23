@@ -55,7 +55,7 @@
 <!-- ================================================================
      SECTION À PROPOS / PRÉSENTATION DÉTAILLÉE
 ==================================================================================== -->
-<section id="about-details" class="section-padding bg-light-custom" aria-labelledby="about-details-title">
+<section id="about-details" class="section-padding bg-light-custom reveal reveal-left" aria-labelledby="about-details-title">
     <div class="container">
 
         <!-- EN-TÊTE DE SECTION -->
@@ -85,46 +85,40 @@
                 </div>
             </div>
 
-            <!-- TEXTE À PROPOS -->
+            <!-- CARTES IDENTITÉ / VISION / MISSION -->
             <div class="col-lg-7">
-                <div class="about-content">
-                    <h3 class="about-subtitle" style="color: var(--color-secondary);">
-                        <i class="bi bi-building me-2"></i>Notre Identité
-                    </h3>
-                    <p class="about-text" style="font-weight: 600; color: var(--color-primary);">
-                        Le Groupe Ecole Internationale de Commerce et de Gestion (GPE EICG) est une école d'enseignement supérieur professionnelle de type BTS agréée par l'État sous le numéro : N° 489/MESRS/DGESIP/DESUP/kkj 17AVR 2019.
-                    </p>
-                    <p class="about-text">
-                        En plus du BTS, nous formons à l'obtention des diplômes en Licence et Master Professionnels.
-                    </p>
-
-                    <h3 class="about-subtitle mt-4" style="color: var(--color-primary);">
-                        <i class="bi bi-rocket-takeoff-fill me-2"></i>Notre Vision
-                    </h3>
-                    <p class="about-text" style="font-weight: 600; color: var(--color-primary);">
-                        Agir pour développer la culture de l'excellence.
-                    </p>
-                    <p class="about-text">
-                        Rejoignez-nous et ensemble cultivons l'excellence.
-                    </p>
-
-                    <h3 class="about-subtitle mt-4" style="color: var(--color-primary);">
-                        <i class="bi bi-person-check-fill me-2"></i>Notre Mission
-                    </h3>
-                    <p class="about-text">
-                        Transmettre aux jeunes générations le savoir et le savoir-faire susceptibles de leur garantir une vie professionnelle et sociale réussie.
-                    </p>
-
-<!-- BOUTONS D'ACTION -->
-                     <div class="d-flex flex-wrap gap-3 mt-4">
-                         <a href="#" class="btn btn-primary-custom">
-                             <i class="bi bi-book me-2"></i>Nos Formations
-                         </a>
-                         <a href="<?= HOME ?>inscription" class="btn btn-outline-custom">
-                             <i class="bi bi-pencil-square me-2"></i>S'inscrire
-                         </a>
-                     </div>
+                <div class="row g-4">
+                    <div class="col-md-4 reveal reveal-rotate-left">
+                        <div class="value-item h-100 text-center">
+                            <div class="value-icon"><i class="bi bi-building"></i></div>
+                            <strong>Identité</strong>
+                            <p class="mb-0 small text-muted mt-2">École d'enseignement supérieur agréée par l'État. BTS, Licence et Master Professionnels.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 reveal reveal-zoom">
+                        <div class="value-item h-100 text-center">
+                            <div class="value-icon"><i class="bi bi-rocket-takeoff-fill"></i></div>
+                            <strong>Vision</strong>
+                            <p class="mb-0 small text-muted mt-2">Développer la culture de l'excellence pour chaque étudiant.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 reveal reveal-rotate-right">
+                        <div class="value-item h-100 text-center">
+                            <div class="value-icon"><i class="bi bi-person-check-fill"></i></div>
+                            <strong>Mission</strong>
+                            <p class="mb-0 small text-muted mt-2">Transmettre savoir et savoir-faire pour une vie professionnelle réussie.</p>
+                        </div>
+                    </div>
                 </div>
+
+                 <div class="d-flex flex-wrap gap-3 mt-4">
+                     <a href="#formations" class="btn btn-primary-custom">
+                         <i class="bi bi-book me-2"></i>Nos Formations
+                     </a>
+                     <a href="<?= HOME ?>inscription" class="btn btn-outline-custom">
+                         <i class="bi bi-pencil-square me-2"></i>S'inscrire
+                     </a>
+                 </div>
             </div>
 
 </div>
@@ -134,7 +128,7 @@
 <!-- ================================================================
       SECTION NOS PARTENAIRES
 ================================================================= -->
-<section id="partenaires" class="section-padding bg-light-custom" aria-labelledby="partenaires-title">
+<section id="partenaires" class="section-padding bg-light-custom reveal reveal-up" aria-labelledby="partenaires-title">
     <div class="container">
 
         <!-- EN-TÊTE DE SECTION -->
@@ -143,7 +137,7 @@
             <h2 id="partenaires-title" class="section-title">Nos Partenaires</h2>
             <div class="section-divider" aria-hidden="true"></div>
             <p class="section-subtitle">
-                Des entreprises et institutions de confiance qui collaborent avec nous pour l'excellence de nos formations
+                Entreprises et institutions qui nous font confiance.
             </p>
         </div>
 
@@ -202,7 +196,7 @@
 <!-- ================================================================
       SECTION STATISTIQUES
 =================================================================================== -->
-<section class="py-5 bg-white border-bottom">
+<section class="py-5 bg-white border-bottom reveal reveal-zoom">
     <div class="container">
         <div class="row g-4 text-center">
 

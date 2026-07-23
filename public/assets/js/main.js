@@ -95,6 +95,117 @@ $(document).ready(function() {
         }
     });
 
+    // 2b. Scroll reveal – Intersection Observer + stagger dans les row
+    (function() {
+        var observer;
+        function initReveal() {
+            if ('IntersectionObserver' in window) {
+                observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            var el = $(entry.target);
+                            el.addClass('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+                $('.reveal').each(function() {
+                    observer.observe(this);
+                });
+
+                // Stagger pour les cartes dans les row
+                $('.row').each(function() {
+                    var $row = $(this);
+                    var $reveals = $row.children('.reveal');
+                    if ($reveals.length > 1) {
+                        $reveals.each(function(index) {
+                            var delay = index * 0.12;
+                            $(this).css('transition-delay', delay + 's');
+                        });
+                    }
+                });
+            } else {
+                // Fallback immédiat si pas d'IntersectionObserver
+                $('.reveal').addClass('is-visible');
+            }
+        }
+        initReveal();
+    })();
+
+    // 2c. Swiper – actualités (initialisé après reveal pour avoir les bonnes dimensions)
+    var newsSwiperInstance = null;
+    function initNewsSwiper() {
+        if (newsSwiperInstance) return;
+        var swiperEl = document.querySelector('.newsSwiper');
+        if (!swiperEl || typeof Swiper === 'undefined') return;
+        newsSwiperInstance = new Swiper('.newsSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 24,
+            loop: true,
+            autoplay: {
+                delay: 3500,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true
+            },
+            speed: 900,
+            effect: 'slide',
+            grabCursor: true,
+            centeredSlides: false,
+            watchSlidesProgress: true,
+            keyboard: {
+                enabled: true
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev'
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2
+                },
+                1024: {
+                    slidesPerView: 3
+                }
+            },
+            on: {
+                init: function () {
+                    $(swiperEl).addClass('is-swiper-ready');
+                }
+            }
+        });
+    }
+
+    function destroyNewsSwiper() {
+        if (newsSwiperInstance) {
+            newsSwiperInstance.destroy(true, true);
+            newsSwiperInstance = null;
+        }
+    }
+
+    // Initialiser quand la section est révélée + après la fin de l'animation reveal
+    var newsRevealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                destroyNewsSwiper();
+                setTimeout(initNewsSwiper, 1300);
+                newsRevealObserver.unobserve(entry.target);
+            } else {
+                destroyNewsSwiper();
+            }
+        });
+    }, { threshold: 0.05 });
+    var newsSwiperSection = document.querySelector('#actualites.reveal');
+    if (newsSwiperSection) {
+        newsRevealObserver.observe(newsSwiperSection);
+    } else {
+        setTimeout(initNewsSwiper, 800);
+    }
+
     // 3. Gestion du bouton "Retour en haut" (Back to Top)
     var backToTopBtn = $('#backToTop');
     $(window).on('scroll', function() {

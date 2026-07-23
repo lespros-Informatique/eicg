@@ -57,14 +57,14 @@
 <!-- ================================================================
       SECTION GALERIES PHOTOS
 ================================================================================ -->
-<section id="galeries-photos" class="section-padding bg-white" aria-labelledby="photos-title">
+<section id="galeries-photos" class="section-padding bg-white reveal reveal-zoom" aria-labelledby="photos-title">
     <div class="container">
         <div class="section-header text-center mb-5">
             <span class="section-label">Galerie Photos</span>
             <h2 id="photos-title" class="section-title">Moments en Images</h2>
             <div class="section-divider" aria-hidden="true"></div>
             <p class="section-subtitle">
-                Parcourez nos galeries photos capturant les événements marquants et la vie quotidienne à l'EICG.
+                Les événements et la vie étudiante à l'EICG.
             </p>
         </div>
 
@@ -78,9 +78,6 @@
                                 <i class="bi bi-images"></i>
                             </div>
                             <h3 class="prog-card-title"><?= htmlspecialchars($galerie['titre_galerie']) ?></h3>
-                            <p class="prog-card-text">
-                                <?= htmlspecialchars($galerie['description_galerie'] ?? 'Découvrez les images de cette galerie') ?>
-                            </p>
                             <?php if (!empty($galerie['medias'])): ?>
                                 <div class="gallery-preview mt-3">
                                     <div class="row g-2">
@@ -121,14 +118,14 @@
 <!-- ================================================================
       SECTION GALERIES VIDÉOS
 ================================================================================ -->
-<section id="galeries-videos" class="section-padding bg-light-custom" aria-labelledby="videos-title">
+<section id="galeries-videos" class="section-padding bg-light-custom reveal reveal-left" aria-labelledby="videos-title">
     <div class="container">
         <div class="section-header text-center mb-5">
             <span class="section-label">Galerie Vidéos</span>
             <h2 id="videos-title" class="section-title">Vidéos & Résumés</h2>
             <div class="section-divider" aria-hidden="true"></div>
             <p class="section-subtitle">
-                Regardez nos vidéos pour revivre les événements et activités marquants de l'EICG.
+                Revivez les événements et activités marquants de l'EICG.
             </p>
         </div>
 
@@ -142,9 +139,6 @@
                                 <i class="bi bi-play-circle-fill"></i>
                             </div>
                             <h3 class="prog-card-title"><?= htmlspecialchars($galerie['titre_galerie']) ?></h3>
-                            <p class="prog-card-text">
-                                <?= htmlspecialchars($galerie['description_galerie'] ?? 'Découvrez les vidéos de cette galerie') ?>
-                            </p>
                             <?php if (!empty($galerie['medias'])): ?>
                                 <div class="video-preview mt-3">
                                     <div class="position-relative">

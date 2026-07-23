@@ -139,7 +139,7 @@
 <!-- ================================================================
      SECTION DOMAINES D'INTERVENTION
 ==================================================================================== -->
-<section id="domaines" class="section-padding bg-light-custom" aria-labelledby="domaines-title">
+<section id="domaines" class="section-padding bg-light-custom reveal reveal-zoom" aria-labelledby="domaines-title">
     <div class="container">
 
         <!-- EN-TÊTE DE SECTION -->
@@ -148,130 +148,119 @@
             <h2 id="domaines-title" class="section-title">Domaines d'Intervention &amp; Spécialités</h2>
             <div class="section-divider" aria-hidden="true"></div>
             <p class="section-subtitle">
-                Un large éventail de formations professionnelles couvrant les secteurs clés de l'économie.
+                Formations dans les secteurs clés de l'économie.
             </p>
         </div>
 
         <div class="row g-4">
 
             <!-- Droit & Fiscalité -->
-            <div class="col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-4 reveal reveal-up">
                 <article class="feature-card h-100 text-center" aria-label="Droit et Fiscalité">
                     <div class="feature-icon">
                         <i class="bi bi-building"></i>
                     </div>
                     <h4>Droit &amp; Fiscalité</h4>
-                    <p class="mb-0">Maîtrisez les aspects juridiques et fiscaux essentiels à la gestion d'entreprise.</p>
                 </article>
             </div>
 
             <!-- Langues Vivantes -->
-            <div class="col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-4 reveal reveal-up">
                 <article class="feature-card h-100 text-center" aria-label="Langues Vivantes">
                     <div class="feature-icon">
                         <i class="bi bi-translate"></i>
                     </div>
                     <h4>Langues Vivantes</h4>
-                    <p class="mb-0">Développez vos compétences linguistiques pour un environnement professionnel international.</p>
                 </article>
             </div>
 
             <!-- Management & Gestion -->
-            <div class="col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-4 reveal reveal-up">
                 <article class="feature-card h-100 text-center" aria-label="Management et Gestion">
                     <div class="feature-icon">
                         <i class="bi bi-bar-chart-fill"></i>
                     </div>
                     <h4>Management &amp; Gestion</h4>
-                    <p class="mb-0">Pilotez vos équipes et vos projets avec des méthodes de management modernes et efficaces.</p>
                 </article>
             </div>
 
             <!-- Assurance Qualité & Normes -->
-            <div class="col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-4 reveal reveal-up">
                 <article class="feature-card h-100 text-center" aria-label="Assurance Qualité">
                     <div class="feature-icon">
                         <i class="bi bi-shield-check"></i>
                     </div>
                     <h4>Assurance Qualité &amp; Normes</h4>
-                    <p class="mb-0">Mettez en place des systèmes de gestion de la qualité conformes aux normes internationales.</p>
                 </article>
             </div>
 
             <!-- Conduite de Projet -->
-            <div class="col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-4 reveal reveal-up">
                 <article class="feature-card h-100 text-center" aria-label="Conduite de Projet">
                     <div class="feature-icon">
                         <i class="bi bi-diagram-3-fill"></i>
                     </div>
                     <h4>Conduite de Projet</h4>
-                    <p class="mb-0">Planifiez, organisez et réussissez vos projets avec les méthodologies agiles et traditionnelles.</p>
                 </article>
             </div>
 
             <!-- Commerce & Vente -->
-            <div class="col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-4 reveal reveal-up">
                 <article class="feature-card h-100 text-center" aria-label="Commerce et Vente">
                     <div class="feature-icon">
                         <i class="bi bi-cart-fill"></i>
                     </div>
                     <h4>Commerce &amp; Vente</h4>
-                    <p class="mb-0">Perfectionnez vos techniques de négociation et de vente pour booster votre chiffre d'affaires.</p>
                 </article>
             </div>
 
             <!-- Comptabilité & Finance -->
-            <div class="col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-4 reveal reveal-up">
                 <article class="feature-card h-100 text-center" aria-label="Comptabilité et Finance">
                     <div class="feature-icon">
                         <i class="bi bi-calculator-fill"></i>
                     </div>
                     <h4>Comptabilité &amp; Finance</h4>
-                    <p class="mb-0">Gérez vos finances et votre comptabilité avec rigueur et conformité fiscale.</p>
                 </article>
             </div>
 
             <!-- Transport & Logistique -->
-            <div class="col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-4 reveal reveal-up">
                 <article class="feature-card h-100 text-center" aria-label="Transport et Logistique">
                     <div class="feature-icon">
                         <i class="bi bi-truck"></i>
                     </div>
                     <h4>Transport &amp; Logistique</h4>
-                    <p class="mb-0">Optimisez vos chaînes logistiques et maîtrisez les flux de transport.</p>
                 </article>
             </div>
 
             <!-- Gestion des RH -->
-            <div class="col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-4 reveal reveal-up">
                 <article class="feature-card h-100 text-center" aria-label="Gestion des Ressources Humaines">
                     <div class="feature-icon">
                         <i class="bi bi-people-fill"></i>
                     </div>
                     <h4>Gestion des R.H. (GRH)</h4>
-                    <p class="mb-0">Recrutement, formation, gestion des carrières : pilotez votre capital humain.</p>
                 </article>
             </div>
 
             <!-- Technologies de l'Information -->
-            <div class="col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-4 reveal reveal-up">
                 <article class="feature-card h-100 text-center" aria-label="Technologies de l'Information">
                     <div class="feature-icon">
                         <i class="bi bi-laptop-fill"></i>
                     </div>
                     <h4>Technologies de l'Info</h4>
-                    <p class="mb-0">Restez à jour avec les dernières technologies et outils numériques pour l'entreprise.</p>
                 </article>
             </div>
 
             <!-- Capacité Individuelle & Développement Personnel -->
-            <div class="col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-4 reveal reveal-up">
                 <article class="feature-card h-100 text-center" aria-label="Capacité Individuelle">
                     <div class="feature-icon">
                         <i class="bi bi-person-check-fill"></i>
                     </div>
                     <h4>Capacité Individuelle &amp; Dév. Personnel</h4>
-                    <p class="mb-0">Renforcez vos soft skills et votre développement personnel pour réussir professionnellement.</p>
                 </article>
             </div>
 
@@ -286,7 +275,7 @@
 <!-- ================================================================
      SECTION CTA BANNIÈRE
 ==================================================================================== -->
-<section class="section-padding bg-light-custom border-top border-bottom" id="contact" aria-label="Contact">
+<section class="section-padding bg-light-custom border-top border-bottom reveal reveal-up" id="contact" aria-label="Contact">
     <div class="container">
         <div class="cta-banner">
             <div class="row align-items-center">
@@ -294,8 +283,7 @@
                     <span class="badge bg-light text-dark mb-3">📞 Contactez-nous</span>
                     <h3 class="cta-title">Prêt à développer vos compétences ?</h3>
                     <p class="cta-text mb-0">
-                        Nos conseillers sont à votre disposition pour étudier vos besoins et vous proposer
-                        le programme de formation le plus adapté.
+                        Nos conseillers étudient vos besoins et vous proposent le programme adapté.
                     </p>
                 </div>
                 <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">

@@ -3256,3 +3256,90 @@ a .prog-link:hover {
     }
 }
 
+/* ================================================================
+   SCROLL REVEAL ANIMATIONS – Entrées très visibles
+   ================================================================ */
+
+.reveal {
+    opacity: 0;
+    will-change: transform, opacity, filter;
+    transition: opacity 1.2s cubic-bezier(.22,1,.36,1),
+                transform 1.2s cubic-bezier(.22,1,.36,1),
+                filter 1.2s cubic-bezier(.22,1,.36,1);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translate(0,0) rotate(0) scale(1) rotateX(0) rotateY(0) !important;
+    filter: blur(0);
+}
+
+.reveal-up {
+    transform: translateY(140px);
+}
+
+.reveal-down {
+    transform: translateY(-140px);
+}
+
+.reveal-left {
+    transform: translateX(-120px);
+}
+
+.reveal-right {
+    transform: translateX(120px);
+}
+
+.reveal-zoom {
+    transform: scale(0.55);
+    opacity: 0;
+    filter: blur(6px);
+}
+
+.reveal-zoom.is-visible {
+    opacity: 1;
+    filter: blur(0);
+}
+
+.reveal-rotate-left {
+    transform: translateX(-100px) rotate(-8deg);
+}
+
+.reveal-rotate-right {
+    transform: translateX(100px) rotate(8deg);
+}
+
+.reveal-flip-left {
+    transform: perspective(1200px) rotateY(25deg) translateX(-60px);
+    opacity: 0;
+}
+
+.reveal-flip-right {
+    transform: perspective(1200px) rotateY(-25deg) translateX(60px);
+    opacity: 0;
+}
+
+.reveal-flip-up {
+    transform: perspective(1200px) rotateX(-15deg) translateY(80px);
+    opacity: 0;
+}
+
+/* Stagger sur enfants directs d'un conteneur reveal */
+.reveal > *:nth-child(1) { transition-delay: 0.00s; }
+.reveal > *:nth-child(2) { transition-delay: 0.12s; }
+.reveal > *:nth-child(3) { transition-delay: 0.24s; }
+.reveal > *:nth-child(4) { transition-delay: 0.36s; }
+.reveal > *:nth-child(5) { transition-delay: 0.48s; }
+.reveal > *:nth-child(6) { transition-delay: 0.60s; }
+.reveal > *:nth-child(7) { transition-delay: 0.72s; }
+.reveal > *:nth-child(8) { transition-delay: 0.84s; }
+
+/* Accélération des hovers sur cartes */
+.prog-card,
+.feature-card,
+.contact-card,
+.partner-profile-card,
+.value-item {
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
