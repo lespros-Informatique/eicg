@@ -3343,3 +3343,20 @@ a .prog-link:hover {
     transition: box-shadow 0.4s ease, transform 0.4s ease;
 }
 
+/* ================================================================
+   TYPEWRITER – Texte qui s'écrit et s'efface en boucle
+   ================================================================ */
+.typewriter {
+    display: inline-block;
+    white-space: nowrap;
+    border-right: 3px solid var(--color-primary);
+    padding-right: 6px;
+    animation: typewriter-cursor 0.9s step-end infinite;
+    color: var(--color-primary);
+}
+
+@keyframes typewriter-cursor {
+    0%, 100% { border-right-color: transparent; }
+    50%      { border-right-color: var(--color-primary); }
+}
+

@@ -10,7 +10,7 @@
                 <div class="hero-content">
                     <span class="hero-badge">Année académique <?= ANNEE_ACADEMIQUE ?></span>
                     <h1 class="hero-title">
-                        Groupe EICG <br>
+                        <span class="typewriter" data-text="Groupe EICG">Groupe EICG</span> <br>
                         <span class="text-accent"
                             style="font-size: 0.65em; font-weight: 600; display: block; margin-top: 5px;">
                              <span class="t-lt">E</span>COLE <span class="t-lt">I</span>NTERNATIONALE DE <span class="t-lt">C</span>OMMERCE ET DE <span class="t-lt">G</span>ESTION

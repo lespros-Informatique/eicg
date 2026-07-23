@@ -206,6 +206,49 @@ $(document).ready(function() {
         setTimeout(initNewsSwiper, 800);
     }
 
+    // 2d. Typewriter – boucle écriture / effacement caractère par caractère
+    (function() {
+        function runTypewriter(el) {
+            var $el = $(el);
+            var fullText = $el.data('text') || $el.text();
+            var current = '';
+            var index = 0;
+            var isDeleting = false;
+            var speed = 55;
+
+            function tick() {
+                if (!isDeleting) {
+                    current = fullText.substring(0, index + 1);
+                    index++;
+                    $el.text(current);
+                    if (current === fullText) {
+                        isDeleting = true;
+                        setTimeout(tick, 2200 + Math.random() * 800);
+                        return;
+                    }
+                    setTimeout(tick, speed + Math.random() * 40);
+                } else {
+                    current = fullText.substring(0, index - 1);
+                    index--;
+                    $el.text(current);
+                    if (current === '') {
+                        isDeleting = false;
+                        index = 0;
+                        setTimeout(tick, 500 + Math.random() * 600);
+                        return;
+                    }
+                    setTimeout(tick, 28 + Math.random() * 20);
+                }
+            }
+
+            setTimeout(tick, 600 + Math.random() * 400);
+        }
+
+        $('.typewriter').each(function() {
+            runTypewriter(this);
+        });
+    })();
+
     // 3. Gestion du bouton "Retour en haut" (Back to Top)
     var backToTopBtn = $('#backToTop');
     $(window).on('scroll', function() {
