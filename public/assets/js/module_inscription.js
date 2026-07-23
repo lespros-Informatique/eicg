@@ -260,6 +260,33 @@ function saveFormState() {
     } catch (e) {}
 }
 
+
+//  $('#paymentSuccessText').text('Inscription réussie');
+//                 $('#paymentSuccessBanner').removeClass('d-none');
+//                 var paymentModalEl = document.getElementById('paymentModal');
+//                 var paymentModal = new bootstrap.Modal(paymentModalEl);
+//                 paymentModal.show();
+//                 paymentModalEl.addEventListener('shown.bs.modal', function() {
+//                     var body = paymentModalEl.querySelector('.payment-page-body');
+//                     if (body) body.scrollTop = 0;
+//                 }, { once: true });
+//                 $('#inscriptionFormStepper')[0].reset();
+//                 $('#cycle, #filiere, #niveau, #classe').prop('disabled', true);
+//                 $('#affectation_etat_block').addClass('d-none');
+//                 $('input[name="affectation_etat"]').prop('checked', false).prop('required', false);
+//                 $('#photoPreviewContainer').addClass('d-none');
+//                 $('#photoPreviewSquare').removeClass('has-photo');
+//                 $('#photoPreviewImg').attr('src', '');
+//                 $('#photoPreviewName').text('-');
+//                 $('#photo_etudiant').data('uploaded-name', '');
+//                 clearFormState();
+//                 var currentStep = 1;
+//                 window.updateStepper && window.updateStepper();
+//                 $('html, body').animate({
+//                     scrollTop: $('#inscription-stepper').offset().top - 100
+//                 }, 500);
+
+
 function restoreFormState() {
     try {
         var state = JSON.parse(localStorage.getItem(STORAGE_KEY_FORM));

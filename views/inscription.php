@@ -503,22 +503,25 @@
 </section>
 
 <!-- ================================================================
-      MODAL PAIMENT MOBILE MONEY - STYLE PAGE MOBILE
+       MODAL PAIEMENT
 =================================================================== -->
 <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true" data-bs-backdrop="static">
-    <div class="modal-dialog modal-fullscreen modal-dialog-centered">
-        <div class="modal-content payment-page-content h-100">
-            <!-- Header style app mobile -->
-            <div class="payment-page-header">
-                <button type="button" class="payment-back-btn" data-bs-dismiss="modal" aria-label="Retour">
-                    <i class="bi bi-arrow-left"></i>
-                </button>
-                <h4 class="payment-page-title mb-0">
-                    <i class="bi bi-credit-card-2-front me-2"></i>Paiement
-                </h4>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <div class="w-100">
+                    <span class="section-label">Paiement sécurisé</span>
+                    <h4 class="modal-title mb-0" id="paymentModalLabel">
+                        <i class="bi bi-lock-fill me-2 text-muted"></i>Finaliser l'inscription
+                    </h4>
+                    <p class="payment-modal-subtitle mt-2">
+                        Choisissez votre mode de paiement ci-dessous.
+                    </p>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
             </div>
-            <!-- Corps scrollant -->
-            <div class="modal-body payment-page-body d-flex flex-column">
+
+            <div class="modal-body">
                 <div id="paymentSuccessBanner" class="payment-success-banner d-none">
                     <i class="bi bi-check-circle-fill me-2"></i>
                     <span id="paymentSuccessText">Inscription enregistrée avec succès</span>
@@ -530,41 +533,41 @@
                         <span class="amount-value">25 000 FCFA</span>
                     </div>
                 </div>
-                
+
                 <p class="payment-instruction text-center mb-4">
                     Choisissez votre mode de paiement pour finaliser l'inscription
                 </p>
-                
+
                 <div class="payment-grid">
-                    <button type="button" class="payment-btn wave-btn" data-method="wave">
+                    <button type="button" class="payment-btn" data-method="wave">
                         <img src="<?= ASSETS ?>images/payment-modes/wave.png" alt="Wave" class="payment-icon">
-                        <span>Wave</span>
+                        <span class="payment-method-name">Wave</span>
                     </button>
-                    
-                    <button type="button" class="payment-btn mtn-btn" data-method="mtn">
-                        <img src="<?= ASSETS ?>images/payment-modes/mtn.webp" alt="MTN" class="payment-icon">
-                        <span>MTN</span>
+
+                    <button type="button" class="payment-btn" data-method="mtn">
+                        <img src="<?= ASSETS ?>images/payment-modes/mtn.webp" alt="MTN Money" class="payment-icon">
+                        <span class="payment-method-name">MTN Money</span>
                     </button>
-                    
-                    <button type="button" class="payment-btn orange-btn" data-method="orange">
-                        <img src="<?= ASSETS ?>images/payment-modes/orange.jpg" alt="Orange" class="payment-icon">
-                        <span>Orange</span>
+
+                    <button type="button" class="payment-btn" data-method="orange">
+                        <img src="<?= ASSETS ?>images/payment-modes/orange.jpg" alt="Orange Money" class="payment-icon">
+                        <span class="payment-method-name">Orange Money</span>
                     </button>
-                    
-                    <button type="button" class="payment-btn moov-btn" data-method="moov">
-                        <img src="<?= ASSETS ?>images/payment-modes/moov.webp" alt="Moov" class="payment-icon">
-                        <span>Moov</span>
+
+                    <button type="button" class="payment-btn" data-method="moov">
+                        <img src="<?= ASSETS ?>images/payment-modes/moov.webp" alt="Moov Money" class="payment-icon">
+                        <span class="payment-method-name">Moov Money</span>
                     </button>
-                    
-                    <button type="button" class="payment-btn tresor-btn" data-method="tresor">
-                        <img src="<?= ASSETS ?>images/payment-modes/tresor.webp" alt="Trésor" class="payment-icon">
-                        <span>Trésor</span>
+
+                    <button type="button" class="payment-btn" data-method="tresor">
+                        <img src="<?= ASSETS ?>images/payment-modes/tresor.webp" alt="Trésor Public" class="payment-icon">
+                        <span class="payment-method-name">Trésor Public</span>
                     </button>
                 </div>
-                
-                <div class="payment-info-box">
-                    <i class="bi bi-info-circle me-2"></i>
-                    <small>Vous recevrez un reçu par email après validation du paiement</small>
+
+                <div class="payment-trust">
+                    <i class="bi bi-shield-check me-2"></i>
+                    <small>Transaction sécurisée. Vous recevrez un reçu par email.</small>
                 </div>
             </div>
         </div>

@@ -88,25 +88,11 @@
             <!-- CARTES IDENTITÉ / VISION / MISSION -->
             <div class="col-lg-7">
                 <div class="row g-4">
-                    <div class="col-md-4 reveal reveal-rotate-left">
-                        <div class="value-item h-100 text-center">
+                    <div class="col-12 reveal reveal-rotate-left">
+                        <div class="value-item h-100 about-value-card">
                             <div class="value-icon"><i class="bi bi-building"></i></div>
                             <strong>Identité</strong>
-                            <p class="mb-0 small text-muted mt-2">École d'enseignement supérieur agréée par l'État. BTS, Licence et Master Professionnels.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-4 reveal reveal-zoom">
-                        <div class="value-item h-100 text-center">
-                            <div class="value-icon"><i class="bi bi-rocket-takeoff-fill"></i></div>
-                            <strong>Vision</strong>
-                            <p class="mb-0 small text-muted mt-2">Développer la culture de l'excellence pour chaque étudiant.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-4 reveal reveal-rotate-right">
-                        <div class="value-item h-100 text-center">
-                            <div class="value-icon"><i class="bi bi-person-check-fill"></i></div>
-                            <strong>Mission</strong>
-                            <p class="mb-0 small text-muted mt-2">Transmettre savoir et savoir-faire pour une vie professionnelle réussie.</p>
+                            <p>École d'enseignement supérieur agréée par l'État. BTS, Licence et Master Professionnels.</p>
                         </div>
                     </div>
                 </div>

@@ -1887,8 +1887,31 @@ a .prog-link:hover {
 }
 
 
+/* Cartes About (Identité / Vision / Mission) */
+.about-value-card {
+    text-align: center;
+    padding: 24px 18px;
+}
+.about-value-card .value-icon {
+    margin: 0 auto 14px;
+    width: 48px;
+    height: 48px;
+    font-size: 1.6rem;
+}
+.about-value-card strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+}
+.about-value-card p {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    margin-bottom: 0;
+}
+
+
 /* ----------------------------------------------------------------
-   15. BOUTON RETOUR EN HAUT
+   10. SECTION PROGRAMMES
 --------------------------------------------------------------- */
 .back-to-top {
     position:         fixed;
