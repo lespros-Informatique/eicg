@@ -194,7 +194,7 @@ function submitInscription(formData, submitBtn) {
                 var paymentModal = new bootstrap.Modal(paymentModalEl);
                 paymentModal.show();
                 paymentModalEl.addEventListener('shown.bs.modal', function() {
-                    var body = paymentModalEl.querySelector('.payment-page-body');
+                    var body = paymentModalEl.querySelector('.modal-body');
                     if (body) body.scrollTop = 0;
                 }, { once: true });
                 $('#inscriptionFormStepper')[0].reset();
@@ -597,7 +597,7 @@ $(document).ready(function() {
                     var paymentModal = new bootstrap.Modal(paymentModalEl);
                     paymentModal.show();
                     paymentModalEl.addEventListener('shown.bs.modal', function() {
-                        var body = paymentModalEl.querySelector('.payment-page-body');
+                        var body = paymentModalEl.querySelector('.modal-body');
                         if (body) body.scrollTop = 0;
                     }, { once: true });
                 } else {

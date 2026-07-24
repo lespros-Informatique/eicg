@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3306
--- Généré le : lun. 06 juil. 2026 à 23:21
+-- Généré le : jeu. 23 juil. 2026 à 18:47
 -- Version du serveur : 9.1.0
 -- Version de PHP : 8.3.14
 
@@ -18,695 +18,283 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de données : `db_eicg`
+-- Base de données : `db_nafa`
 --
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `accessoires`
+-- Structure de la table `abonnements`
 --
 
-DROP TABLE IF EXISTS `accessoires`;
-CREATE TABLE IF NOT EXISTS `accessoires` (
-  `id_accessoire` int NOT NULL AUTO_INCREMENT,
-  `code_accessoire` varchar(50) NOT NULL,
-  `libelle_accessoire` varchar(255) NOT NULL,
-  `statut_accessoire` enum('actif','inactif') NOT NULL DEFAULT 'actif',
-  `created_at_accessoire` timestamp NOT NULL,
-  `etablissement_code` varchar(50) DEFAULT NULL,
-  `user_code` varchar(50) DEFAULT NULL,
-  PRIMARY KEY (`id_accessoire`),
-  UNIQUE KEY `code_accessoire` (`code_accessoire`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+DROP TABLE IF EXISTS `abonnements`;
+CREATE TABLE IF NOT EXISTS `abonnements` (
+  `id_abonnement` int NOT NULL AUTO_INCREMENT,
+  `code_abonnement` varchar(20) NOT NULL,
+  `boutique_code` varchar(20) NOT NULL,
+  `forfait_code` varchar(20) NOT NULL,
+  `date_debut_abonnement` date NOT NULL,
+  `date_fin_abonnement` date NOT NULL,
+  `montant_abonnement` decimal(12,2) NOT NULL,
+  `statut_abonnement` enum('en_attente','actif','expire','suspendu') DEFAULT 'actif',
+  `created_at_abonnement` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at_abonnement` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id_abonnement`),
+  UNIQUE KEY `code_abonnement` (`code_abonnement`),
+  KEY `fk_abonnements_boutiques` (`boutique_code`),
+  KEY `fk_abonnements_forfaits` (`forfait_code`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Déchargement des données de la table `abonnements`
+--
+
+INSERT INTO `abonnements` (`id_abonnement`, `code_abonnement`, `boutique_code`, `forfait_code`, `date_debut_abonnement`, `date_fin_abonnement`, `montant_abonnement`, `statut_abonnement`, `created_at_abonnement`, `updated_at_abonnement`) VALUES
+(1, 'ABO1784554604651', 'BTE1784554604211', 'FOR001', '2026-07-20', '2026-07-27', 0.00, 'actif', '2026-07-20 13:36:44', NULL);
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `accessoire_inscription`
+-- Structure de la table `achats`
 --
 
-DROP TABLE IF EXISTS `accessoire_inscription`;
-CREATE TABLE IF NOT EXISTS `accessoire_inscription` (
-  `id_accessoire_inscription` int NOT NULL AUTO_INCREMENT,
-  `code_accessoire_inscription` varchar(50) NOT NULL,
-  `inscription_code` varchar(50) NOT NULL,
-  `accessoire_code` varchar(50) NOT NULL,
-  `annee_code` varchar(50) NOT NULL,
-  `statut_accessoire_inscription` enum('actif','inactif') NOT NULL DEFAULT 'actif',
-  `created_at_accessoire_inscription` timestamp NOT NULL,
-  `etablissement_code` varchar(50) DEFAULT NULL,
-  `user_code` varchar(50) DEFAULT NULL,
-  PRIMARY KEY (`id_accessoire_inscription`),
-  UNIQUE KEY `code_accessoire_inscription` (`code_accessoire_inscription`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
--- --------------------------------------------------------
-
---
--- Structure de la table `annees`
---
-
-DROP TABLE IF EXISTS `annees`;
-CREATE TABLE IF NOT EXISTS `annees` (
-  `id_annee` int NOT NULL AUTO_INCREMENT,
-  `libelle_annee` varchar(50) NOT NULL,
-  `date_debut_annee` date NOT NULL,
-  `date_fin_annee` date NOT NULL,
-  `etablissement_code` varchar(50) NOT NULL,
-  `created_at_annee` datetime NOT NULL,
-  `updated_at_annee` datetime DEFAULT NULL,
-  `statut_annee` enum('actif','inactif') NOT NULL DEFAULT 'actif',
-  `user_code` varchar(50) DEFAULT NULL,
-  PRIMARY KEY (`id_annee`),
-  UNIQUE KEY `uq_annee_libelle` (`libelle_annee`,`etablissement_code`)
-) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Déchargement des données de la table `annees`
---
-
-INSERT INTO `annees` (`id_annee`, `libelle_annee`, `date_debut_annee`, `date_fin_annee`, `etablissement_code`, `created_at_annee`, `updated_at_annee`, `statut_annee`, `user_code`) VALUES
-(1, '2026-2027', '2026-09-01', '2027-07-31', 'EICG001', '2026-06-30 19:47:47', NULL, 'actif', 'USR001');
-
--- --------------------------------------------------------
-
---
--- Structure de la table `classes`
---
-
-DROP TABLE IF EXISTS `classes`;
-CREATE TABLE IF NOT EXISTS `classes` (
-  `id_classe` int NOT NULL AUTO_INCREMENT,
-  `code_classe` varchar(50) NOT NULL,
-  `libelle_classe` varchar(150) NOT NULL,
-  `capacite_max_classe` int DEFAULT NULL,
-  `etablissement_code` varchar(50) NOT NULL,
-  `niveau_code` varchar(50) NOT NULL,
-  `filiere_code` varchar(50) NOT NULL,
-  `annee_code` varchar(50) NOT NULL,
-  `statut_classe` enum('actif','inactif') NOT NULL DEFAULT 'actif',
-  `created_at_classe` datetime NOT NULL,
-  `updated_at_classe` datetime DEFAULT NULL,
-  `user_code` varchar(50) DEFAULT NULL,
-  PRIMARY KEY (`id_classe`),
-  UNIQUE KEY `code_classe` (`code_classe`)
-) ENGINE=MyISAM AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Déchargement des données de la table `classes`
---
-
-INSERT INTO `classes` (`id_classe`, `code_classe`, `libelle_classe`, `capacite_max_classe`, `etablissement_code`, `niveau_code`, `filiere_code`, `annee_code`, `statut_classe`, `created_at_classe`, `updated_at_classe`, `user_code`) VALUES
-(1, 'CLS001', 'L1 INFO A', 60, 'EICG001', 'NIV001', 'FIL001', '2026-2027', 'actif', '2026-06-30 23:07:15', NULL, 'USR001'),
-(2, 'CLS002', 'L1 INFO B', 60, 'EICG001', 'NIV001', 'FIL001', '2026-2027', 'actif', '2026-06-30 23:07:15', NULL, 'USR001'),
-(3, 'CLS003', 'L2 INFO A', 55, 'EICG001', 'NIV002', 'FIL001', '2026-2027', 'actif', '2026-06-30 23:07:15', NULL, 'USR001'),
-(4, 'CLS004', 'L3 INFO A', 50, 'EICG001', 'NIV003', 'FIL001', '2026-2027', 'actif', '2026-06-30 23:07:15', NULL, 'USR001'),
-(5, 'CLS005', 'L1 GESCOM A', 60, 'EICG001', 'NIV001', 'FIL002', '2026-2027', 'actif', '2026-06-30 23:07:15', NULL, 'USR001'),
-(6, 'CLS006', 'L2 GESCOM A', 55, 'EICG001', 'NIV002', 'FIL002', '2026-2027', 'actif', '2026-06-30 23:07:15', NULL, 'USR001'),
-(7, 'CLS007', 'M1 FINANCE A', 45, 'EICG001', 'NIV004', 'FIL003', '2026-2027', 'actif', '2026-06-30 23:07:15', NULL, 'USR001'),
-(8, 'CLS008', 'M2 FINANCE A', 40, 'EICG001', 'NIV005', 'FIL003', '2026-2027', 'actif', '2026-06-30 23:07:15', NULL, 'USR001'),
-(9, 'CLS009', 'M1 RH A', 45, 'EICG001', 'NIV004', 'FIL004', '2026-2027', 'actif', '2026-06-30 23:07:15', NULL, 'USR001'),
-(10, 'CLS010', 'M2 RH A', 40, 'EICG001', 'NIV005', 'FIL004', '2026-2027', 'actif', '2026-06-30 23:07:15', NULL, 'USR001'),
-(11, 'CLS011', 'L1 INFO C', 60, 'EICG001', 'NIV001', 'FIL001', '2026-2027', 'actif', '2026-06-30 23:07:15', NULL, 'USR001'),
-(12, 'CLS012', 'L1 GESCOM B', 60, 'EICG001', 'NIV001', 'FIL002', '2026-2027', 'actif', '2026-06-30 23:07:15', NULL, 'USR001');
-
--- --------------------------------------------------------
-
---
--- Structure de la table `cycles`
---
-
-DROP TABLE IF EXISTS `cycles`;
-CREATE TABLE IF NOT EXISTS `cycles` (
-  `id_cycle` int NOT NULL AUTO_INCREMENT,
-  `code_cycle` varchar(50) NOT NULL,
-  `libelle_cycle` varchar(100) NOT NULL,
-  `etablissement_code` varchar(50) NOT NULL,
-  `created_at_cycle` datetime NOT NULL,
-  `updated_at_cycle` datetime DEFAULT NULL,
-  `statut_cycle` enum('actif','inactif') NOT NULL DEFAULT 'actif',
-  `user_code` varchar(50) DEFAULT NULL,
-  PRIMARY KEY (`id_cycle`),
-  UNIQUE KEY `code_cycle` (`code_cycle`)
-) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Déchargement des données de la table `cycles`
---
-
-INSERT INTO `cycles` (`id_cycle`, `code_cycle`, `libelle_cycle`, `etablissement_code`, `created_at_cycle`, `updated_at_cycle`, `statut_cycle`, `user_code`) VALUES
-(1, 'CYC001', 'Licence', 'EICG001', '2026-06-30 19:47:25', NULL, 'actif', 'USR001'),
-(2, 'CYC002', 'Master', 'EICG001', '2026-06-30 19:47:25', NULL, 'actif', 'USR001');
-
--- --------------------------------------------------------
-
---
--- Structure de la table `documents`
---
-
-DROP TABLE IF EXISTS `documents`;
-CREATE TABLE IF NOT EXISTS `documents` (
-  `id_document` int NOT NULL AUTO_INCREMENT,
-  `libelle_document` varchar(100) NOT NULL,
-  `lien_document` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `filiere_code` varchar(50) NOT NULL,
-  `annee_code` varchar(50) NOT NULL,
-  `niveaux_code` varchar(50) NOT NULL,
-  `etablisement_code` varchar(100) NOT NULL,
-  `statut_document` enum('actif','innactif','','') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'actif',
-  PRIMARY KEY (`id_document`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
--- --------------------------------------------------------
-
---
--- Structure de la table `dossier_etudiant`
---
-
-DROP TABLE IF EXISTS `dossier_etudiant`;
-CREATE TABLE IF NOT EXISTS `dossier_etudiant` (
-  `id_dossier_etudiant` int NOT NULL AUTO_INCREMENT,
-  `code_dossier_etudiant` varchar(50) NOT NULL,
-  `etudiant_code` varchar(50) NOT NULL,
-  `libelle_dossier` varchar(255) NOT NULL,
-  `annee_code` varchar(50) NOT NULL,
-  `created_at_dossier_etudiant` datetime NOT NULL,
-  `updated_at_dossier_etudiant` datetime DEFAULT NULL,
-  `user_code` varchar(50) NOT NULL,
-  `etablissement_code` varchar(50) NOT NULL,
-  PRIMARY KEY (`id_dossier_etudiant`),
-  UNIQUE KEY `code_dossier_etudiant` (`code_dossier_etudiant`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
--- --------------------------------------------------------
-
---
--- Structure de la table `emplois_temps`
---
-
-DROP TABLE IF EXISTS `emplois_temps`;
-CREATE TABLE IF NOT EXISTS `emplois_temps` (
-  `id_emploi` int NOT NULL AUTO_INCREMENT,
-  `code_emploi` varchar(50) NOT NULL,
-  `classe_code` varchar(50) NOT NULL,
-  `matiere_code` varchar(50) NOT NULL,
-  `enseignant_code` varchar(50) NOT NULL,
-  `salle_code` varchar(50) NOT NULL,
-  `etablissement_code` varchar(50) NOT NULL,
-  `annee_code` varchar(50) NOT NULL,
-  `user_code` varchar(50) NOT NULL,
-  `jour` enum('lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche') NOT NULL,
-  `heure_debut` time NOT NULL,
-  `heure_fin` time NOT NULL,
-  `created_at_emploi` datetime DEFAULT NULL,
-  `updated_at_emploi` datetime DEFAULT NULL,
-  `statut_emploi` enum('actif','inactif') DEFAULT 'actif',
-  PRIMARY KEY (`id_emploi`)
-) ENGINE=MyISAM AUTO_INCREMENT=37 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Déchargement des données de la table `emplois_temps`
---
-
-INSERT INTO `emplois_temps` (`id_emploi`, `code_emploi`, `classe_code`, `matiere_code`, `enseignant_code`, `salle_code`, `etablissement_code`, `annee_code`, `user_code`, `jour`, `heure_debut`, `heure_fin`, `created_at_emploi`, `updated_at_emploi`, `statut_emploi`) VALUES
-(1, 'EMP001', 'CLS001', 'MAT001', 'ENS001', 'SAL006', 'EICG001', '2026-2027', 'USR001', 'lundi', '08:00:00', '10:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(2, 'EMP002', 'CLS001', 'MAT004', 'ENS002', 'SAL006', 'EICG001', '2026-2027', 'USR001', 'mercredi', '10:00:00', '12:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(3, 'EMP003', 'CLS001', 'MAT007', 'ENS004', 'SAL001', 'EICG001', '2026-2027', 'USR001', 'vendredi', '08:00:00', '10:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(4, 'EMP004', 'CLS002', 'MAT002', 'ENS001', 'SAL006', 'EICG001', '2026-2027', 'USR001', 'lundi', '10:00:00', '12:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(5, 'EMP005', 'CLS002', 'MAT003', 'ENS002', 'SAL002', 'EICG001', '2026-2027', 'USR001', 'jeudi', '08:00:00', '10:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(6, 'EMP006', 'CLS002', 'MAT005', 'ENS003', 'SAL006', 'EICG001', '2026-2027', 'USR001', 'vendredi', '10:00:00', '12:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(7, 'EMP007', 'CLS003', 'MAT006', 'ENS003', 'SAL006', 'EICG001', '2026-2027', 'USR001', 'lundi', '13:00:00', '15:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(8, 'EMP008', 'CLS003', 'MAT004', 'ENS002', 'SAL006', 'EICG001', '2026-2027', 'USR001', 'mardi', '08:00:00', '10:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(9, 'EMP009', 'CLS003', 'MAT007', 'ENS004', 'SAL003', 'EICG001', '2026-2027', 'USR001', 'jeudi', '13:00:00', '15:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(10, 'EMP010', 'CLS004', 'MAT005', 'ENS003', 'SAL006', 'EICG001', '2026-2027', 'USR001', 'mardi', '10:00:00', '12:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(11, 'EMP011', 'CLS004', 'MAT003', 'ENS002', 'SAL006', 'EICG001', '2026-2027', 'USR001', 'mercredi', '08:00:00', '10:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(12, 'EMP012', 'CLS004', 'MAT001', 'ENS001', 'SAL006', 'EICG001', '2026-2027', 'USR001', 'vendredi', '13:00:00', '15:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(13, 'EMP013', 'CLS005', 'MAT008', 'ENS005', 'SAL004', 'EICG001', '2026-2027', 'USR001', 'lundi', '08:00:00', '10:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(14, 'EMP014', 'CLS005', 'MAT009', 'ENS006', 'SAL004', 'EICG001', '2026-2027', 'USR001', 'mardi', '10:00:00', '12:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(15, 'EMP015', 'CLS005', 'MAT010', 'ENS006', 'SAL004', 'EICG001', '2026-2027', 'USR001', 'jeudi', '13:00:00', '15:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(16, 'EMP016', 'CLS006', 'MAT008', 'ENS005', 'SAL005', 'EICG001', '2026-2027', 'USR001', 'lundi', '10:00:00', '12:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(17, 'EMP017', 'CLS006', 'MAT010', 'ENS006', 'SAL005', 'EICG001', '2026-2027', 'USR001', 'mercredi', '13:00:00', '15:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(18, 'EMP018', 'CLS006', 'MAT013', 'ENS009', 'SAL005', 'EICG001', '2026-2027', 'USR001', 'vendredi', '08:00:00', '10:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(19, 'EMP019', 'CLS007', 'MAT011', 'ENS007', 'SAL007', 'EICG001', '2026-2027', 'USR001', 'lundi', '13:00:00', '15:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(20, 'EMP020', 'CLS007', 'MAT015', 'ENS010', 'SAL007', 'EICG001', '2026-2027', 'USR001', 'mercredi', '08:00:00', '10:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(21, 'EMP021', 'CLS007', 'MAT014', 'ENS010', 'SAL007', 'EICG001', '2026-2027', 'USR001', 'jeudi', '10:00:00', '12:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(22, 'EMP022', 'CLS008', 'MAT011', 'ENS007', 'SAL007', 'EICG001', '2026-2027', 'USR001', 'mardi', '13:00:00', '15:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(23, 'EMP023', 'CLS008', 'MAT013', 'ENS009', 'SAL007', 'EICG001', '2026-2027', 'USR001', 'jeudi', '08:00:00', '10:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(24, 'EMP024', 'CLS008', 'MAT015', 'ENS010', 'SAL007', 'EICG001', '2026-2027', 'USR001', 'vendredi', '10:00:00', '12:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(25, 'EMP025', 'CLS009', 'MAT012', 'ENS008', 'SAL008', 'EICG001', '2026-2027', 'USR001', 'lundi', '08:00:00', '10:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(26, 'EMP026', 'CLS009', 'MAT013', 'ENS009', 'SAL008', 'EICG001', '2026-2027', 'USR001', 'mardi', '13:00:00', '15:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(27, 'EMP027', 'CLS009', 'MAT014', 'ENS010', 'SAL008', 'EICG001', '2026-2027', 'USR001', 'vendredi', '13:00:00', '15:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(28, 'EMP028', 'CLS010', 'MAT012', 'ENS008', 'SAL008', 'EICG001', '2026-2027', 'USR001', 'lundi', '10:00:00', '12:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(29, 'EMP029', 'CLS010', 'MAT015', 'ENS010', 'SAL008', 'EICG001', '2026-2027', 'USR001', 'mercredi', '10:00:00', '12:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(30, 'EMP030', 'CLS010', 'MAT013', 'ENS009', 'SAL008', 'EICG001', '2026-2027', 'USR001', 'jeudi', '13:00:00', '15:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(31, 'EMP031', 'CLS011', 'MAT001', 'ENS001', 'SAL003', 'EICG001', '2026-2027', 'USR001', 'mardi', '08:00:00', '10:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(32, 'EMP032', 'CLS011', 'MAT004', 'ENS002', 'SAL003', 'EICG001', '2026-2027', 'USR001', 'mercredi', '13:00:00', '15:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(33, 'EMP033', 'CLS011', 'MAT007', 'ENS004', 'SAL003', 'EICG001', '2026-2027', 'USR001', 'vendredi', '10:00:00', '12:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(34, 'EMP034', 'CLS012', 'MAT008', 'ENS005', 'SAL005', 'EICG001', '2026-2027', 'USR001', 'mardi', '10:00:00', '12:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(35, 'EMP035', 'CLS012', 'MAT009', 'ENS006', 'SAL005', 'EICG001', '2026-2027', 'USR001', 'jeudi', '08:00:00', '10:00:00', '2026-07-03 00:39:01', NULL, 'actif'),
-(36, 'EMP036', 'CLS012', 'MAT010', 'ENS006', 'SAL005', 'EICG001', '2026-2027', 'USR001', 'vendredi', '13:00:00', '15:00:00', '2026-07-03 00:39:01', NULL, 'actif');
-
--- --------------------------------------------------------
-
---
--- Structure de la table `enseignants`
---
-
-DROP TABLE IF EXISTS `enseignants`;
-CREATE TABLE IF NOT EXISTS `enseignants` (
-  `id_enseignant` int NOT NULL AUTO_INCREMENT,
-  `code_enseignant` varchar(50) NOT NULL,
-  `matricule` varchar(50) NOT NULL,
-  `nom_enseignant` varchar(200) NOT NULL,
-  `date_naissance` date DEFAULT NULL,
-  `lieu_naissance` varchar(255) DEFAULT NULL,
-  `sexe` varchar(50) DEFAULT NULL,
-  `telephone` varchar(30) NOT NULL,
-  `email` varchar(150) DEFAULT NULL,
-  `photo_enseignant` varchar(100) DEFAULT NULL,
-  `statut_enseignant` enum('actif','inactif') NOT NULL DEFAULT 'actif',
-  `password_enseignant` varchar(255) DEFAULT NULL,
-  `created_at_enseignant` datetime NOT NULL,
-  `updated_at_enseignant` datetime DEFAULT NULL,
-  `user_code` varchar(50) NOT NULL,
-  `etablissement_code` varchar(50) NOT NULL,
-  PRIMARY KEY (`id_enseignant`),
-  UNIQUE KEY `code_enseignant` (`code_enseignant`),
-  UNIQUE KEY `matricule` (`matricule`)
-) ENGINE=MyISAM AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Déchargement des données de la table `enseignants`
---
-
-INSERT INTO `enseignants` (`id_enseignant`, `code_enseignant`, `matricule`, `nom_enseignant`, `date_naissance`, `lieu_naissance`, `sexe`, `telephone`, `email`, `photo_enseignant`, `statut_enseignant`, `password_enseignant`, `created_at_enseignant`, `updated_at_enseignant`, `user_code`, `etablissement_code`) VALUES
-(1, 'ENS001', 'ENS2026001', 'KOUASSI Jean', '1984-02-15', 'Abidjan', 'Masculin', '0700000001', 'jean@eicg.ci', NULL, 'actif', NULL, '2026-07-03 00:34:34', NULL, 'USR001', 'EICG001'),
-(2, 'ENS002', 'ENS2026002', 'TRAORE Aminata', '1988-07-10', 'Bouaké', 'Féminin', '0700000002', 'aminata@eicg.ci', NULL, 'actif', NULL, '2026-07-03 00:34:34', NULL, 'USR001', 'EICG001'),
-(3, 'ENS003', 'ENS2026003', 'YAO Michel', '1982-05-01', 'Yamoussoukro', 'Masculin', '0700000003', 'michel@eicg.ci', NULL, 'actif', NULL, '2026-07-03 00:34:34', NULL, 'USR001', 'EICG001'),
-(4, 'ENS004', 'ENS2026004', 'KONE Ibrahim', '1981-11-14', 'Korhogo', 'Masculin', '0700000004', 'ibrahim@eicg.ci', NULL, 'actif', NULL, '2026-07-03 00:34:34', NULL, 'USR001', 'EICG001'),
-(5, 'ENS005', 'ENS2026005', 'NGUESSAN Brigitte', '1987-01-19', 'Daloa', 'Féminin', '0700000005', 'brigitte@eicg.ci', NULL, 'actif', NULL, '2026-07-03 00:34:34', NULL, 'USR001', 'EICG001'),
-(6, 'ENS006', 'ENS2026006', 'COULIBALY Mariam', '1985-03-23', 'Odienné', 'Féminin', '0700000006', 'mariam@eicg.ci', NULL, 'actif', NULL, '2026-07-03 00:34:34', NULL, 'USR001', 'EICG001'),
-(7, 'ENS007', 'ENS2026007', 'ADOU Pierre', '1983-08-12', 'Abengourou', 'Masculin', '0700000007', 'pierre@eicg.ci', NULL, 'actif', NULL, '2026-07-03 00:34:34', NULL, 'USR001', 'EICG001'),
-(8, 'ENS008', 'ENS2026008', 'BAMBA Fatou', '1989-04-04', 'Man', 'Féminin', '0700000008', 'fatou@eicg.ci', NULL, 'actif', NULL, '2026-07-03 00:34:34', NULL, 'USR001', 'EICG001'),
-(9, 'ENS009', 'ENS2026009', 'DIABATE Moussa', '1980-09-09', 'Séguéla', 'Masculin', '0700000009', 'moussa@eicg.ci', NULL, 'actif', NULL, '2026-07-03 00:34:34', NULL, 'USR001', 'EICG001'),
-(10, 'ENS010', 'ENS2026010', 'AKA Charles', '1986-06-18', 'San Pedro', 'Masculin', '0700000010', 'charles@eicg.ci', NULL, 'actif', NULL, '2026-07-03 00:34:34', NULL, 'USR001', 'EICG001');
-
--- --------------------------------------------------------
-
---
--- Structure de la table `enseignant_matiere`
---
-
-DROP TABLE IF EXISTS `enseignant_matiere`;
-CREATE TABLE IF NOT EXISTS `enseignant_matiere` (
-  `id_enseignant_matiere` int NOT NULL AUTO_INCREMENT,
-  `enseignant_code` varchar(50) NOT NULL,
-  `matiere_code` varchar(50) NOT NULL,
-  `etablissement_code` varchar(50) NOT NULL,
-  `created_at_enseignant_matiere` datetime NOT NULL,
-  `updated_at_enseignant_matiere` datetime DEFAULT NULL,
-  `statut_enseignant_matiere` enum('actif','inactif') NOT NULL DEFAULT 'actif',
-  PRIMARY KEY (`id_enseignant_matiere`),
-  UNIQUE KEY `uq_enseignant_matiere` (`enseignant_code`,`matiere_code`,`etablissement_code`)
-) ENGINE=MyISAM AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Déchargement des données de la table `enseignant_matiere`
---
-
-INSERT INTO `enseignant_matiere` (`id_enseignant_matiere`, `enseignant_code`, `matiere_code`, `etablissement_code`, `created_at_enseignant_matiere`, `updated_at_enseignant_matiere`, `statut_enseignant_matiere`) VALUES
-(1, 'ENS001', 'MAT001', 'EICG001', '2026-07-03 00:35:09', NULL, 'actif'),
-(2, 'ENS001', 'MAT002', 'EICG001', '2026-07-03 00:35:09', NULL, 'actif'),
-(3, 'ENS002', 'MAT003', 'EICG001', '2026-07-03 00:35:09', NULL, 'actif'),
-(4, 'ENS002', 'MAT004', 'EICG001', '2026-07-03 00:35:09', NULL, 'actif'),
-(5, 'ENS003', 'MAT005', 'EICG001', '2026-07-03 00:35:09', NULL, 'actif'),
-(6, 'ENS003', 'MAT006', 'EICG001', '2026-07-03 00:35:09', NULL, 'actif'),
-(7, 'ENS004', 'MAT007', 'EICG001', '2026-07-03 00:35:09', NULL, 'actif'),
-(8, 'ENS005', 'MAT008', 'EICG001', '2026-07-03 00:35:09', NULL, 'actif'),
-(9, 'ENS006', 'MAT009', 'EICG001', '2026-07-03 00:35:09', NULL, 'actif'),
-(10, 'ENS006', 'MAT010', 'EICG001', '2026-07-03 00:35:09', NULL, 'actif'),
-(11, 'ENS007', 'MAT011', 'EICG001', '2026-07-03 00:35:09', NULL, 'actif'),
-(12, 'ENS008', 'MAT012', 'EICG001', '2026-07-03 00:35:09', NULL, 'actif'),
-(13, 'ENS009', 'MAT013', 'EICG001', '2026-07-03 00:35:09', NULL, 'actif'),
-(14, 'ENS010', 'MAT014', 'EICG001', '2026-07-03 00:35:09', NULL, 'actif'),
-(15, 'ENS010', 'MAT015', 'EICG001', '2026-07-03 00:35:09', NULL, 'actif');
-
--- --------------------------------------------------------
-
---
--- Structure de la table `etablissements`
---
-
-DROP TABLE IF EXISTS `etablissements`;
-CREATE TABLE IF NOT EXISTS `etablissements` (
-  `id_etablissement` int NOT NULL AUTO_INCREMENT,
-  `code_etablissement` varchar(50) NOT NULL,
-  `libelle_etablissement` varchar(200) NOT NULL,
-  `adresse_etablissement` text,
-  `telephone_etablissement` varchar(30) DEFAULT NULL,
-  `telephone_etablissement2` varchar(30) DEFAULT NULL,
-  `email_etablissement` varchar(150) DEFAULT NULL,
-  `logo_etablissement` varchar(500) DEFAULT NULL,
-  `slogan_etablissement` varchar(200) DEFAULT NULL,
-  `created_at_etablissement` datetime NOT NULL,
-  `updated_at_etablissement` datetime DEFAULT NULL,
-  `statut_etablissement` enum('actif','inactif') NOT NULL DEFAULT 'actif',
-  PRIMARY KEY (`id_etablissement`),
-  UNIQUE KEY `code_etablissement` (`code_etablissement`)
-) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Déchargement des données de la table `etablissements`
---
-
-INSERT INTO `etablissements` (`id_etablissement`, `code_etablissement`, `libelle_etablissement`, `adresse_etablissement`, `telephone_etablissement`, `telephone_etablissement2`, `email_etablissement`, `logo_etablissement`, `slogan_etablissement`, `created_at_etablissement`, `updated_at_etablissement`, `statut_etablissement`) VALUES
-(1, 'EICG001', 'Ecole Internationale de Commerce et de Gestion', 'Cocody Deux-Plateaux, Abidjan', '+2250700000001', '+2250500000001', 'contact@eicg.ci', 'logo.png', 'Former les leaders de demain', '2026-06-30 19:47:07', NULL, 'actif');
-
--- --------------------------------------------------------
-
---
--- Structure de la table `etudiants`
---
-
-DROP TABLE IF EXISTS `etudiants`;
-CREATE TABLE IF NOT EXISTS `etudiants` (
-  `id_etudiant` int NOT NULL AUTO_INCREMENT,
-  `code_etudiant` varchar(50) NOT NULL,
-  `matricule_etudiant` varchar(50) NOT NULL,
-  `nom_etudiant` varchar(100) NOT NULL,
-  `prenom_etudiant` varchar(255) NOT NULL,
-  `date_naissance_etudiant` date DEFAULT NULL,
-  `lieu_naissance_etudiant` varchar(255) DEFAULT NULL,
-  `sexe_etudiant` varchar(25) DEFAULT NULL,
-  `nationalite_etudiant` varchar(100) DEFAULT NULL,
-  `lieu_residence_etudiant` text,
-  `telephone_etudiant` varchar(50) DEFAULT NULL,
-  `email_etudiant` varchar(150) DEFAULT NULL,
-  `photo_etudiant` varchar(255) DEFAULT NULL,
-  `password_etudiant` varchar(255) DEFAULT NULL,
-  `numero_cni` varchar(50) DEFAULT NULL,
-  `statut_etudiant` enum('actif','inactif') NOT NULL DEFAULT 'actif',
-  `created_at_etudiant` datetime NOT NULL,
-  `updated_at_etudiant` datetime DEFAULT NULL,
-  `user_code` varchar(50) NOT NULL,
-  `etablissement_code` varchar(50) NOT NULL,
-  PRIMARY KEY (`id_etudiant`),
-  UNIQUE KEY `code_etudiant` (`code_etudiant`),
-  UNIQUE KEY `matricule_etudiant` (`matricule_etudiant`)
-) ENGINE=MyISAM AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Déchargement des données de la table `etudiants`
---
-
-INSERT INTO `etudiants` (`id_etudiant`, `code_etudiant`, `matricule_etudiant`, `nom_etudiant`, `prenom_etudiant`, `date_naissance_etudiant`, `lieu_naissance_etudiant`, `sexe_etudiant`, `nationalite_etudiant`, `lieu_residence_etudiant`, `telephone_etudiant`, `email_etudiant`, `photo_etudiant`, `password_etudiant`, `numero_cni`, `statut_etudiant`, `created_at_etudiant`, `updated_at_etudiant`, `user_code`, `etablissement_code`) VALUES
-(1, 'ETUD-X5V8FVE8', 'ETUD-X5V8FVE8', 'FILIERE_CODE', 'Camara', '2026-06-10', 'sss', 'Homme', 'Ivoirienne', 'KB', '0566015517', 'lespros13131@gmail.com', NULL, NULL, 'yyuuugigu', 'actif', '2026-06-30 23:08:52', NULL, 'USR001', 'EICG001'),
-(2, 'ETUD-LLH6UMFC', 'ETUD-LLH6UMFC', 'FILIERE_CODE', 'Camara', '2026-06-10', 'Bouaké', 'Homme', 'Ivoirienne', 'Bouaké,zone', '0566015519', 'lespros13131a@gmail.com', NULL, NULL, '019919917777', 'actif', '2026-07-01 11:39:55', NULL, 'USR001', 'EICG001'),
-(3, 'ETUD-VSKVYA1Y', 'ETUD-VSKVYA1Y', 'COLMAN', 'Camara', '2026-06-10', 'Bouaké', 'Homme', 'Ivoirienne', 'sdsdsd', '0566015500', 'lespros13131ss@gmail.com', NULL, NULL, '019919917777', 'actif', '2026-07-01 12:02:03', NULL, 'USR001', 'EICG001'),
-(4, 'ETUD-YW1HPJI9', 'ETUD-YW1HPJI9', 'COLMAN', 'Camara', '2026-06-10', 'Bouaké', 'Homme', 'Ivoirienne', 'qqsqs', '0566015505', 'lespros13131ssss@gmail.com', NULL, NULL, '019919917777', 'actif', '2026-07-01 15:58:13', NULL, 'USR001', 'EICG001'),
-(5, 'ETUD-CHCFUWU0', 'BTS20260001', 'PATRICE', 'Kone', '2026-07-03', 'Bouaké', 'Homme', 'Ivoirienne', 'rien', '0566015511', 'lespros131qq3@gmail.com', NULL, NULL, '019919917777', 'actif', '2026-07-03 16:46:38', NULL, 'USR001', 'EICG001'),
-(6, 'ETUD-JPJNZMLC', 'BTS202620260703050739', 'PATRICE', 'Kone', '2026-07-03', 'Bouaké', 'Femme', 'Ivoirienne', 'iuftuftgc', '0566015576', 'lespros1313@gmail.com', NULL, NULL, '019919917777', 'actif', '2026-07-03 17:08:39', NULL, 'USR001', 'EICG001'),
-(7, 'ETUD-F9H2G43H', 'BTS202620260703070731', 'SANOGO', 'Abou', '2026-07-03', 'Bouaké', 'Homme', 'Ivoirienne', 'ZONE', '0566015584', 'treykasanogo@gmail.com', NULL, NULL, '019919917777', 'actif', '2026-07-03 19:02:31', NULL, 'USR001', 'EICG001');
-
--- --------------------------------------------------------
-
---
--- Structure de la table `evenements`
---
-
-DROP TABLE IF EXISTS `evenements`;
-CREATE TABLE IF NOT EXISTS `evenements` (
-  `id_evenement` int NOT NULL AUTO_INCREMENT,
-  `titre_evenement` varchar(255) NOT NULL,
-  `image_evenement` varchar(255) DEFAULT NULL,
-  `description_evenement` text,
-  `is_principal_evenement` tinyint(1) DEFAULT '0',
-  `date_creation_evenement` datetime DEFAULT NULL,
-  `date_modification_evenement` datetime DEFAULT NULL,
-  `statut_evenement` enum('actif','innactif') DEFAULT 'actif',
-  PRIMARY KEY (`id_evenement`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
--- --------------------------------------------------------
-
---
--- Structure de la table `filieres`
---
-
-DROP TABLE IF EXISTS `filieres`;
-CREATE TABLE IF NOT EXISTS `filieres` (
-  `id_filiere` int NOT NULL AUTO_INCREMENT,
-  `code_filiere` varchar(50) NOT NULL,
-  `libelle_filiere` varchar(150) NOT NULL,
-  `description_filiere` text,
-  `etablissement_code` varchar(50) NOT NULL,
-  `cycle_code` varchar(50) NOT NULL,
-  `created_at_filiere` datetime NOT NULL,
-  `updated_at_filiere` datetime DEFAULT NULL,
-  `statut_filiere` enum('actif','inactif') NOT NULL DEFAULT 'actif',
-  `user_code` varchar(50) DEFAULT NULL,
-  PRIMARY KEY (`id_filiere`),
-  UNIQUE KEY `code_filiere` (`code_filiere`)
-) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Déchargement des données de la table `filieres`
---
-
-INSERT INTO `filieres` (`id_filiere`, `code_filiere`, `libelle_filiere`, `description_filiere`, `etablissement_code`, `cycle_code`, `created_at_filiere`, `updated_at_filiere`, `statut_filiere`, `user_code`) VALUES
-(1, 'FIL001', 'Informatique', 'Licence Informatique', 'EICG001', 'CYC001', '2026-06-30 19:47:47', NULL, 'actif', 'USR001'),
-(2, 'FIL002', 'Gestion Commerciale', 'Licence Gestion Commerciale', 'EICG001', 'CYC001', '2026-06-30 19:47:47', NULL, 'actif', 'USR001'),
-(3, 'FIL003', 'Finance Comptabilité', 'Master Finance Comptabilité', 'EICG001', 'CYC002', '2026-06-30 19:47:47', NULL, 'actif', 'USR001'),
-(4, 'FIL004', 'Ressources Humaines', 'Master Ressources Humaines', 'EICG001', 'CYC002', '2026-06-30 19:47:47', NULL, 'actif', 'USR001');
-
--- --------------------------------------------------------
-
---
--- Structure de la table `galeries`
---
-
-DROP TABLE IF EXISTS `galeries`;
-CREATE TABLE IF NOT EXISTS `galeries` (
-  `id_galerie` int NOT NULL AUTO_INCREMENT,
-  `code_galerie` varchar(50) NOT NULL,
-  `type_galerie` enum('photo','video') NOT NULL,
-  `titre_galerie` varchar(255) NOT NULL,
-  `description_galerie` text,
-  `statut_galerie` enum('actif','brouillon','archive') NOT NULL DEFAULT 'actif',
-  `etablissement_code` varchar(50) NOT NULL DEFAULT 'EICG001',
-  `user_code` varchar(50) DEFAULT NULL,
-  `created_at_galerie` datetime NOT NULL,
-  `updated_at_galerie` datetime DEFAULT NULL,
-  PRIMARY KEY (`id_galerie`),
-  UNIQUE KEY `code_galerie` (`code_galerie`)
+DROP TABLE IF EXISTS `achats`;
+CREATE TABLE IF NOT EXISTS `achats` (
+  `id_achat` int NOT NULL AUTO_INCREMENT,
+  `code_achat` varchar(20) NOT NULL,
+  `boutique_code` varchar(20) NOT NULL,
+  `fournisseur_code` varchar(20) DEFAULT NULL,
+  `produit_code` varchar(20) NOT NULL,
+  `quantite_achat` decimal(12,2) NOT NULL,
+  `prix_unitaire_achat` decimal(12,2) NOT NULL,
+  `montant_achat` decimal(12,2) NOT NULL,
+  `montant_paye_achat` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `reste_a_payer_achat` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `statut_paiement_achat` enum('paye','partiel','credit') DEFAULT 'paye',
+  `mode_paiement_achat` enum('especes','wave','orange','mtn','moov','carte','autre') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT 'especes',
+  `date_achat` datetime NOT NULL,
+  `created_at_achat` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `statut_achat` enum('actif','inactif','supprime') NOT NULL DEFAULT 'actif',
+  PRIMARY KEY (`id_achat`),
+  UNIQUE KEY `code_achat` (`code_achat`),
+  KEY `boutique_code` (`boutique_code`),
+  KEY `produit_code` (`produit_code`),
+  KEY `fk_achats_fournisseurs` (`fournisseur_code`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Déchargement des données de la table `galeries`
+-- Déchargement des données de la table `achats`
 --
 
-INSERT INTO `galeries` (`id_galerie`, `code_galerie`, `type_galerie`, `titre_galerie`, `description_galerie`, `statut_galerie`, `etablissement_code`, `user_code`, `created_at_galerie`, `updated_at_galerie`) VALUES
-(1, 'GAL001', 'photo', 'Journée Portes Ouvertes 2025', 'Découverte des filières et des infrastructures de l\'EICG.', 'actif', 'EICG001', 'ADMIN001', '2026-07-03 11:50:42', NULL),
-(2, 'GAL002', 'photo', 'Cérémonie de Remise des Diplômes', 'Moments forts de la cérémonie officielle de remise des diplômes.', 'actif', 'EICG001', 'ADMIN001', '2026-07-03 11:50:42', NULL),
-(3, 'GAL003', 'video', 'Présentation Officielle de l\'EICG', 'Vidéo institutionnelle présentant le Groupe EICG.', 'actif', 'EICG001', 'ADMIN001', '2026-07-03 11:50:42', NULL),
-(4, 'GAL004', 'video', 'Témoignages des Étudiants', 'Retours d\'expérience des étudiants de l\'établissement.', 'actif', 'EICG001', 'ADMIN001', '2026-07-03 11:50:42', NULL);
+INSERT INTO `achats` (`id_achat`, `code_achat`, `boutique_code`, `fournisseur_code`, `produit_code`, `quantite_achat`, `prix_unitaire_achat`, `montant_achat`, `montant_paye_achat`, `reste_a_payer_achat`, `statut_paiement_achat`, `mode_paiement_achat`, `date_achat`, `created_at_achat`, `statut_achat`) VALUES
+(1, 'ACH1784555585602', 'BTE1784554604211', 'FOU1784555506400', 'PRD1784555542580', 30.00, 2000.00, 60000.00, 0.00, 60000.00, 'credit', 'especes', '2026-07-20 13:53:05', '2026-07-20 13:53:05', 'actif'),
+(2, 'ACH1784716374271', 'BTE1784554604211', 'FOU1784555506400', 'PRD1784715145983', 50.00, 1000.00, 50000.00, 0.00, 0.00, 'paye', 'especes', '2026-07-22 10:32:54', '2026-07-22 10:32:54', 'actif'),
+(3, 'ACH1784828480426', 'BTE1784554604211', NULL, 'PRD1784715145983', 3.00, 200.00, 600.00, 0.00, 0.00, 'paye', 'especes', '2026-07-23 17:41:20', '2026-07-23 17:41:20', 'actif'),
+(4, 'ACH1784828971768', 'BTE1784554604211', NULL, 'PRD1784715145983', 5000.00, 10.00, 50000.00, 0.00, 0.00, 'paye', 'especes', '2026-07-23 17:49:32', '2026-07-23 17:49:31', 'actif');
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `galerie_medias`
+-- Structure de la table `boutiques`
 --
 
-DROP TABLE IF EXISTS `galerie_medias`;
-CREATE TABLE IF NOT EXISTS `galerie_medias` (
-  `id_media` int NOT NULL AUTO_INCREMENT,
-  `code_media` varchar(50) NOT NULL,
-  `galerie_code` varchar(50) NOT NULL,
-  `titre_media` varchar(255) DEFAULT NULL,
-  `description_media` text,
-  `chemin_media` varchar(255) NOT NULL,
-  `statut_media` enum('actif','brouillon','archive') NOT NULL DEFAULT 'actif',
-  `created_at_media` datetime NOT NULL,
-  `updated_at_media` datetime DEFAULT NULL,
-  `ordre_media` int DEFAULT '1',
-  `miniature_media` varchar(255) DEFAULT NULL,
-  PRIMARY KEY (`id_media`),
-  UNIQUE KEY `code_media` (`code_media`),
-  KEY `galerie_code` (`galerie_code`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+DROP TABLE IF EXISTS `boutiques`;
+CREATE TABLE IF NOT EXISTS `boutiques` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `code_boutique` varchar(20) NOT NULL,
+  `user_code` varchar(20) NOT NULL,
+  `libelle_boutique` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `devise_boutique` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT 'FCFA',
+  `statut_boutique` enum('actif','inactif') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT 'actif',
+  `created_at_boutique` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at_boutique` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `code_boutique` (`code_boutique`),
+  UNIQUE KEY `uk_boutiques_user_code` (`user_code`),
+  KEY `fk_boutiques_users` (`user_code`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Déchargement des données de la table `galerie_medias`
+-- Déchargement des données de la table `boutiques`
 --
 
-INSERT INTO `galerie_medias` (`id_media`, `code_media`, `galerie_code`, `titre_media`, `description_media`, `chemin_media`, `statut_media`, `created_at_media`, `updated_at_media`, `ordre_media`, `miniature_media`) VALUES
-(1, 'MED001', 'GAL001', 'Accueil des visiteurs', 'Accueil des futurs étudiants.', 'photo1.jpg', 'actif', '2026-07-03 11:53:40', NULL, 1, 'photo1.jpg'),
-(2, 'MED002', 'GAL001', 'Présentation des filières', 'Présentation des formations.', 'photo2.webp', 'actif', '2026-07-03 11:53:40', NULL, 2, 'photo2.webp'),
-(3, 'MED003', 'GAL001', 'Visite des salles', 'Découverte des laboratoires.', 'photo3.webp', 'actif', '2026-07-03 11:53:40', NULL, 3, 'photo3.webp'),
-(4, 'MED004', 'GAL001', 'Photo de groupe', 'Photo officielle.', 'photo4.webp', 'actif', '2026-07-03 11:53:40', NULL, 4, 'photo4.webp'),
-(5, 'MED005', 'GAL002', 'Ouverture de la cérémonie', 'Discours du Directeur.', 'photo5.webp', 'actif', '2026-07-03 11:53:40', NULL, 1, 'photos/thumbs/diplome1.jpg'),
-(6, 'MED006', 'GAL002', 'Remise des attestations', 'Distribution des diplômes.', 'photo6.webp', 'actif', '2026-07-03 11:53:40', NULL, 2, 'photos/thumbs/diplome2.jpg'),
-(7, 'MED007', 'GAL002', 'Photo des lauréats', 'Les meilleurs étudiants.', 'photo7.webp', 'actif', '2026-07-03 11:53:40', NULL, 3, 'photos/thumbs/diplome3.jpg'),
-(8, 'MED008', 'GAL002', 'Célébration', 'Fin de la cérémonie.', 'photo8.webp', 'actif', '2026-07-03 11:53:40', NULL, 4, 'photos/thumbs/diplome4.jpg'),
-(9, 'MED009', 'GAL003', 'Présentation EICG', 'Vidéo officielle.', 'video1.mp4', 'actif', '2026-07-03 11:53:40', NULL, 1, 'video1.mp4'),
-(10, 'MED010', 'GAL003', 'Visite virtuelle', 'Découverte du campus.', 'video2.mp4', 'actif', '2026-07-03 11:53:40', NULL, 2, 'video2.mp4'),
-(11, 'MED011', 'GAL004', 'Témoignage Informatique', 'Étudiant en Génie Logiciel.', 'video3.mp4', 'actif', '2026-07-03 11:53:40', NULL, 1, 'video3.mp4'),
-(12, 'MED012', 'GAL004', 'Témoignage Finance', 'Étudiante en Finance Comptabilité.', 'video4.mp4', 'actif', '2026-07-03 11:53:40', NULL, 2, 'video4.mp4');
+INSERT INTO `boutiques` (`id`, `code_boutique`, `user_code`, `libelle_boutique`, `devise_boutique`, `statut_boutique`, `created_at_boutique`, `updated_at_boutique`) VALUES
+(1, 'BTE1784554604211', 'USR1784554597572', 'Centre Cosmetique', 'F', 'actif', '2026-07-20 13:36:44', NULL);
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `inscriptions`
+-- Structure de la table `clients`
 --
 
-DROP TABLE IF EXISTS `inscriptions`;
-CREATE TABLE IF NOT EXISTS `inscriptions` (
-  `id_inscription` int NOT NULL AUTO_INCREMENT,
-  `code_inscription` varchar(50) NOT NULL,
-  `etudiant_code` varchar(50) NOT NULL,
-  `classe_code` varchar(50) NOT NULL,
-  `etablissement_code` varchar(50) NOT NULL,
-  `annee_code` varchar(50) NOT NULL,
-  `user_code` varchar(50) NOT NULL,
-  `created_at_inscription` datetime DEFAULT NULL,
-  `updated_at_inscription` datetime DEFAULT NULL,
-  `montant_scolarite_inscription` decimal(10,2) DEFAULT '0.00',
-  `affectation_etat` enum('oui','non') DEFAULT NULL,
-  `statut_inscription` enum('valide','solde','annule') DEFAULT 'valide',
-  PRIMARY KEY (`id_inscription`),
-  UNIQUE KEY `uq_inscription` (`etudiant_code`,`annee_code`)
-) ENGINE=MyISAM AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+DROP TABLE IF EXISTS `clients`;
+CREATE TABLE IF NOT EXISTS `clients` (
+  `id_client` int NOT NULL AUTO_INCREMENT,
+  `code_client` varchar(20) NOT NULL,
+  `boutique_code` varchar(20) NOT NULL,
+  `nom_client` varchar(150) NOT NULL,
+  `telephone_client` varchar(20) DEFAULT NULL,
+  `adresse_client` varchar(255) DEFAULT NULL,
+  `statut_client` enum('actif','inactif','supprime') DEFAULT 'actif',
+  `created_at_client` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at_client` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id_client`),
+  UNIQUE KEY `code_client` (`code_client`),
+  KEY `fk_clients_boutiques` (`boutique_code`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Déchargement des données de la table `inscriptions`
+-- Déchargement des données de la table `clients`
 --
 
-INSERT INTO `inscriptions` (`id_inscription`, `code_inscription`, `etudiant_code`, `classe_code`, `etablissement_code`, `annee_code`, `user_code`, `created_at_inscription`, `updated_at_inscription`, `montant_scolarite_inscription`, `affectation_etat`, `statut_inscription`) VALUES
-(1, 'INSC-0MS993GP', 'ETUD-X5V8FVE8', 'CLS005', 'EICG001', '2026-2027', 'USR001', '2026-06-30 23:08:52', NULL, 0.00, NULL, 'valide'),
-(2, 'INSC-8B8D8DRI', 'ETUD-LLH6UMFC', 'CLS002', 'EICG001', '2026-2027', 'USR001', '2026-07-01 11:39:55', NULL, 0.00, NULL, 'valide'),
-(3, 'INSC-JF339D0C', 'ETUD-VSKVYA1Y', 'CLS003', 'EICG001', '2026-2027', 'USR001', '2026-07-01 12:02:03', NULL, 0.00, NULL, 'valide'),
-(4, 'INSC-GE9W1BGC', 'ETUD-LLH6UMFC', 'CLS004', 'EICG001', '2027-2028', 'USR001', '2026-07-01 15:56:30', NULL, 0.00, NULL, 'valide'),
-(5, 'INSC-2NTUNVRZ', 'ETUD-YW1HPJI9', 'CLS003', 'EICG001', '2026-2027', 'USR001', '2026-07-01 15:58:13', NULL, 0.00, NULL, 'valide'),
-(7, 'INSC-D0OLSQM9', 'ETUD-CHCFUWU0', 'CLS001', 'EICG001', '2026-2027', 'USR001', '2026-07-03 16:46:38', NULL, 0.00, NULL, 'valide'),
-(8, 'INSC-JKIUT30J', 'ETUD-JPJNZMLC', 'CLS003', 'EICG001', '2026-2027', 'USR001', '2026-07-03 17:08:39', NULL, 0.00, NULL, 'valide'),
-(9, 'INSC-F2DJIFKO', 'ETUD-F9H2G43H', 'CLS001', 'EICG001', '2026-2027', 'USR001', '2026-07-03 19:02:31', NULL, 0.00, NULL, 'valide');
+INSERT INTO `clients` (`id_client`, `code_client`, `boutique_code`, `nom_client`, `telephone_client`, `adresse_client`, `statut_client`, `created_at_client`, `updated_at_client`) VALUES
+(1, 'CLI1784555660788', 'BTE1784554604211', 'Alfred', '+2250122334455', 'Zone', 'actif', '2026-07-20 13:54:20', NULL),
+(2, 'CLI1784666578393', 'BTE1784554604211', 'camara', '+2250599009988', 'Zone', 'actif', '2026-07-21 20:42:58', NULL);
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `matieres`
+-- Structure de la table `depenses`
 --
 
-DROP TABLE IF EXISTS `matieres`;
-CREATE TABLE IF NOT EXISTS `matieres` (
-  `id_matiere` int NOT NULL AUTO_INCREMENT,
-  `code_matiere` varchar(30) NOT NULL,
-  `libelle_matiere` varchar(150) NOT NULL,
-  `etablissement_code` varchar(50) NOT NULL,
-  `user_code` varchar(50) DEFAULT NULL,
-  `created_at_matiere` datetime NOT NULL,
-  `updated_at_matiere` datetime DEFAULT NULL,
-  `statut_matiere` enum('actif','inactif') NOT NULL DEFAULT 'actif',
-  PRIMARY KEY (`id_matiere`),
-  UNIQUE KEY `code_matiere` (`code_matiere`)
-) ENGINE=MyISAM AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+DROP TABLE IF EXISTS `depenses`;
+CREATE TABLE IF NOT EXISTS `depenses` (
+  `id_depense` int NOT NULL AUTO_INCREMENT,
+  `code_depense` varchar(20) NOT NULL,
+  `boutique_code` varchar(20) NOT NULL,
+  `libelle_depense` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `montant_depense` decimal(12,2) NOT NULL,
+  `date_depense_depense` datetime NOT NULL,
+  `created_at_depense` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at_depense` timestamp NULL DEFAULT NULL,
+  `statut_depense` enum('actif','inactif','supprime') NOT NULL DEFAULT 'actif',
+  PRIMARY KEY (`id_depense`),
+  UNIQUE KEY `code_depense` (`code_depense`),
+  KEY `fk_depenses_boutiques` (`boutique_code`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Déchargement des données de la table `matieres`
+-- Déchargement des données de la table `depenses`
 --
 
-INSERT INTO `matieres` (`id_matiere`, `code_matiere`, `libelle_matiere`, `etablissement_code`, `user_code`, `created_at_matiere`, `updated_at_matiere`, `statut_matiere`) VALUES
-(1, 'MAT001', 'Algorithmique', 'EICG001', 'USR001', '2026-07-03 00:32:47', NULL, 'actif'),
-(2, 'MAT002', 'Programmation C', 'EICG001', 'USR001', '2026-07-03 00:32:47', NULL, 'actif'),
-(3, 'MAT003', 'Programmation Web', 'EICG001', 'USR001', '2026-07-03 00:32:47', NULL, 'actif'),
-(4, 'MAT004', 'Base de données', 'EICG001', 'USR001', '2026-07-03 00:32:47', NULL, 'actif'),
-(5, 'MAT005', 'Réseaux Informatiques', 'EICG001', 'USR001', '2026-07-03 00:32:47', NULL, 'actif'),
-(6, 'MAT006', 'Système d\'exploitation', 'EICG001', 'USR001', '2026-07-03 00:32:47', NULL, 'actif'),
-(7, 'MAT007', 'Mathématiques', 'EICG001', 'USR001', '2026-07-03 00:32:47', NULL, 'actif'),
-(8, 'MAT008', 'Comptabilité Générale', 'EICG001', 'USR001', '2026-07-03 00:32:47', NULL, 'actif'),
-(9, 'MAT009', 'Gestion Commerciale', 'EICG001', 'USR001', '2026-07-03 00:32:47', NULL, 'actif'),
-(10, 'MAT010', 'Marketing', 'EICG001', 'USR001', '2026-07-03 00:32:47', NULL, 'actif'),
-(11, 'MAT011', 'Finance', 'EICG001', 'USR001', '2026-07-03 00:32:47', NULL, 'actif'),
-(12, 'MAT012', 'Gestion RH', 'EICG001', 'USR001', '2026-07-03 00:32:47', NULL, 'actif'),
-(13, 'MAT013', 'Communication', 'EICG001', 'USR001', '2026-07-03 00:32:47', NULL, 'actif'),
-(14, 'MAT014', 'Anglais', 'EICG001', 'USR001', '2026-07-03 00:32:47', NULL, 'actif'),
-(15, 'MAT015', 'Droit', 'EICG001', 'USR001', '2026-07-03 00:32:47', NULL, 'actif');
+INSERT INTO `depenses` (`id_depense`, `code_depense`, `boutique_code`, `libelle_depense`, `montant_depense`, `date_depense_depense`, `created_at_depense`, `updated_at_depense`, `statut_depense`) VALUES
+(1, 'DEP1784555488475', 'BTE1784554604211', 'achat de carburant', 1000.00, '2026-07-20 13:51:29', '2026-07-20 13:51:29', NULL, 'actif'),
+(2, 'DEP1784828357536', 'BTE1784554604211', 'Plaquette d\'oeuf', 1000.00, '2026-07-23 17:39:18', '2026-07-23 17:39:18', NULL, 'actif');
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `messages`
+-- Structure de la table `forfaits`
 --
 
-DROP TABLE IF EXISTS `messages`;
-CREATE TABLE IF NOT EXISTS `messages` (
-  `id_message` int NOT NULL AUTO_INCREMENT,
-  `objet_message` varchar(255) NOT NULL,
-  `description_message` text NOT NULL,
-  `statut_message` enum('en_attente','envoye','vue','archive') DEFAULT 'en_attente',
-  `created_at_message` datetime DEFAULT NULL,
-  `update_at_message` datetime DEFAULT NULL,
-  PRIMARY KEY (`id_message`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+DROP TABLE IF EXISTS `forfaits`;
+CREATE TABLE IF NOT EXISTS `forfaits` (
+  `id_forfait` int NOT NULL AUTO_INCREMENT,
+  `code_forfait` varchar(20) NOT NULL,
+  `libelle_forfait` varchar(100) NOT NULL,
+  `prix_forfait` decimal(12,2) NOT NULL,
+  `duree_forfait` int NOT NULL COMMENT 'Nombre de jours',
+  `description_forfait` text,
+  `statut_forfait` enum('actif','inactif') DEFAULT 'actif',
+  `created_at_forfait` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at_forfait` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id_forfait`),
+  UNIQUE KEY `code_forfait` (`code_forfait`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Déchargement des données de la table `forfaits`
+--
+
+INSERT INTO `forfaits` (`id_forfait`, `code_forfait`, `libelle_forfait`, `prix_forfait`, `duree_forfait`, `description_forfait`, `statut_forfait`, `created_at_forfait`, `updated_at_forfait`) VALUES
+(1, 'FOR001', 'Essai Gratuit', 0.00, 7, 'Accès gratuit pendant 7 jours.', 'actif', '2026-07-13 22:33:57', NULL),
+(2, 'FOR002', 'Mensuel', 3000.00, 30, 'Abonnement valable 30 jours.', 'actif', '2026-07-13 22:33:57', NULL),
+(3, 'FOR003', 'Annuel', 25000.00, 365, 'Abonnement valable 12 mois.', 'actif', '2026-07-13 22:33:57', NULL);
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `niveaux`
+-- Structure de la table `fournisseurs`
 --
 
-DROP TABLE IF EXISTS `niveaux`;
-CREATE TABLE IF NOT EXISTS `niveaux` (
-  `id_niveau` int NOT NULL AUTO_INCREMENT,
-  `code_niveau` varchar(50) NOT NULL,
-  `libelle_niveau` varchar(100) NOT NULL,
-  `etablissement_code` varchar(50) NOT NULL,
-  `created_at_niveau` datetime NOT NULL,
-  `updated_at_niveau` datetime DEFAULT NULL,
-  `statut_niveau` enum('actif','inactif') NOT NULL DEFAULT 'actif',
-  PRIMARY KEY (`id_niveau`),
-  UNIQUE KEY `uq_niveau_filiere` (`code_niveau`)
-) ENGINE=MyISAM AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+DROP TABLE IF EXISTS `fournisseurs`;
+CREATE TABLE IF NOT EXISTS `fournisseurs` (
+  `id_fournisseur` int NOT NULL AUTO_INCREMENT,
+  `code_fournisseur` varchar(20) NOT NULL,
+  `boutique_code` varchar(20) NOT NULL,
+  `nom_fournisseur` varchar(150) NOT NULL,
+  `telephone_fournisseur` varchar(20) DEFAULT NULL,
+  `adresse_fournisseur` varchar(255) DEFAULT NULL,
+  `statut_fournisseur` enum('actif','inactif','supprime') DEFAULT 'actif',
+  `created_at_fournisseur` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at_fournisseur` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id_fournisseur`),
+  UNIQUE KEY `code_fournisseur` (`code_fournisseur`),
+  KEY `fk_fournisseurs_boutiques` (`boutique_code`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Déchargement des données de la table `niveaux`
+-- Déchargement des données de la table `fournisseurs`
 --
 
-INSERT INTO `niveaux` (`id_niveau`, `code_niveau`, `libelle_niveau`, `etablissement_code`, `created_at_niveau`, `updated_at_niveau`, `statut_niveau`) VALUES
-(1, 'NIV001', 'Licence 1', 'EICG001', '2026-06-30 22:33:02', NULL, 'actif'),
-(2, 'NIV002', 'Licence 2', 'EICG001', '2026-06-30 22:33:02', NULL, 'actif'),
-(3, 'NIV003', 'Licence 3', 'EICG001', '2026-06-30 22:33:02', NULL, 'actif'),
-(4, 'NIV004', 'Master 1', 'EICG001', '2026-06-30 22:33:02', NULL, 'actif'),
-(5, 'NIV005', 'Master 2', 'EICG001', '2026-06-30 22:33:02', NULL, 'actif'),
-(6, 'NIV006', 'Doctorat 1', 'EICG001', '2026-06-30 22:33:02', NULL, 'actif'),
-(7, 'NIV007', 'Doctorat 2', 'EICG001', '2026-06-30 22:33:02', NULL, 'actif'),
-(8, 'NIV008', 'Doctorat 3', 'EICG001', '2026-06-30 22:33:02', NULL, 'actif');
+INSERT INTO `fournisseurs` (`id_fournisseur`, `code_fournisseur`, `boutique_code`, `nom_fournisseur`, `telephone_fournisseur`, `adresse_fournisseur`, `statut_fournisseur`, `created_at_fournisseur`, `updated_at_fournisseur`) VALUES
+(1, 'FOU1784555506400', 'BTE1784554604211', 'camara', '+2250599009988', 'Zone', 'actif', '2026-07-20 13:51:46', NULL);
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `notes`
+-- Structure de la table `lignes_achats`
 --
 
-DROP TABLE IF EXISTS `notes`;
-CREATE TABLE IF NOT EXISTS `notes` (
-  `id_note` int NOT NULL AUTO_INCREMENT,
-  `code_note` varchar(50) NOT NULL,
-  `valeur_note` decimal(5,2) NOT NULL,
-  `type_evaluation_code` varchar(50) NOT NULL,
-  `observations` text,
-  `inscription_code` varchar(50) NOT NULL,
-  `matiere_code` varchar(50) NOT NULL,
-  `semestre_code` varchar(50) NOT NULL,
-  `user_code` varchar(50) DEFAULT NULL,
-  `etablissement_code` varchar(50) NOT NULL,
-  `created_at_note` datetime NOT NULL,
-  `updated_at_note` datetime DEFAULT NULL,
-  `statut_note` enum('actif','inactif') NOT NULL DEFAULT 'actif',
-  PRIMARY KEY (`id_note`),
-  UNIQUE KEY `code_note` (`code_note`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+DROP TABLE IF EXISTS `lignes_achats`;
+CREATE TABLE IF NOT EXISTS `lignes_achats` (
+  `id_ligne` int NOT NULL AUTO_INCREMENT,
+  `code_ligne` varchar(20) NOT NULL,
+  `achat_code` varchar(20) NOT NULL,
+  `produit_code` varchar(20) NOT NULL,
+  `quantite` decimal(12,2) NOT NULL,
+  `prix_unitaire` decimal(12,2) NOT NULL,
+  `montant` decimal(12,2) NOT NULL,
+  `statut_ligne` enum('actif','inactif','supprime') NOT NULL DEFAULT 'actif',
+  PRIMARY KEY (`id_ligne`),
+  UNIQUE KEY `code_ligne` (`code_ligne`),
+  KEY `achat_code` (`achat_code`),
+  KEY `produit_code` (`produit_code`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `lignes_ventes`
+--
+
+DROP TABLE IF EXISTS `lignes_ventes`;
+CREATE TABLE IF NOT EXISTS `lignes_ventes` (
+  `id_ligne` int NOT NULL AUTO_INCREMENT,
+  `code_ligne` varchar(20) NOT NULL,
+  `vente_code` varchar(20) NOT NULL,
+  `produit_code` varchar(20) NOT NULL,
+  `quantite` decimal(12,2) NOT NULL,
+  `prix_unitaire` decimal(12,2) NOT NULL,
+  `montant` decimal(12,2) NOT NULL,
+  `statut_ligne` enum('actif','inactif','supprime') NOT NULL DEFAULT 'actif',
+  PRIMARY KEY (`id_ligne`),
+  UNIQUE KEY `code_ligne` (`code_ligne`),
+  KEY `vente_code` (`vente_code`),
+  KEY `produit_code` (`produit_code`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Déchargement des données de la table `lignes_ventes`
+--
+
+INSERT INTO `lignes_ventes` (`id_ligne`, `code_ligne`, `vente_code`, `produit_code`, `quantite`, `prix_unitaire`, `montant`, `statut_ligne`) VALUES
+(1, 'LIG1784555684797', 'VTE1784555684191', 'PRD1784555542580', 2.00, 2200.00, 4400.00, 'actif'),
+(2, 'LIG1784666272688', 'VTE1784666272640', 'PRD1784555542580', 1.00, 2200.00, 2200.00, 'actif'),
+(3, 'LIG1784666373393', 'VTE1784666373759', 'PRD1784555542580', 1.00, 2200.00, 2200.00, 'actif'),
+(4, 'LIG1784666444506', 'VTE1784666444380', 'PRD1784555542580', 1.00, 2200.00, 2200.00, 'actif'),
+(5, 'LIG1784666590594', 'VTE1784666590618', 'PRD1784555542580', 5.00, 2200.00, 11000.00, 'actif'),
+(6, 'LIG1784828423358', 'VTE1784828423469', 'PRD1784715145983', 1.00, 1500.00, 1500.00, 'actif');
 
 -- --------------------------------------------------------
 
@@ -717,142 +305,96 @@ CREATE TABLE IF NOT EXISTS `notes` (
 DROP TABLE IF EXISTS `paiements`;
 CREATE TABLE IF NOT EXISTS `paiements` (
   `id_paiement` int NOT NULL AUTO_INCREMENT,
-  `code_paiement` varchar(50) NOT NULL,
+  `code_paiement` varchar(20) NOT NULL,
+  `type_paiement` enum('vente','achat') NOT NULL,
+  `reference_code` varchar(20) NOT NULL,
+  `boutique_code` varchar(20) NOT NULL,
   `montant_paiement` decimal(12,2) NOT NULL,
-  `date_paiement` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `statut_paiement` enum('en_attente','confirme','annule','rembourse','echoue') NOT NULL DEFAULT 'confirme',
-  `reference_paiement` varchar(100) DEFAULT NULL,
-  `observations` text,
-  `type_paiement` varchar(100) NOT NULL,
-  `mode_paiement` varchar(50) NOT NULL,
-  `user_code` varchar(50) DEFAULT NULL,
-  `annee_code` varchar(50) DEFAULT NULL,
-  `etablissement_code` varchar(50) DEFAULT NULL,
-  `inscription_code` varchar(50) NOT NULL,
+  `mode_paiement` enum('especes','wave','orange','mtn','moov','carte','autre') DEFAULT 'especes',
+  `date_paiement` datetime NOT NULL,
+  `created_at_paiement` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `statut_paiement` enum('actif','supprime') NOT NULL DEFAULT 'actif',
   PRIMARY KEY (`id_paiement`),
-  UNIQUE KEY `code_paiement` (`code_paiement`)
-) ENGINE=MyISAM AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  UNIQUE KEY `code_paiement` (`code_paiement`),
+  KEY `boutique_code` (`boutique_code`),
+  KEY `reference_code` (`reference_code`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `paiements`
 --
 
-INSERT INTO `paiements` (`id_paiement`, `code_paiement`, `montant_paiement`, `date_paiement`, `statut_paiement`, `reference_paiement`, `observations`, `type_paiement`, `mode_paiement`, `user_code`, `annee_code`, `etablissement_code`, `inscription_code`) VALUES
-(1, 'PAY001', 250000.00, '2026-07-01 09:15:00', 'confirme', 'OM20260701001', 'Première tranche', 'Scolarité', 'Orange Money', 'USR001', '2026-2027', 'EICG001', 'INSC-2NTUNVRZ'),
-(2, 'PAY002', 150000.00, '2026-07-02 10:45:00', 'confirme', 'WV20260702001', 'Deuxième tranche', 'Scolarité', 'Wave', 'USR001', '2026-2027', 'EICG001', 'INSC-2NTUNVRZ'),
-(3, 'PAY003', 50000.00, '2026-07-03 08:30:00', 'confirme', 'ESP20260703001', 'Frais d\'inscription', 'Inscription', 'Espèces', 'USR001', '2026-2027', 'EICG001', 'INSC-2NTUNVRZ'),
-(4, 'PAY004', 100000.00, '2026-07-04 11:20:00', 'en_attente', 'VIR20260704001', 'Virement en cours', 'Scolarité', 'Virement', 'USR001', '2026-2027', 'EICG001', 'INSC-2NTUNVRZ'),
-(5, 'PAY005', 75000.00, '2026-07-05 14:10:00', 'confirme', 'CHQ20260705001', 'Paiement par chèque', 'Uniforme', 'Chèque', 'USR001', '2026-2027', 'EICG001', 'INSC-2NTUNVRZ'),
-(6, 'PAY006', 30000.00, '2026-07-06 15:30:00', 'annule', 'OM20260706001', 'Paiement annulé', 'Bibliothèque', 'Orange Money', 'USR001', '2026-2027', 'EICG001', 'INSC-2NTUNVRZ'),
-(7, 'PAY007', 120000.00, '2026-07-07 09:00:00', 'confirme', 'WV20260707001', 'Paiement laboratoire', 'Laboratoire', 'Wave', 'USR001', '2026-2027', 'EICG001', 'INSC-2NTUNVRZ'),
-(8, 'PAY008', 50000.00, '2026-07-08 13:45:00', 'rembourse', 'ESP20260708001', 'Remboursement effectué', 'Caution', 'Espèces', 'USR001', '2026-2027', 'EICG001', 'INSC-2NTUNVRZ'),
-(9, 'PAY009', 200000.00, '2026-07-09 10:10:00', 'confirme', 'VIR20260709001', 'Troisième tranche', 'Scolarité', 'Virement', 'USR001', '2026-2027', 'EICG001', 'INSC-2NTUNVRZ'),
-(10, 'PAY010', 25000.00, '2026-07-10 16:20:00', 'confirme', 'OM20260710001', 'Paiement des examens', 'Examen', 'Orange Money', 'USR001', '2026-2027', 'EICG001', 'INSC-2NTUNVRZ');
+INSERT INTO `paiements` (`id_paiement`, `code_paiement`, `type_paiement`, `reference_code`, `boutique_code`, `montant_paiement`, `mode_paiement`, `date_paiement`, `created_at_paiement`, `statut_paiement`) VALUES
+(1, 'PAV1784555684708', 'vente', 'VTE1784555684191', 'BTE1784554604211', 4400.00, 'especes', '2026-07-20 13:54:44', '2026-07-20 13:54:44', 'actif'),
+(2, 'PAV1784666373883', 'vente', 'VTE1784666373759', 'BTE1784554604211', 2200.00, 'especes', '2026-07-21 20:39:34', '2026-07-21 20:39:33', 'actif'),
+(3, 'PAV1784666485273', 'vente', 'VTE1784666444380', 'BTE1784554604211', 2200.00, 'especes', '2026-07-21 20:41:25', '2026-07-21 20:41:25', 'actif'),
+(4, 'PAV1784666567515', 'vente', 'VTE1784666272640', 'BTE1784554604211', 2200.00, 'especes', '2026-07-21 20:42:47', '2026-07-21 20:42:47', 'actif'),
+(5, 'PAV1784666667587', 'vente', 'VTE1784666590618', 'BTE1784554604211', 11000.00, 'mtn', '2026-07-21 20:44:27', '2026-07-21 20:44:27', 'actif'),
+(6, 'PAA1784828494398', 'achat', 'ACH1784828480426', 'BTE1784554604211', 600.00, 'especes', '2026-07-23 17:41:34', '2026-07-23 17:41:34', 'actif');
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `parents`
+-- Structure de la table `produits`
 --
 
-DROP TABLE IF EXISTS `parents`;
-CREATE TABLE IF NOT EXISTS `parents` (
-  `id_parent` int NOT NULL AUTO_INCREMENT,
-  `code_parent` varchar(100) NOT NULL,
-  `nom_pere` varchar(255) DEFAULT NULL,
-  `telephone_pere` varchar(30) DEFAULT NULL,
-  `profession_pere` varchar(100) DEFAULT NULL,
-  `nom_mere` varchar(255) DEFAULT NULL,
-  `telephone_mere` varchar(30) DEFAULT NULL,
-  `profession_mere` varchar(100) DEFAULT NULL,
-  `nom_tuteur` varchar(255) DEFAULT NULL,
-  `telephone_tuteur` varchar(30) DEFAULT NULL,
-  `created_at_parent` datetime NOT NULL,
-  `updated_at_parent` datetime DEFAULT NULL,
-  `etudiant_code` varchar(50) NOT NULL,
-  `user_code` varchar(50) NOT NULL,
-  `etablissement_code` varchar(50) NOT NULL,
-  PRIMARY KEY (`id_parent`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+DROP TABLE IF EXISTS `produits`;
+CREATE TABLE IF NOT EXISTS `produits` (
+  `id_produit` int NOT NULL AUTO_INCREMENT,
+  `code_produit` varchar(20) NOT NULL,
+  `boutique_code` varchar(20) NOT NULL,
+  `libelle_produit` varchar(150) NOT NULL,
+  `unite_produit` varchar(30) NOT NULL,
+  `prix_achat_produit` decimal(12,2) DEFAULT '0.00',
+  `prix_vente_produit` decimal(12,2) DEFAULT '0.00',
+  `stock_initial_produit` decimal(12,2) DEFAULT '0.00',
+  `stock_minimum_produit` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `statut_produit` enum('actif','inactif','supprime') DEFAULT 'actif',
+  `created_at_produit` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at_produit` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id_produit`),
+  UNIQUE KEY `code_produit` (`code_produit`),
+  KEY `boutique_code` (`boutique_code`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Déchargement des données de la table `produits`
+--
+
+INSERT INTO `produits` (`id_produit`, `code_produit`, `boutique_code`, `libelle_produit`, `unite_produit`, `prix_achat_produit`, `prix_vente_produit`, `stock_initial_produit`, `stock_minimum_produit`, `statut_produit`, `created_at_produit`, `updated_at_produit`) VALUES
+(1, 'PRD1784555542580', 'BTE1784554604211', 'oeuf', 'plaquette', 2000.00, 2200.00, 0.00, 10.00, 'actif', '2026-07-20 13:52:22', NULL),
+(2, 'PRD1784715145983', 'BTE1784554604211', 'Savon', 'carton', 1000.00, 1500.00, 0.00, 5.00, 'actif', '2026-07-22 10:12:25', NULL);
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `salles`
+-- Structure de la table `stock_ajustements`
 --
 
-DROP TABLE IF EXISTS `salles`;
-CREATE TABLE IF NOT EXISTS `salles` (
-  `id_salle` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `code_salle` varchar(20) NOT NULL,
-  `libelle_salle` varchar(100) NOT NULL,
-  `etablissement_code` varchar(50) NOT NULL,
-  `user_code` varchar(50) NOT NULL,
-  `statut_salle` enum('actif','inactif') NOT NULL DEFAULT 'actif',
-  `created_at` datetime NOT NULL,
-  `updated_at` datetime DEFAULT NULL,
-  PRIMARY KEY (`id_salle`),
-  UNIQUE KEY `id_salle` (`id_salle`),
-  UNIQUE KEY `code_salle` (`code_salle`)
-) ENGINE=MyISAM AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+DROP TABLE IF EXISTS `stock_ajustements`;
+CREATE TABLE IF NOT EXISTS `stock_ajustements` (
+  `id_ajustement` int NOT NULL AUTO_INCREMENT,
+  `code_ajustement` varchar(20) NOT NULL,
+  `produit_code` varchar(20) NOT NULL,
+  `boutique_code` varchar(20) NOT NULL,
+  `quantite` decimal(12,2) NOT NULL,
+  `motif` varchar(255) DEFAULT NULL,
+  `date_ajustement` date NOT NULL,
+  `created_at_ajustement` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `statut_ajustement` enum('actif','supprime') DEFAULT 'actif',
+  PRIMARY KEY (`id_ajustement`),
+  UNIQUE KEY `code_ajustement` (`code_ajustement`),
+  KEY `produit_code` (`produit_code`),
+  KEY `boutique_code` (`boutique_code`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Déchargement des données de la table `salles`
+-- Déchargement des données de la table `stock_ajustements`
 --
 
-INSERT INTO `salles` (`id_salle`, `code_salle`, `libelle_salle`, `etablissement_code`, `user_code`, `statut_salle`, `created_at`, `updated_at`) VALUES
-(1, 'SAL001', 'Salle A1', 'EICG001', 'USR001', 'actif', '2026-07-03 00:35:09', NULL),
-(2, 'SAL002', 'Salle A2', 'EICG001', 'USR001', 'actif', '2026-07-03 00:35:09', NULL),
-(3, 'SAL003', 'Salle A3', 'EICG001', 'USR001', 'actif', '2026-07-03 00:35:09', NULL),
-(4, 'SAL004', 'Salle B1', 'EICG001', 'USR001', 'actif', '2026-07-03 00:35:09', NULL),
-(5, 'SAL005', 'Salle B2', 'EICG001', 'USR001', 'actif', '2026-07-03 00:35:09', NULL),
-(6, 'SAL006', 'Laboratoire Info', 'EICG001', 'USR001', 'actif', '2026-07-03 00:35:09', NULL),
-(7, 'SAL007', 'Salle Finance', 'EICG001', 'USR001', 'actif', '2026-07-03 00:35:09', NULL),
-(8, 'SAL008', 'Amphi Principal', 'EICG001', 'USR001', 'actif', '2026-07-03 00:35:09', NULL);
-
--- --------------------------------------------------------
-
---
--- Structure de la table `scolarites`
---
-
-DROP TABLE IF EXISTS `scolarites`;
-CREATE TABLE IF NOT EXISTS `scolarites` (
-  `id_scolarite` int NOT NULL AUTO_INCREMENT,
-  `code_scolarite` varchar(50) NOT NULL,
-  `montant_scolarite` decimal(12,2) NOT NULL,
-  `niveau_code` varchar(50) DEFAULT NULL,
-  `filiere_code` varchar(50) DEFAULT NULL,
-  `annee_code` varchar(50) DEFAULT NULL,
-  `user_code` varchar(50) DEFAULT NULL,
-  `statut_scolarite` enum('actif','inactif') NOT NULL DEFAULT 'actif',
-  `created_at_scolarite` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `updated_at_scolarite` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id_scolarite`),
-  UNIQUE KEY `code_scolarite` (`code_scolarite`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
--- --------------------------------------------------------
-
---
--- Structure de la table `semestres`
---
-
-DROP TABLE IF EXISTS `semestres`;
-CREATE TABLE IF NOT EXISTS `semestres` (
-  `id_semestre` int NOT NULL AUTO_INCREMENT,
-  `code_semestre` varchar(50) NOT NULL,
-  `libelle_semestre` varchar(50) NOT NULL,
-  `etablissement_code` varchar(50) NOT NULL,
-  `annee_code` varchar(50) NOT NULL,
-  `date_debut_semestre` date DEFAULT NULL,
-  `date_fin_semestre` date DEFAULT NULL,
-  `created_at_semestre` datetime NOT NULL,
-  `updated_at_semestre` datetime DEFAULT NULL,
-  `user_code` varchar(50) DEFAULT NULL,
-  PRIMARY KEY (`id_semestre`),
-  UNIQUE KEY `uq_semestre` (`code_semestre`,`annee_code`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+INSERT INTO `stock_ajustements` (`id_ajustement`, `code_ajustement`, `produit_code`, `boutique_code`, `quantite`, `motif`, `date_ajustement`, `created_at_ajustement`, `statut_ajustement`) VALUES
+(1, 'STO1784651616494', 'PRD1784555542580', 'BTE1784554604211', -3.00, 'vol', '2026-07-21', '2026-07-21 16:33:36', 'actif'),
+(2, 'STO1784666777971', 'PRD1784555542580', 'BTE1784554604211', 5.00, 'RETROUVE', '2026-07-20', '2026-07-21 20:46:17', 'actif');
 
 -- --------------------------------------------------------
 
@@ -863,29 +405,139 @@ CREATE TABLE IF NOT EXISTS `semestres` (
 DROP TABLE IF EXISTS `users`;
 CREATE TABLE IF NOT EXISTS `users` (
   `id_user` int NOT NULL AUTO_INCREMENT,
-  `code_user` varchar(50) NOT NULL,
-  `nom_user` varchar(100) NOT NULL,
-  `prenom_user` varchar(100) NOT NULL,
-  `email_user` varchar(150) NOT NULL,
-  `password_user` varchar(255) NOT NULL,
-  `telephone_user` varchar(30) DEFAULT NULL,
-  `photo_user` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
-  `last_connexion` datetime DEFAULT NULL,
-  `token_user` varchar(255) DEFAULT NULL,
-  `etablissement_code` varchar(50) DEFAULT NULL,
-  `created_at_user` datetime NOT NULL,
-  `updated_at_user` datetime DEFAULT NULL,
-  `statut_user` enum('actif','inactif') NOT NULL DEFAULT 'actif',
+  `code_user` varchar(20) NOT NULL,
+  `role_user` enum('developpeur','vendeur','','') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'vendeur',
+  `nom_user` varchar(150) NOT NULL,
+  `telephone_user` varchar(20) NOT NULL,
+  `statut_user` enum('actif','inactif') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT 'actif',
+  `created_at_user` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at_user` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id_user`),
-  UNIQUE KEY `email_user` (`email_user`)
-) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  UNIQUE KEY `code_user` (`code_user`),
+  UNIQUE KEY `telephone_user` (`telephone_user`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `users`
 --
 
-INSERT INTO `users` (`id_user`, `code_user`, `nom_user`, `prenom_user`, `email_user`, `password_user`, `telephone_user`, `photo_user`, `last_connexion`, `token_user`, `etablissement_code`, `created_at_user`, `updated_at_user`, `statut_user`) VALUES
-(1, 'USR001', 'Administrateur', 'Principal', 'admin@eicg.ci', '$2y$10$abcdefghijklmnopqrstuv123456789abcdefghijklmnopqrstuv', '+2250701010101', 'admin.png', NULL, NULL, 'EICG001', '2026-06-30 19:47:25', NULL, 'actif');
+INSERT INTO `users` (`id_user`, `code_user`, `role_user`, `nom_user`, `telephone_user`, `statut_user`, `created_at_user`, `updated_at_user`) VALUES
+(1, 'US-12345', 'developpeur', 'DEV FULLSTACK', '0566015517', 'actif', '2026-07-20 13:25:26', NULL),
+(2, 'USR1784554597572', 'vendeur', 'Tahno Richard', '0566015516', 'actif', '2026-07-20 13:36:37', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `ventes`
+--
+
+DROP TABLE IF EXISTS `ventes`;
+CREATE TABLE IF NOT EXISTS `ventes` (
+  `id_vente` int NOT NULL AUTO_INCREMENT,
+  `code_vente` varchar(20) NOT NULL,
+  `boutique_code` varchar(20) NOT NULL,
+  `client_code` varchar(20) DEFAULT NULL,
+  `montant_vente` decimal(12,2) NOT NULL,
+  `created_at_vente` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at_vente` timestamp NULL DEFAULT NULL,
+  `statut_vente` enum('actif','inactif','supprime') NOT NULL DEFAULT 'actif',
+  PRIMARY KEY (`id_vente`),
+  UNIQUE KEY `code_vente` (`code_vente`),
+  KEY `fk_ventes_boutiques` (`boutique_code`),
+  KEY `fk_ventes_clients` (`client_code`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Déchargement des données de la table `ventes`
+--
+
+INSERT INTO `ventes` (`id_vente`, `code_vente`, `boutique_code`, `client_code`, `montant_vente`, `created_at_vente`, `updated_at_vente`, `statut_vente`) VALUES
+(1, 'VTE1784555684191', 'BTE1784554604211', 'CLI1784555660788', 4400.00, '2026-07-20 13:54:44', '2026-07-20 13:54:44', 'actif'),
+(2, 'VTE1784666272640', 'BTE1784554604211', 'CLI1784555660788', 2200.00, '2026-07-21 20:37:53', '2026-07-21 20:42:47', 'actif'),
+(3, 'VTE1784666373759', 'BTE1784554604211', NULL, 2200.00, '2026-07-21 20:39:34', '2026-07-21 20:39:33', 'actif'),
+(4, 'VTE1784666444380', 'BTE1784554604211', NULL, 2200.00, '2026-07-21 20:40:45', '2026-07-21 20:41:25', 'actif'),
+(5, 'VTE1784666590618', 'BTE1784554604211', NULL, 11000.00, '2026-07-21 20:43:11', '2026-07-21 20:44:27', 'actif'),
+(6, 'VTE1784828423469', 'BTE1784554604211', NULL, 1500.00, '2026-07-23 17:40:24', '2026-07-23 17:40:23', 'actif');
+
+-- --------------------------------------------------------
+
+--
+-- Doublure de structure pour la vue `vue_stock_produits`
+-- (Voir ci-dessous la vue réelle)
+--
+DROP VIEW IF EXISTS `vue_stock_produits`;
+CREATE TABLE IF NOT EXISTS `vue_stock_produits` (
+`boutique_code` varchar(20)
+,`code_produit` varchar(20)
+,`libelle_produit` varchar(150)
+,`prix_achat_produit` decimal(12,2)
+,`prix_vente_produit` decimal(12,2)
+,`stock_disponible` decimal(37,2)
+,`stock_initial_produit` decimal(12,2)
+,`stock_minimum_produit` decimal(12,2)
+,`total_achats` decimal(34,2)
+,`total_ajustements` decimal(34,2)
+,`total_ventes` decimal(34,2)
+,`unite_produit` varchar(30)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la vue `vue_stock_produits`
+--
+DROP TABLE IF EXISTS `vue_stock_produits`;
+
+DROP VIEW IF EXISTS `vue_stock_produits`;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vue_stock_produits`  AS SELECT `p`.`code_produit` AS `code_produit`, `p`.`boutique_code` AS `boutique_code`, `p`.`libelle_produit` AS `libelle_produit`, `p`.`unite_produit` AS `unite_produit`, `p`.`stock_initial_produit` AS `stock_initial_produit`, `p`.`stock_minimum_produit` AS `stock_minimum_produit`, `p`.`prix_achat_produit` AS `prix_achat_produit`, `p`.`prix_vente_produit` AS `prix_vente_produit`, coalesce(`a`.`total_achats`,0) AS `total_achats`, coalesce(`v`.`total_ventes`,0) AS `total_ventes`, coalesce(`aj`.`total_ajustements`,0) AS `total_ajustements`, greatest((((`p`.`stock_initial_produit` + coalesce(`a`.`total_achats`,0)) - coalesce(`v`.`total_ventes`,0)) + coalesce(`aj`.`total_ajustements`,0)),0) AS `stock_disponible` FROM (((`produits` `p` left join (select `achats`.`produit_code` AS `produit_code`,sum(`achats`.`quantite_achat`) AS `total_achats` from `achats` where (`achats`.`statut_achat` <> 'supprime') group by `achats`.`produit_code`) `a` on((`a`.`produit_code` = `p`.`code_produit`))) left join (select `lv`.`produit_code` AS `produit_code`,sum(`lv`.`quantite`) AS `total_ventes` from `lignes_ventes` `lv` where (`lv`.`statut_ligne` <> 'supprime') group by `lv`.`produit_code`) `v` on((`v`.`produit_code` = `p`.`code_produit`))) left join (select `sa`.`produit_code` AS `produit_code`,sum(`sa`.`quantite`) AS `total_ajustements` from `stock_ajustements` `sa` where (`sa`.`statut_ajustement` <> 'supprime') group by `sa`.`produit_code`) `aj` on((`aj`.`produit_code` = `p`.`code_produit`))) WHERE (`p`.`statut_produit` <> 'supprime') ;
+
+--
+-- Contraintes pour les tables déchargées
+--
+
+--
+-- Contraintes pour la table `abonnements`
+--
+ALTER TABLE `abonnements`
+  ADD CONSTRAINT `fk_abonnements_boutiques` FOREIGN KEY (`boutique_code`) REFERENCES `boutiques` (`code_boutique`),
+  ADD CONSTRAINT `fk_abonnements_forfaits` FOREIGN KEY (`forfait_code`) REFERENCES `forfaits` (`code_forfait`);
+
+--
+-- Contraintes pour la table `achats`
+--
+ALTER TABLE `achats`
+  ADD CONSTRAINT `fk_achats_fournisseurs` FOREIGN KEY (`fournisseur_code`) REFERENCES `fournisseurs` (`code_fournisseur`);
+
+--
+-- Contraintes pour la table `boutiques`
+--
+ALTER TABLE `boutiques`
+  ADD CONSTRAINT `fk_boutiques_users` FOREIGN KEY (`user_code`) REFERENCES `users` (`code_user`);
+
+--
+-- Contraintes pour la table `clients`
+--
+ALTER TABLE `clients`
+  ADD CONSTRAINT `fk_clients_boutiques` FOREIGN KEY (`boutique_code`) REFERENCES `boutiques` (`code_boutique`) ON DELETE CASCADE;
+
+--
+-- Contraintes pour la table `depenses`
+--
+ALTER TABLE `depenses`
+  ADD CONSTRAINT `fk_depenses_boutiques` FOREIGN KEY (`boutique_code`) REFERENCES `boutiques` (`code_boutique`);
+
+--
+-- Contraintes pour la table `fournisseurs`
+--
+ALTER TABLE `fournisseurs`
+  ADD CONSTRAINT `fk_fournisseurs_boutiques` FOREIGN KEY (`boutique_code`) REFERENCES `boutiques` (`code_boutique`) ON DELETE CASCADE;
+
+--
+-- Contraintes pour la table `ventes`
+--
+ALTER TABLE `ventes`
+  ADD CONSTRAINT `fk_ventes_boutiques` FOREIGN KEY (`boutique_code`) REFERENCES `boutiques` (`code_boutique`),
+  ADD CONSTRAINT `fk_ventes_clients` FOREIGN KEY (`client_code`) REFERENCES `clients` (`code_client`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

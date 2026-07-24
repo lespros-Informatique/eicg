@@ -2376,40 +2376,26 @@ a .prog-link:hover {
 }
 
 .payment-icon {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     object-fit: contain;
 }
 
-.wave-btn:hover { border-color: #00D4AA; background: #E8FFF7; }
-.mtn-btn:hover { border-color: #FFCC00; background: #FFF9E6; }
-.orange-btn:hover { border-color: #FF6B00; background: #FFF5F0; }
-.moov-btn:hover { border-color: #00AEEF; background: #E6F8FF; }
-.trésor-btn:hover { border-color: #009A49; background: #E6F5EE; }
-.tresor-btn:hover { border-color: #009A49; background: #E6F5EE; }
-
-.payment-btn.selected {
-    border-color: #198754 !important;
-    background: #E8F8EE !important;
-    position: relative;
+.payment-method-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text);
 }
 
-.payment-btn.selected::after {
-    content: "\F26E";
-    font-family: "bootstrap-icons";
-    position: absolute;
-    top: 6px;
-    right: 6px;
-    width: 22px;
-    height: 22px;
-    background: #198754;
-    color: #fff;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    line-height: 1;
+.payment-btn.selected {
+    border-color: var(--color-secondary) !important;
+    background: rgba(192, 0, 0, 0.04) !important;
+    box-shadow: 0 0 0 2px rgba(192, 0, 0, 0.15);
+}
+
+.payment-btn.selected .payment-method-name {
+    color: var(--color-secondary);
+    font-weight: 700;
 }
 
 .payment-success-banner {
@@ -2432,7 +2418,7 @@ a .prog-link:hover {
     font-size: 1.4rem;
 }
 
-.payment-info-box {
+.payment-trust {
     background: var(--color-light-bg);
     border-radius: var(--border-radius-md);
     padding: 12px 16px;
