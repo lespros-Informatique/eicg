@@ -2,7 +2,8 @@
 // Module Inscription - Formulaire Stepper
 // ================================================================
 
-const URL_AJAX_INSCRIPTION = window.location.origin + '/eicg/app/controllers/ajx.php';
+// const URL_AJAX_INSCRIPTION = window.location.origin + '/eicg/app/controllers/ajx.php'; //local
+const URL_AJAX_INSCRIPTION = window.location.origin + '/app/controllers/ajx.php'; //onligne
 
 function loadCycles() {
     $.post(URL_AJAX_INSCRIPTION, { action: 'get_cycles' }, function(response) {
