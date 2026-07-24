@@ -1,9 +1,10 @@
 <?php  
 
-define('root',$_SERVER['REQUEST_SCHEME'].'://'.$_SERVER['HTTP_HOST']);
-define('ASSETS',root.'/eicg/public/assets/');
-define('LINK',root.'/eicg/public/');
-define('HOME',root.'/eicg/');
+$basePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/');
+define('root',$_SERVER['REQUEST_SCHEME'].'://'.$_SERVER['HTTP_HOST'].$basePath);
+define('ASSETS',root.'/public/assets/');
+define('LINK',root.'/public/');
+define('HOME',root.'/');
 define('APP_NAME','EICG');
 define('TWO_PIP','/../../');
 define('THREE_PIP','/../../'); 

@@ -50,7 +50,8 @@ $router = new Router();
 
 
 // MAIN GROUP A NE PAS TOUCHE
-$router->group(['before' => '','prefix' => 'eicg'], function($router){
+// $router->group(['before' => '','prefix' => ''], function($router){ //online
+$router->group(['before' => '','prefix' => 'eicg'], function($router){ //local
 
 /**
  * ************************************************

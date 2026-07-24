@@ -4,7 +4,7 @@
 <section id="hero" class="hero-section" aria-label="Bienvenue">
     <div class="container">
         <div class="row align-items-center min-vh-hero">
-
+<marquee behavior="" class="mt-marquee" direction="">Lorem ipsum dolor sit amet consectetur adipisicing elit. Consectetur, labore aspernatur deserunt sunt omnis voluptatum, .</marquee>
             <!-- CONTENU TEXTE -->
             <div class="col-lg-7 col-xl-6">
                 <div class="hero-content">

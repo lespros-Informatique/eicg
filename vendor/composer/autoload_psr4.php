@@ -23,5 +23,12 @@ return array(
     'Dompdf\\' => array($vendorDir . '/dompdf/dompdf/src'),
     'DASPRiD\\Enum\\' => array($vendorDir . '/dasprid/enum/src'),
     'BaconQrCode\\' => array($vendorDir . '/bacon/bacon-qr-code/src'),
+    'App\\Services\\' => array($baseDir . '/app/services'),
+    'App\\Models\\' => array($baseDir . '/app/models'),
+    'App\\Middlewares\\' => array($baseDir . '/app/middlewares'),
+    'App\\Core\\' => array($baseDir . '/app/core'),
+    'App\\Controllers\\' => array($baseDir . '/app/controllers'),
+    'App\\Configs\\' => array($baseDir . '/app/configs'),
+    'App\\Classes\\' => array($baseDir . '/app/classes'),
     'App\\' => array($baseDir . '/app'),
 );
