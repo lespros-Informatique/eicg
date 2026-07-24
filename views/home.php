@@ -4,7 +4,6 @@
 <section id="hero" class="hero-section" aria-label="Bienvenue">
     <div class="container">
         <div class="row align-items-center min-vh-hero">
-<marquee behavior="" class="mt-marquee" direction="">Lorem ipsum dolor sit amet consectetur adipisicing elit. Consectetur, labore aspernatur deserunt sunt omnis voluptatum, .</marquee>
             <!-- CONTENU TEXTE -->
             <div class="col-lg-7 col-xl-6">
                 <div class="hero-content">
@@ -147,7 +146,7 @@
                     <h3 class="prog-card-title">BTS</h3>
 
                     <div class="prog-card-media">
-                        <img src="<?= ASSETS ?>images/programme.png" alt="Brevet de Technicien Supérieur" class="img-fluid">
+                        <img src="<?= ASSETS ?>images/bts.jpg" alt="Brevet de Technicien Supérieur" class="img-fluid">
                     </div>
 
                     <a href="#contact" class="prog-link">
@@ -166,7 +165,7 @@
                     <h3 class="prog-card-title">Licence Professionnelle</h3>
 
                     <div class="prog-card-media">
-                        <img src="<?= ASSETS ?>images/filiere.jpg" alt="Licence Professionnelle" class="img-fluid">
+                        <img src="<?= ASSETS ?>images/licence.jpg" alt="Licence Professionnelle" class="img-fluid">
                     </div>
 
                     <a href="#contact" class="prog-link ">
@@ -186,7 +185,7 @@
                     <h3 class="prog-card-title">Master Pro</h3>
 
                     <div class="prog-card-media">
-                        <img src="<?= ASSETS ?>images/management.png" alt="Master Pro" class="img-fluid">
+                        <img src="<?= ASSETS ?>images/master.jpg" alt="Master Pro" class="img-fluid">
                     </div>
 
                     <a href="#contact" class="prog-link">
@@ -217,7 +216,7 @@
                     </div> -->
                 </div>
                 <div class="col-lg-6">
-                    <div class="contact-info-item h-100 bg-light-custom border-2">
+                    <div class="contact-info-item h-100 bg-light-custom border-2 animated-border">
                         <div class="contact-detail">
                             <h4 style="font-size: 1.1rem; color: var(--color-primary); margin-bottom: 16px;">
                                 <i class="bi bi-patch-check-fill text-accent me-2"></i>Nos Domaines d'Intervention &
@@ -265,7 +264,7 @@
   <!-- HEADER -->
         <div class="section-header text-center mb-5">
             <span class="section-label">Restez informés</span>
-            <h2 class="section-title">Actualités & Événements</h2>
+            <h2 class="section-title "><span class="typewriter" > Actualités & Événements</span></h2>
             <div class="section-divider"></div>
             <p class="section-subtitle">
                 Retrouvez les temps forts et rendez-vous du Groupe EICG.

@@ -389,6 +389,28 @@ a:hover {
 
 
 /* ----------------------------------------------------------------
+   5.5 MARQUEE BAR
+---------------------------------------------------------------- */
+.marquee-bar {
+    background-color: var(--color-primary);
+    padding: 6px 0;
+    overflow: hidden;
+}
+
+.marquee-bar .marquee-text {
+    color: var(--color-white);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.marquee-bar .marquee-text i {
+    margin: 0 8px;
+    color: var(--color-secondary);
+}
+
+/* ----------------------------------------------------------------
    6. HEADER & NAVIGATION
 ---------------------------------------------------------------- */
 #main-header {
@@ -398,21 +420,21 @@ a:hover {
 
 #mainNav {
     background-color: var(--color-primary);
-    padding:          24px 0;
+    padding:          12px 0;
     transition:       padding var(--transition-base),
                       box-shadow var(--transition-base);
 }
 
-/* État scrollé – header rétréci */
+/* État scrollé – header réduit */
 #mainNav.scrolled {
-    padding:    16px 0;
+    padding:    8px 0;
     box-shadow: var(--shadow-md);
 }
 
 /* LOGO */
 .logo-circle {
-    width:            60px;
-    height:           60px;
+    width:            48px;
+    height:           48px;
     /* background-color: var(--color-secondary); */
     border-radius:    var(--border-radius-md);
     display:          flex;
@@ -425,18 +447,18 @@ a:hover {
 .logo-circle:hover {
     transform: rotate(-5deg) scale(1.05);
     box-shadow: var(--shadow-md);
-    width:            65px;
-    height:           65px;
+    width:            52px;
+    height:           52px;
 }
 
 .logo-circle--sm {
-    width:  40px;
-    height: 40px;
+    width:  36px;
+    height: 36px;
 }
 
 .logo-initials {
     color:       var(--color-white);
-    font-size:   1.5rem;
+    font-size:   1.2rem;
     font-weight: 800;
     line-height: 1;
 }
@@ -449,25 +471,25 @@ a:hover {
 
 .brand-name {
     color:       var(--color-white);
-    font-size:   1.35rem;
+    font-size:   1.1rem;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
 }
 
 .brand-tagline {
     color:     rgba(255, 255, 255, 0.7);
-    font-size: 0.7rem;
+    font-size: 0.65rem;
     font-weight: 400;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.3px;
     text-transform: uppercase;
 }
 
 /* LIENS NAV */
 .navbar-nav .nav-link {
     color:          rgba(255, 255, 255, 0.85) !important;
-    font-size:      0.875rem;
+    font-size:      0.8rem;
     font-weight:    500;
-    padding:        8px 14px !important;
+    padding:        5px 10px !important;
     border-radius:  var(--border-radius-sm);
     position:       relative;
     transition:     color var(--transition-fast),
@@ -3367,5 +3389,53 @@ a .prog-link:hover {
 @keyframes typewriter-cursor {
     0%, 100% { border-right-color: transparent; }
     50%      { border-right-color: var(--color-primary); }
+}
+
+
+/* ----------------------------------------------------------------
+   ANIMATED BORDER CARD
+---------------------------------------------------------------- */
+@keyframes borderColorShift {
+    0%   { border-color: var(--color-primary); }
+    25%  { border-color: var(--color-secondary); }
+    50%  { border-color: var(--color-primary); }
+    75%  { border-color: var(--color-secondary); }
+    100% { border-color: var(--color-primary); }
+}
+
+@keyframes borderGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(192, 0, 0, 0.5); }
+    50%      { box-shadow: 0 0 0 5px rgba(192, 0, 0, 0.25); }
+}
+
+.contact-info-item.animated-border {
+    border-width: 2px !important;
+    border-style: solid !important;
+    border-color: var(--color-primary);
+    animation: borderColorShift 3s ease infinite, borderGlow 2s ease infinite;
+}
+
+
+/* ----------------------------------------------------------------
+   BOUNCING VALUE TITLES
+---------------------------------------------------------------- */
+@keyframes titleBounce {
+    0%, 100% { transform: translateY(0); }
+    30%  { transform: translateY(-6px); }
+    50%  { transform: translateY(0); }
+    70%  { transform: translateY(-3px); }
+}
+
+.value-item strong {
+    display: inline-block;
+    animation: titleBounce 2.5s ease infinite;
+}
+
+.col-md-4:nth-child(2) .value-item strong {
+    animation-delay: 0.4s;
+}
+
+.col-md-4:nth-child(3) .value-item strong {
+    animation-delay: 0.8s;
 }
 
