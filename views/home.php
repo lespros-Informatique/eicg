@@ -46,9 +46,10 @@
             <div class="col-lg-5 col-xl-6 d-none d-lg-flex justify-content-end hero-image-col">
                 <div class="hero-visual" aria-hidden="true">
                     <div class="hero-img-wrapper">
-                        <img src="<?= ASSETS ?>images/slides/slide1.jpg" alt="GROUPE EICG 2025" class="hero-img">
-                        <img src="<?= ASSETS ?>images/slides/slide2.jpg" alt="GROUPE EICG 2025" class="hero-img">
-                        <img src="<?= ASSETS ?>images/slides/slide3.jpg" alt="GROUPE EICG 2025" class="hero-img">
+                        <img src="<?= ASSETS ?>images/eicg/2.jpeg" alt="GROUPE EICG 2025" class="hero-img">
+                        <!-- <img src="<?= ASSETS ?>images/eicg/3.jpeg" alt="GROUPE EICG 2025" class="hero-img"> -->
+                        <img src="<?= ASSETS ?>images/eicg/9.jpeg" alt="GROUPE EICG 2025" class="hero-img">
+                        <img src="<?= ASSETS ?>images/eicg/10.jpeg" alt="GROUPE EICG 2025" class="hero-img">
                     </div>
                     <!-- BADGE FLOTTANT -->
                     <div class="floating-badge">
@@ -315,7 +316,7 @@
                     <article class="news-card">
 
                         <div class="news-img">
-                            <img src="<?= ASSETS ?>images/even1.jpg" alt="Excellence 2022">
+                            <img src="<?= ASSETS ?>images/eicg/6.jpeg" alt="Excellence 2022">
                             <span class="news-badge">Conférence</span>
                         </div>
 
@@ -348,7 +349,7 @@
                     <article class="news-card">
 
                         <div class="news-img">
-                            <img src="<?= ASSETS ?>images/event2.png" alt="Excellence 2022">
+                            <img src="<?= ASSETS ?>images/eicg/7.jpeg" alt="Excellence 2022">
                             <span class="news-badge">Conférence</span>
                         </div>
 
@@ -381,7 +382,7 @@
                     <article class="news-card">
 
                         <div class="news-img">
-                            <img src="<?= ASSETS ?>images/even3.jpg" alt="Excellence 2022">
+                            <img src="<?= ASSETS ?>images/eicg/8.jpeg" alt="Excellence 2022">
                             <span class="news-badge">Conférence</span>
                         </div>
 

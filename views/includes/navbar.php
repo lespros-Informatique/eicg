@@ -4,7 +4,7 @@
 <div class="marquee-bar d-none d-lg-block" aria-label="Annonce">
     <div class="container">
         <marquee behavior="scroll" direction="left" class="marquee-text">
-            Groupe EICG — Excellence en Commerce & Gestion — BTS, Licence & Master professionnels — Inscriptions ouvertes
+            <h4>Groupe EICG — Excellence en Commerce & Gestion — BTS, Licence & Master professionnels — Inscriptions ouvertes</h4>
         </marquee>
     </div>
 </div>
@@ -69,6 +69,9 @@
                             <li><a class="dropdown-item" href="#formations">Anglais</a></li>
                         </ul>
                     </li>
+                       <li class="nav-item">
+                        <a class="nav-link" href="<?= HOME ?>espace">Espace Etudiant</a>
+                    </li>
 
                     <li class="nav-item">
                         <a class="nav-link" href="<?= HOME ?>cabinet">Cabinet</a>
@@ -76,15 +79,13 @@
                     <li class="nav-item">
                         <a class="nav-link" href="<?= HOME ?>contact">Contact</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= HOME ?>espace">Espace Etudiant</a>
-                    </li>
+                 
 
-                    <li class="nav-item ms-lg-2">
+                    <!-- <li class="nav-item ms-lg-2">
                         <a class="btn btn-secondary-custom" href="<?= HOME ?>inscription">
                             <i class="bi bi-pencil-square me-1"></i>S'inscription
                         </a>
-                    </li>
+                    </li> -->
                 </ul>
             </div>
 
