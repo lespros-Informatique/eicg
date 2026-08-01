@@ -47,7 +47,7 @@
                 <div class="hero-visual" aria-hidden="true">
                     <div class="hero-img-wrapper">
                         <img src="<?= ASSETS ?>images/eicg/2.jpeg" alt="GROUPE EICG 2025" class="hero-img">
-                        <!-- <img src="<?= ASSETS ?>images/eicg/3.jpeg" alt="GROUPE EICG 2025" class="hero-img"> -->
+                        <img src="<?= ASSETS ?>images/eicg/3.jpeg" alt="GROUPE EICG 2025" class="hero-img">
                         <img src="<?= ASSETS ?>images/eicg/9.jpeg" alt="GROUPE EICG 2025" class="hero-img">
                         <img src="<?= ASSETS ?>images/eicg/10.jpeg" alt="GROUPE EICG 2025" class="hero-img">
                     </div>
@@ -147,7 +147,7 @@
                     <h3 class="prog-card-title">BTS</h3>
 
                     <div class="prog-card-media">
-                        <img src="<?= ASSETS ?>images/bts.jpg" alt="Brevet de Technicien Supérieur" class="img-fluid">
+                        <img src="<?= ASSETS ?>images/eicg/10.jpeg" alt="Brevet de Technicien Supérieur" class="img-fluid">
                     </div>
 
                     <a href="#contact" class="prog-link">
@@ -166,7 +166,7 @@
                     <h3 class="prog-card-title">Licence Professionnelle</h3>
 
                     <div class="prog-card-media">
-                        <img src="<?= ASSETS ?>images/licence.jpg" alt="Licence Professionnelle" class="img-fluid">
+                        <img src="<?= ASSETS ?>images/eicg/7.jpeg" alt="Licence Professionnelle" class="img-fluid">
                     </div>
 
                     <a href="#contact" class="prog-link ">
@@ -186,7 +186,7 @@
                     <h3 class="prog-card-title">Master Pro</h3>
 
                     <div class="prog-card-media">
-                        <img src="<?= ASSETS ?>images/master.jpg" alt="Master Pro" class="img-fluid">
+                        <img src="<?= ASSETS ?>images/eicg/11.jpeg" alt="Master Pro" class="img-fluid">
                     </div>
 
                     <a href="#contact" class="prog-link">
@@ -273,7 +273,7 @@
         </div>
             <div class="col-lg-6">
                 <div class="news-img-wrapper rounded-lg shadow-md" style="max-height: 380px;">
-                    <img src="<?= ASSETS ?>images/even1.jpg" alt="Journée Internationale des droits de la femme"
+                    <img src="<?= ASSETS ?>images/eicg/8.jpeg" alt="Journée Internationale des droits de la femme"
                         class="img-fluid" style="width:100%; height:380px; object-fit:cover;"
                         onerror="this.onerror=null;this.src='https://placehold.co/600x400/c00000/ffffff?text=Journ%C3%A9e+des+droits+de+la+femme'">
                 </div>
@@ -415,7 +415,7 @@
                     <article class="news-card">
 
                         <div class="news-img">
-                            <img src="<?= ASSETS ?>images/even4.jpg" alt="Journée de la femme">
+                            <img src="<?= ASSETS ?>images/eicg/8.jpeg" alt="Journée de la femme">
                             <span class="news-badge">Social</span>
                         </div>
 

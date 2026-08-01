@@ -37,7 +37,7 @@
             <div class="col-lg-5 col-xl-6 d-none d-lg-flex justify-content-end">
                 <div class="hero-visual" aria-hidden="true">
                     <div class="hero-img-wrapper">
-                        <img src="<?= ASSETS ?>images/galeries/photos/photo1.jpg" alt="Galeries EICG">
+                        <img src="<?= ASSETS ?>images/eicg/1.jpeg" alt="Galeries EICG">
                     </div>
                     <!-- BADGE FLOTTANT -->
                     <div class="floating-badge">
@@ -87,9 +87,12 @@
                                         ?>
                                             <div class="col-3">
                                                 <div class="gallery-thumb">
-                                                    <img src="<?= ASSETS ?>images/galeries/photos/<?= htmlspecialchars($media['chemin_media']) ?>" 
-                                                         alt="<?= htmlspecialchars($media['titre_media'] ?? '') ?>"
+                                                    <img src=""
                                                          onerror="this.onerror=null;this.src='https://placehold.co/100x100/18385f/ffffff?text=Photo'">
+                                                    
+                                                         <!-- <img src="<?= ASSETS ?>images/galeries/photos/<?= htmlspecialchars($media['chemin_media']) ?>" 
+                                                         alt="<?= htmlspecialchars($media['titre_media'] ?? '') ?>"
+                                                         onerror="this.onerror=null;this.src='https://placehold.co/100x100/18385f/ffffff?text=Photo'"> -->
                                                 </div>
                                             </div>
                                         <?php endforeach; ?>
@@ -146,6 +149,12 @@
                                              alt="Miniature" class="img-fluid rounded-lg"
                                              style="aspect-ratio: 16/9; object-fit: cover;"
                                              onerror="this.onerror=null;this.src='https://placehold.co/600x340/18385f/ffffff?text=Vidéo'">
+                                        
+                                             <!-- <img src="" 
+                                             alt="Miniature" class="img-fluid rounded-lg"
+                                             style="aspect-ratio: 16/9; object-fit: cover;"
+                                             onerror="this.onerror=null;this.src='https://placehold.co/600x340/18385f/ffffff?text=Vidéo'">
+                                              -->
                                         <div class="video-play-overlay">
                                             <i class="bi bi-play-circle-fill"></i>
                                         </div>

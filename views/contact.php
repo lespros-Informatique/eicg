@@ -34,7 +34,7 @@
             <div class="col-lg-5 col-xl-6 d-none d-lg-flex justify-content-end">
                 <div class="hero-visual" aria-hidden="true">
                     <div class="hero-img-wrapper">
-                        <img src="<?= ASSETS ?>images/call.jpg" alt="Contact EICG">
+                        <img src="<?= ASSETS ?>images/eicg/10.jpeg" alt="Contact EICG">
                     </div>
                     <!-- BADGE FLOTTANT -->
                     <div class="floating-badge">

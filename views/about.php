@@ -35,7 +35,7 @@
             <div class="col-lg-5 col-xl-6 d-none d-lg-flex justify-content-end">
                 <div class="hero-visual" aria-hidden="true">
                     <div class="hero-img-wrapper">
-                        <img src="<?= ASSETS ?>images/about.jpg" alt="GROUPE EICG - Campus">
+                        <img src="<?= ASSETS ?>images/eicg/1.jpeg" alt="GROUPE EICG - Campus">
                     </div>
                     <!-- BADGE FLOTTANT -->
                     <div class="floating-badge">
@@ -70,7 +70,7 @@
             <!-- IMAGE À PROPOS -->
             <div class="col-lg-5">
                 <div class="about-img-wrapper position-relative">
-                    <img src="<?= ASSETS ?>images/about.jpg" alt="Présentation EICG"
+                    <img src="<?= ASSETS ?>images/eicg/3.jpeg" alt="Présentation EICG"
                          class="img-fluid rounded-lg about-main-img">
                     <!-- CARTE SUPERPOSÉE -->
                     <div class="about-badge-card">

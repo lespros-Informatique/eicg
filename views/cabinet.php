@@ -39,7 +39,7 @@
                     <div class="hero-img-wrapper">
                         <!-- <img src="<?= ASSETS ?>images/slides/slide1.jpg" alt="Cabinet EICG" class="hero-img"> -->
                         <!-- <img src="<?= ASSETS ?>images/slides/slide2.jpg" alt="Cabinet EICG" class="hero-img"> -->
-                        <img src="<?= ASSETS ?>images/slides/slide3.jpg" alt="Cabinet EICG" class="tail-img">
+                        <img src="<?= ASSETS ?>images/eicg/5.jpeg" alt="Cabinet EICG" class="tail-img">
                     </div>
                     <!-- BADGE FLOTTANT -->
                     <div class="floating-badge">
@@ -77,7 +77,7 @@
             <!-- IMAGE DU CABINET -->
             <div class="col-lg-5">
                 <div class="about-img-wrapper position-relative">
-                    <img src="<?= ASSETS ?>images/about.jpg" alt="Cabinet EICG"
+                    <img src="<?= ASSETS ?>images/eicg/6.jpeg" alt="Cabinet EICG"
                          class="img-fluid rounded-lg about-main-img">
                     <!-- CARTE SUPERPOSÉE -->
                     <div class="about-badge-card">
